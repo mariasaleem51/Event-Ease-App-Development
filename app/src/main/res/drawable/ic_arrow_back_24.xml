@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Left chevron / back arrow vector drawable for the EventEase Forgot Password header[cite: 8] -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Adjustable parameters:
+         android:fillColor controls the arrow color (#111827 matches dark header text[cite: 8])
+         android:pathData defines the left-pointing chevron shape -->
+    <path
+        android:fillColor="#111827"
+        android:pathData="M15.41,16.59L10.83,12l4.58,-4.59L14,6l-6,6 6,6 1.41,-1.41z" />
+</vector>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded oval border for input fields -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="24dp" />
+    <solid android:color="#FAFAFE" />
+    <stroke
+        android:width="1.5dp"
+        android:color="#E2E5EC" />
+</shape>

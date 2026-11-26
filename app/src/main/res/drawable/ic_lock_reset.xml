@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Padlock vector icon for the Forgot Password screen -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Shackle -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M17,8h-1V6c0,-2.21 -1.79,-4 -4,-4S8,3.79 8,6v2H7c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h10c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zM10,6c0,-1.1 0.9,-2 2,-2s2,0.9 2,2v2h-4V6z" />
+    <!-- Lock body highlight -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M7,10h10v10H7z" />
+    <!-- Keyhole -->
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M12,13.5c-0.83,0 -1.5,0.67 -1.5,1.5 0,0.55 0.3,1.03 0.75,1.29L10.5,18h3l-0.25,-1.71c0.45,-0.26 0.75,-0.74 0.75,-1.29 0,-0.83 -0.67,-1.5 -1.5,-1.5z" />
+</vector>

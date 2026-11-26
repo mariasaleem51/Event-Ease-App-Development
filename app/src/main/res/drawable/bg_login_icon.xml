@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Oval purple gradient background for the EventEase logo icon container -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:angle="135"
+        android:startColor="#7B2CBF"
+        android:endColor="#5A189A"
+        android:type="linear" />
+    <stroke
+        android:width="2dp"
+        android:color="#E0AAFF" />
+</shape>

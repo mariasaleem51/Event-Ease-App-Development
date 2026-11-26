@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/splashRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_purple_gradient"
+    tools:context=".SplashActivity">
+
+    <!-- Decorative Outer Glow Circle behind logo -->
+    <View
+        android:id="@+id/bubbleOuterGlow"
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:background="@drawable/bg_splash_bubble_glow"
+        app:layout_constraintBottom_toBottomOf="@+id/iconContainer"
+        app:layout_constraintEnd_toEndOf="@+id/iconContainer"
+        app:layout_constraintStart_toStartOf="@+id/iconContainer"
+        app:layout_constraintTop_toTopOf="@+id/iconContainer" />
+
+    <!-- Decorative Concentric Ring behind logo -->
+    <View
+        android:id="@+id/bubbleRing"
+        android:layout_width="170dp"
+        android:layout_height="170dp"
+        android:background="@drawable/bg_splash_ring"
+        app:layout_constraintBottom_toBottomOf="@+id/iconContainer"
+        app:layout_constraintEnd_toEndOf="@+id/iconContainer"
+        app:layout_constraintStart_toStartOf="@+id/iconContainer"
+        app:layout_constraintTop_toTopOf="@+id/iconContainer" />
+
+    <!-- Decorative Top-Left Floating Bubble -->
+    <View
+        android:id="@+id/bubbleTopLeft"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="40dp"
+        android:background="@drawable/bg_splash_bubble_light"
+        app:layout_constraintBottom_toTopOf="@+id/iconContainer"
+        app:layout_constraintEnd_toStartOf="@+id/iconContainer" />
+
+    <!-- Decorative Top-Right Floating Bubble -->
+    <View
+        android:id="@+id/bubbleTopRight"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_splash_bubble_glow"
+        app:layout_constraintBottom_toTopOf="@+id/iconContainer"
+        app:layout_constraintStart_toEndOf="@+id/iconContainer" />
+
+    <!-- Decorative Bottom-Left Floating Bubble -->
+    <View
+        android:id="@+id/bubbleBottomLeft"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="30dp"
+        android:background="@drawable/bg_splash_bubble_light"
+        app:layout_constraintEnd_toStartOf="@+id/iconContainer"
+        app:layout_constraintTop_toBottomOf="@+id/iconContainer" />
+
+    <!-- Decorative Bottom-Right Floating Bubble -->
+    <View
+        android:id="@+id/bubbleBottomRight"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="30dp"
+        android:background="@drawable/bg_splash_bubble_light"
+        app:layout_constraintStart_toEndOf="@+id/iconContainer"
+        app:layout_constraintTop_toBottomOf="@+id/iconContainer" />
+
+    <!-- Decorative Top Corner Accent Bubble -->
+    <View
+        android:id="@+id/bubbleCornerTop"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginTop="-40dp"
+        android:layout_marginEnd="-40dp"
+        android:background="@drawable/bg_splash_bubble_glow"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Rounded icon container -->
+    <FrameLayout
+        android:id="@+id/iconContainer"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:background="@drawable/bg_icon_card"
+        android:elevation="6dp"
+        app:layout_constraintBottom_toTopOf="@+id/tvAppName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed">
+
+        <ImageView
+            android:id="@+id/ivAppIcon"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_event_calendar" />
+    </FrameLayout>
+
+    <!-- App Name -->
+    <TextView
+        android:id="@+id/tvAppName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:elevation="4dp"
+        android:text="@string/splash_app_name"
+        android:textColor="#FFFFFF"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/tvTagline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/iconContainer" />
+
+    <!-- Subtitle / Tagline -->
+    <TextView
+        android:id="@+id/tvTagline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:elevation="4dp"
+        android:paddingHorizontal="24dp"
+        android:text="@string/splash_tagline"
+        android:textAlignment="center"
+        android:textColor="#E6FFFFFF"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvAppName" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
