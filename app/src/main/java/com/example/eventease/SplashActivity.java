@@ -7,13 +7,12 @@ import android.os.Handler;
 import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.splashscreen.SplashScreen;
 
 import java.util.concurrent.Executors;
 
 /**
  * Splash screen for EventEase.
- * Installs system splash screen handling and displays custom layout for 3 seconds.
+ * Displays custom layout with logo and tagline for 3 seconds.
  */
 public class SplashActivity extends AppCompatActivity {
 
@@ -25,24 +24,33 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        SplashScreen.installSplashScreen(this);
+        EventEaseThemeHelper.applyTheme(this);
         super.onCreate(savedInstanceState);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(android.graphics.Color.parseColor("#6021C0"));
+            getWindow().setNavigationBarColor(android.graphics.Color.parseColor("#6021C0"));
+        }
+
         setContentView(R.layout.activity_splash);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
 
+        try {
+            FirebaseEventsHelper.ensureInitialized(this);
+        } catch (Exception ignored) {
+        }
+
         Executors.newSingleThreadExecutor().execute(() -> {
             try {
-                if (com.google.firebase.FirebaseApp.getApps(SplashActivity.this).isEmpty()) {
-                    com.google.firebase.FirebaseApp.initializeApp(SplashActivity.this);
-                }
-                FirebaseEventsHelper.ensureInitialized(SplashActivity.this);
                 EventsListStore.loadFromPreferences(SplashActivity.this);
                 FirebaseEventsHelper.fetchEvents(SplashActivity.this, null);
                 GuestStore.syncAllEventsGuestsToFirebase(SplashActivity.this);
                 BudgetStore.syncAllEventsBudgetsToFirebase(SplashActivity.this);
+                VenueStore.syncVenuesToFirebase(SplashActivity.this);
+                EventEaseAiRepository.getInstance(SplashActivity.this);
             } catch (Exception ignored) {
             }
         });

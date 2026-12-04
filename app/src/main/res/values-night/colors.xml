@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Semantic App Theme Colors (Dark Mode) -->
+    <color name="bg_main">#121218</color>
+    <color name="bg_card">#1E1E2A</color>
+    <color name="bg_input">#282736</color>
+    <color name="border_input">#3E3D52</color>
+    <color name="text_main">#F5F5FA</color>
+    <color name="text_sub">#A09EB8</color>
+    <color name="divider_line">#2A293E</color>
+    <color name="bottom_bar_bg">#181824</color>
+    <color name="header_start">#3A1260</color>
+    <color name="header_center">#2E0C4F</color>
+    <color name="header_end">#22073C</color>
+</resources>

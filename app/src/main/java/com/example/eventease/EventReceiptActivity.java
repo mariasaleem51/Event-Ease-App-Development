@@ -9,7 +9,6 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -21,7 +20,7 @@ import java.util.Locale;
 /**
  * Event-specific Receipt Activity displaying invoice breakdown, itemized expenses,
  * total spent, advance paid, and balance due for the specific event.
- * Activates Save, Print (opens PrintPreviewActivity), and Edit Details.
+ * Focuses strictly on Edit Details, Download PDF, and WhatsApp Share actions.
  */
 public class EventReceiptActivity extends AppCompatActivity {
 
@@ -40,9 +39,9 @@ public class EventReceiptActivity extends AppCompatActivity {
     private TextView tvReceiptTotal;
     private TextView tvReceiptAdvance;
     private TextView tvReceiptBalance;
-    private Button btnPrintReceipt;
-    private Button btnSaveReceipt;
     private Button btnEditReceiptDetails;
+    private Button btnDownloadPdf;
+    private Button btnWhatsAppShare;
 
     private String eventTitle = "Birthday Party";
     private String eventDateTime = "12 Dec 2026 · 7:00 PM";
@@ -122,9 +121,9 @@ public class EventReceiptActivity extends AppCompatActivity {
         tvReceiptTotal = findViewById(R.id.tvReceiptTotal);
         tvReceiptAdvance = findViewById(R.id.tvReceiptAdvance);
         tvReceiptBalance = findViewById(R.id.tvReceiptBalance);
-        btnPrintReceipt = findViewById(R.id.btnPrintReceipt);
-        btnSaveReceipt = findViewById(R.id.btnSaveReceipt);
         btnEditReceiptDetails = findViewById(R.id.btnEditReceiptDetails);
+        btnDownloadPdf = findViewById(R.id.btnDownloadPdf);
+        btnWhatsAppShare = findViewById(R.id.btnWhatsAppShare);
     }
 
     private void setupActions() {
@@ -132,36 +131,19 @@ public class EventReceiptActivity extends AppCompatActivity {
             btnBackReceipt.setOnClickListener(v -> finish());
         }
 
-        if (btnSaveReceipt != null) {
-            btnSaveReceipt.setEnabled(true);
-            btnSaveReceipt.setClickable(true);
-            btnSaveReceipt.setAlpha(1.0f);
-            btnSaveReceipt.setOnClickListener(v -> {
+        if (btnDownloadPdf != null) {
+            btnDownloadPdf.setOnClickListener(v -> {
                 int receiptNum = Math.abs(eventTitle.hashCode() % 9000) + 1000;
                 String receiptNoStr = "EE-" + String.format(Locale.US, "%04d", receiptNum);
-                Intent intent = new Intent(EventReceiptActivity.this, SaveReceiptActivity.class);
-                intent.putExtra(SaveReceiptActivity.EXTRA_RECEIPT_NO, receiptNoStr);
-                intent.putExtra(SaveReceiptActivity.EXTRA_EVENT_TITLE, eventTitle);
-                intent.putExtra(SaveReceiptActivity.EXTRA_EVENT_DATE_TIME, eventDateTime);
-                intent.putExtra(SaveReceiptActivity.EXTRA_EVENT_LOCATION, eventLocation);
-                intent.putExtra(SaveReceiptActivity.EXTRA_EVENT_GUESTS, eventGuests);
-                intent.putExtra(SaveReceiptActivity.EXTRA_EVENT_BUDGET, String.valueOf(totalBudget));
-                startActivity(intent);
+                ReceiptPdfHelper.downloadReceiptPdf(this, eventTitle, eventDateTime, eventLocation, eventGuests, totalBudget, receiptNoStr);
             });
         }
 
-        if (btnPrintReceipt != null) {
-            btnPrintReceipt.setEnabled(true);
-            btnPrintReceipt.setClickable(true);
-            btnPrintReceipt.setAlpha(1.0f);
-            btnPrintReceipt.setOnClickListener(v -> {
-                Intent intent = new Intent(EventReceiptActivity.this, PrintSuccessActivity.class);
-                intent.putExtra(PrintSuccessActivity.EXTRA_EVENT_TITLE, eventTitle);
-                intent.putExtra(PrintSuccessActivity.EXTRA_EVENT_DATE_TIME, eventDateTime);
-                intent.putExtra(PrintSuccessActivity.EXTRA_EVENT_LOCATION, eventLocation);
-                intent.putExtra(PrintSuccessActivity.EXTRA_EVENT_GUESTS, eventGuests);
-                intent.putExtra(PrintSuccessActivity.EXTRA_EVENT_BUDGET, String.valueOf(totalBudget));
-                startActivity(intent);
+        if (btnWhatsAppShare != null) {
+            btnWhatsAppShare.setOnClickListener(v -> {
+                int receiptNum = Math.abs(eventTitle.hashCode() % 9000) + 1000;
+                String receiptNoStr = "EE-" + String.format(Locale.US, "%04d", receiptNum);
+                ReceiptPdfHelper.shareReceiptViaWhatsApp(this, eventTitle, eventDateTime, eventLocation, eventGuests, totalBudget, receiptNoStr);
             });
         }
 

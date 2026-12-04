@@ -1,0 +1,21 @@
+{
+  "input_order": "events + themes + venues, each as 0 or 1",
+  "events": [
+    "Birthday",
+    "Wedding",
+    "Engagement",
+    "Graduation",
+    "Corporate",
+    "Anniversary"
+  ],
+  "themes": [
+    "Elegant",
+    "Floral",
+    "Minimal",
+    "Luxury"
+  ],
+  "venues": [
+    "Outdoor",
+    "Indoor"
+  ]
+}

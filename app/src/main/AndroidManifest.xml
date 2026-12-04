@@ -1,122 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Required for network/Firebase Realtime Database access -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Adjustable application settings and registered activities -->
     <application
         android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:enableOnBackInvokedCallback="true"
-        android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/ic_event_calendar"
         android:label="@string/app_name"
         android:roundIcon="@drawable/ic_event_calendar"
         android:supportsRtl="true"
-        android:theme="@style/Theme.EventEase"
-        tools:targetApi="33">
+        android:theme="@style/Theme.EventEase">
 
         <activity
             android:name=".SplashActivity"
-            android:exported="true"
-            android:theme="@style/Theme.EventEase.Splash">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".LoginActivity"
+        <activity android:name=".LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SignUpActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ForgotPasswordActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CheckEmailActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MoreCategoriesActivity" android:exported="false" />
+        <activity android:name=".AllEventsActivity" android:exported="false" />
+        <activity android:name=".BudgetDetailsActivity" android:exported="false" />
+        <activity android:name=".CreateEventActivity" android:exported="false" />
+        <activity android:name=".EditEventActivity" android:exported="false" />
+        <activity android:name=".EventDetailsActivity" android:exported="false" />
+        <activity android:name=".GuestManagementActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CalendarActivity" android:exported="false" />
+        <activity android:name=".EventReceiptActivity" android:exported="false" />
+        <activity android:name=".PrintPreviewActivity" android:exported="false" />
+        <activity android:name=".PrintSuccessActivity" android:exported="false" />
+        <activity android:name=".SaveReceiptActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ReceiptSavedActivity" android:exported="false" />
+        <activity android:name=".ViewReceiptPhotoActivity" android:exported="false" />
+        <activity android:name=".AiRecommendedPlansActivity" android:exported="false" />
+        <activity android:name=".AiPlanDetailsActivity" android:exported="false" />
+        <activity android:name=".ChangePasswordActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".PrivacyPolicyActivity" android:exported="false" />
+        <activity android:name=".VenueDetailsActivity" android:exported="false" />
+
+        <receiver android:name=".EventReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.example.eventease.ACTION_EVENT_REMINDER" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.eventease.provider"
             android:exported="false"
-            android:theme="@style/Theme.EventEase"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".SignUpActivity"
-            android:exported="false"
-            android:theme="@style/Theme.EventEase"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ForgotPasswordActivity"
-            android:exported="false"
-            android:theme="@style/Theme.EventEase"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".CheckEmailActivity"
-            android:exported="false"
-            android:theme="@style/Theme.EventEase" />
-
-        <activity
-            android:name=".MainActivity"
-            android:exported="false"
-            android:theme="@style/Theme.EventEase"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".MoreCategoriesActivity"
-            android:exported="false"
-            android:theme="@style/Theme.EventEase" />
-
-        <activity
-            android:name=".AllEventsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".BudgetDetailsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".CreateEventActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".EditEventActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".EventDetailsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".GuestManagementActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".CalendarActivity"
-            android:exported="false"
-            android:theme="@style/Theme.EventEase" />
-
-        <activity
-            android:name=".EventReceiptActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".PrintPreviewActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".PrintSuccessActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".SaveReceiptActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ReceiptSavedActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ViewReceiptPhotoActivity"
-            android:exported="false" />
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 

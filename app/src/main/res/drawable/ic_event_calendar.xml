@@ -1,37 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="48dp"
-    android:height="48dp"
-    android:viewportWidth="48"
-    android:viewportHeight="48">
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
 
-    <!-- Outer Pill Badge Background -->
+    <!-- Outer Concentric Orbit Ring 1 -->
     <path
-        android:fillColor="#7B2CBF"
-        android:pathData="M24,2 C36.15,2 46,11.85 46,24 C46,36.15 36.15,46 24,46 C11.85,46 2,36.15 2,24 C2,11.85 11.85,2 24,2 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#8A55EB"
+        android:strokeWidth="1.5"
+        android:pathData="M80,10 C118.6,10 150,41.4 150,80 C150,118.6 118.6,150 80,150 C41.4,150 10,118.6 10,80 C10,41.4 41.4,10 80,10 Z" />
 
-    <!-- Main Calendar Body -->
+    <!-- Outer Concentric Orbit Ring 2 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#A87BFA"
+        android:strokeWidth="1"
+        android:pathData="M80,26 C109.8,26 134,50.2 134,80 C134,109.8 109.8,134 80,134 C50.2,134 26,109.8 26,80 C26,50.2 50.2,26 80,26 Z" />
+
+    <!-- Center Dark Purple Circle Container -->
+    <path
+        android:fillColor="#2D0B6B"
+        android:pathData="M80,40 C102.1,40 120,57.9 120,80 C120,102.1 102.1,120 80,120 C57.9,120 40,102.1 40,80 C40,57.9 57.9,40 80,40 Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#5B29B8"
+        android:strokeWidth="2"
+        android:pathData="M80,42 C101,42 118,59 118,80 C118,101 101,118 80,118 C59,118 42,101 42,80 C42,59 59,42 80,42 Z" />
+
+    <!-- Yellow Binding Pins -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M68,52 C69.1,52 70,52.9 70,54 L70,58 C70,59.1 69.1,60 68,60 C66.9,60 66,59.1 66,58 L66,54 C66,52.9 66.9,52 68,52 Z M92,52 C93.1,52 94,52.9 94,54 L94,58 C94,59.1 93.1,60 92,60 C90.9,60 90,59.1 90,58 L90,54 C90,52.9 90.9,52 92,52 Z" />
+
+    <!-- Calendar Card Base (White Body) -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M13,12 L35,12 C37.2,12 39,13.8 39,16 L39,36 C39,38.2 37.2,40 35,40 L13,40 C10.8,40 9,38.2 9,36 L9,16 C9,13.8 10.8,12 13,12 Z" />
+        android:pathData="M60,56 L100,56 C102.2,56 104,57.8 104,60 L104,96 C104,98.2 102.2,100 100,100 L60,100 C57.8,100 56,98.2 56,96 L56,60 C56,57.8 57.8,56 60,56 Z" />
 
-    <!-- Calendar Rings -->
+    <!-- Calendar Header Bar (Purple) -->
+    <path
+        android:fillColor="#6021C0"
+        android:pathData="M60,56 L100,56 C102.2,56 104,57.8 104,60 L104,66 L56,66 L56,60 C56,57.8 57.8,56 60,56 Z" />
+
+    <!-- Calendar Dots Row -->
+    <path
+        android:fillColor="#D8D8D8"
+        android:pathData="M63,72 C63.8,72 64.5,72.7 64.5,73.5 C64.5,74.3 63.8,75 63,75 C62.2,75 61.5,74.3 61.5,73.5 C61.5,72.7 62.2,72 63,72 Z M74,72 C74.8,72 75.5,72.7 75.5,73.5 C75.5,74.3 74.8,75 74,75 C73.2,75 72.5,74.3 72.5,73.5 C72.5,72.7 73.2,72 74,72 Z M86,72 C86.8,72 87.5,72.7 87.5,73.5 C87.5,74.3 86.8,75 86,75 C85.2,75 84.5,74.3 84.5,73.5 C84.5,72.7 85.2,72 86,72 Z M97,72 C97.8,72 98.5,72.7 98.5,73.5 C98.5,74.3 97.8,75 97,75 C96.2,75 95.5,74.3 95.5,73.5 C95.5,72.7 96.2,72 97,72 Z" />
+
+    <!-- Golden Star Accent inside Calendar -->
     <path
         android:fillColor="#FFD700"
-        android:pathData="M17,8 C18.1,8 19,8.9 19,10 L19,14 C19,15.1 18.1,16 17,16 C15.9,16 15,15.1 15,14 L15,10 C15,8.9 15.9,8 17,8 Z M31,8 C32.1,8 33,8.9 33,10 L33,14 C33,15.1 32.1,16 31,16 C29.9,16 29,15.1 29,14 L29,10 C29,8.9 29.9,8 31,8 Z" />
+        android:pathData="M80,78 L82.5,83 L88,83.8 L84,87.7 L85,93.2 L80,90.6 L75,93.2 L76,87.7 L72,83.8 L77.5,83 Z" />
 
-    <!-- Calendar Header Line -->
+    <!-- Top Right Sparkle Star -->
     <path
-        android:fillColor="#9865F0"
-        android:pathData="M9,16 L39,16 L39,22 L9,22 Z" />
+        android:fillColor="#FFE082"
+        android:pathData="M112,48 L113.5,51.5 L117,53 L113.5,54.5 L112,58 L110.5,54.5 L107,53 L110.5,51.5 Z" />
 
-    <!-- Central Glowing Star Accent -->
+    <!-- Bottom Left Tiny Sparkle -->
     <path
-        android:fillColor="#FFD700"
-        android:pathData="M24,24 L25.8,27.7 L29.9,28.3 L26.9,31.2 L27.6,35.3 L24,33.4 L20.4,35.3 L21.1,31.2 L18.1,28.3 L22.2,27.7 Z" />
+        android:fillColor="#FFF59D"
+        android:pathData="M48,96 L48.8,98.2 L51,99 L48.8,99.8 L48,102 L47.2,99.8 L45,99 L47.2,98.2 Z" />
 
-    <!-- Diamond Sparkle Accent -->
-    <path
-        android:fillColor="#00F2FE"
-        android:pathData="M33,26 L34,27.5 L35.5,28.5 L34,29.5 L33,31 L32,29.5 L30.5,28.5 L32,27.5 Z" />
 </vector>

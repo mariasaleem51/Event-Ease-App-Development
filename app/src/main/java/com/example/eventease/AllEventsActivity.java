@@ -40,6 +40,7 @@ public class AllEventsActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EventEaseThemeHelper.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_all_events);
 
@@ -151,22 +152,28 @@ public class AllEventsActivity extends AppCompatActivity {
             topRow.setOrientation(LinearLayout.HORIZONTAL);
             topRow.setGravity(Gravity.CENTER_VERTICAL);
 
-            // Icon Badge container replacing date box
-            FrameLayout iconBox = new FrameLayout(this);
-            iconBox.setBackgroundResource(R.drawable.bg_logo_container);
-            int boxSize = Math.round(46 * d);
-            iconBox.setLayoutParams(new LinearLayout.LayoutParams(boxSize, boxSize));
+            // Date Box with Day and clean Month abbreviation
+            LinearLayout dateBox = new LinearLayout(this);
+            dateBox.setOrientation(LinearLayout.VERTICAL);
+            dateBox.setGravity(Gravity.CENTER);
+            dateBox.setBackgroundResource(R.drawable.bg_date_box_purple);
+            int boxSize = Math.round(52 * d);
+            dateBox.setLayoutParams(new LinearLayout.LayoutParams(boxSize, boxSize));
 
-            ImageView ivIcon = new ImageView(this);
-            int iconSize = Math.round(26 * d);
-            FrameLayout.LayoutParams iconLp = new FrameLayout.LayoutParams(iconSize, iconSize);
-            iconLp.gravity = Gravity.CENTER;
-            ivIcon.setLayoutParams(iconLp);
-            ivIcon.setImageResource(R.drawable.ic_eventease_star_logo);
-            ivIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            ivIcon.setContentDescription("Event Logo");
+            TextView tvDay = new TextView(this);
+            tvDay.setText(event.day != null ? event.day : "15");
+            tvDay.setTextColor(Color.parseColor("#6A35E8"));
+            tvDay.setTextSize(15f);
+            tvDay.setTypeface(tvDay.getTypeface(), Typeface.BOLD);
 
-            iconBox.addView(ivIcon);
+            TextView tvMonth = new TextView(this);
+            tvMonth.setText(FirebaseEventsHelper.getCleanMonthName(event.month));
+            tvMonth.setTextColor(Color.parseColor("#6A35E8"));
+            tvMonth.setTextSize(10.5f);
+            tvMonth.setTypeface(tvMonth.getTypeface(), Typeface.BOLD);
+
+            dateBox.addView(tvDay);
+            dateBox.addView(tvMonth);
 
             LinearLayout infoCol = new LinearLayout(this);
             infoCol.setOrientation(LinearLayout.VERTICAL);
@@ -202,7 +209,7 @@ public class AllEventsActivity extends AppCompatActivity {
             int bPadV = Math.round(4 * d);
             tvBadge.setPadding(bPadH, bPadV, bPadH, bPadV);
 
-            topRow.addView(iconBox);
+            topRow.addView(dateBox);
             topRow.addView(infoCol);
             topRow.addView(tvBadge);
 

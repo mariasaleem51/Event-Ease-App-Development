@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F6FC">
+    android:background="@color/bg_main">
 
     <!-- Sliding ViewPager2 container for horizontal page swiping -->
     <androidx.viewpager2.widget.ViewPager2
@@ -20,7 +20,7 @@
         android:id="@+id/bottomBar"
         android:layout_width="0dp"
         android:layout_height="68dp"
-        android:background="#FFFFFF"
+        android:background="@color/bottom_bar_bg"
         android:elevation="8dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -193,12 +193,11 @@
 
                 <ImageView
                     android:id="@+id/icNavProfile"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:contentDescription="@string/app_name"
-                    android:src="@android:drawable/ic_menu_myplaces"
-                    app:tint="#6E6D80" />
+                    android:src="@drawable/ic_user_profile_avatar" />
             </FrameLayout>
 
             <TextView

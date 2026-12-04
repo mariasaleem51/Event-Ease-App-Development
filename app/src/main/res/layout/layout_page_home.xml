@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_main"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -58,19 +59,20 @@
 
                 <FrameLayout
                     android:id="@+id/btnProfileTop"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
                     android:background="@drawable/bg_logo_container"
                     android:clickable="false"
-                    android:enabled="false">
+                    android:enabled="false"
+                    android:padding="2dp">
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:contentDescription="@string/app_name"
-                        android:src="@android:drawable/ic_menu_myplaces"
-                        app:tint="#FFFFFF" />
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_user_profile_avatar" />
                 </FrameLayout>
             </LinearLayout>
 
@@ -137,7 +139,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Upcoming Events"
-                    android:textColor="#181826"
+                    android:textColor="@color/text_main"
                     android:textSize="17sp"
                     android:textStyle="bold" />
 
@@ -200,7 +202,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Birthday Party"
-                        android:textColor="#181826"
+                        android:textColor="@color/text_main"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -209,7 +211,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="7:00 PM · 30 guests"
-                        android:textColor="#6E6D80"
+                        android:textColor="@color/text_sub"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -272,7 +274,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Wedding"
-                        android:textColor="#181826"
+                        android:textColor="@color/text_main"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -281,7 +283,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="6:00 PM · 200 guests"
-                        android:textColor="#6E6D80"
+                        android:textColor="@color/text_sub"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -310,7 +312,7 @@
                 android:layout_height="wrap_content"
                 android:paddingHorizontal="18dp"
                 android:text="Event Categories"
-                android:textColor="#181826"
+                android:textColor="@color/text_main"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -329,7 +331,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <!-- Category 1: Birthday (Non-clickable) -->
+                    <!-- Category 1: Birthday -->
                     <LinearLayout
                         android:id="@+id/layoutCategoryBirthday"
                         android:layout_width="76dp"
@@ -359,11 +361,11 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="Birthday"
-                            android:textColor="#2A293A"
+                            android:textColor="@color/text_main"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <!-- Category 2: Wedding (Non-clickable) -->
+                    <!-- Category 2: Wedding -->
                     <LinearLayout
                         android:id="@+id/layoutCategoryWedding"
                         android:layout_width="76dp"
@@ -393,11 +395,11 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="Wedding"
-                            android:textColor="#2A293A"
+                            android:textColor="@color/text_main"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <!-- Category 3: Engagement (Non-clickable) -->
+                    <!-- Category 3: Engagement -->
                     <LinearLayout
                         android:id="@+id/layoutCategoryEngagement"
                         android:layout_width="76dp"
@@ -427,11 +429,11 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="Engagement"
-                            android:textColor="#2A293A"
+                            android:textColor="@color/text_main"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <!-- Category 4: Party (Non-clickable) -->
+                    <!-- Category 4: Party -->
                     <LinearLayout
                         android:id="@+id/layoutCategoryParty"
                         android:layout_width="76dp"
@@ -461,11 +463,11 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="Party"
-                            android:textColor="#2A293A"
+                            android:textColor="@color/text_main"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <!-- Category 5: Corporate (Non-clickable) -->
+                    <!-- Category 5: Corporate -->
                     <LinearLayout
                         android:id="@+id/layoutCategoryCorporate"
                         android:layout_width="76dp"
@@ -495,11 +497,11 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="Corporate"
-                            android:textColor="#2A293A"
+                            android:textColor="@color/text_main"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <!-- Category 6: More (ONLY CLICKABLE CATEGORY) -->
+                    <!-- Category 6: More -->
                     <LinearLayout
                         android:id="@+id/layoutCategoryMore"
                         android:layout_width="76dp"
@@ -528,7 +530,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="More"
-                            android:textColor="#2A293A"
+                            android:textColor="@color/text_main"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>

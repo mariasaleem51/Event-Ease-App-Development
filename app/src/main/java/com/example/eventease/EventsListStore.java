@@ -54,7 +54,7 @@ public class EventsListStore {
         ) {
             this.id = id;
             this.day = day;
-            this.month = month;
+            this.month = FirebaseEventsHelper.getCleanMonthName(month);
             this.title = title;
             this.timeAndGuests = timeAndGuests;
             this.status = status;
@@ -140,8 +140,6 @@ public class EventsListStore {
                 prefsLoaded = true;
                 saveToPreferences(context);
             }
-            GuestStore.syncAllEventsGuestsToFirebase(context);
-            BudgetStore.syncAllEventsBudgetsToFirebase(context);
         } catch (Exception e) {
             Log.w(TAG, "Error loading events from preferences", e);
         }

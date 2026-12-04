@@ -69,6 +69,42 @@ public class CreateEventActivity extends AppCompatActivity {
         bindViews();
         setupCategoryChips();
         setupActions();
+        handlePrefillData();
+    }
+
+    private void handlePrefillData() {
+        if (getIntent() == null) return;
+
+        String prefillTitle = getIntent().getStringExtra("extra_prefill_title");
+        if (prefillTitle != null && etEventName != null) {
+            etEventName.setText(prefillTitle);
+        }
+
+        String prefillCategory = getIntent().getStringExtra("extra_prefill_category");
+        if (prefillCategory != null) {
+            for (String cat : CATEGORIES) {
+                if (cat.equalsIgnoreCase(prefillCategory)) {
+                    selectedCategory = cat;
+                    break;
+                }
+            }
+            updateChipsStyle();
+        }
+
+        String prefillGuests = getIntent().getStringExtra("extra_prefill_guests");
+        if (prefillGuests != null && etExpectedGuests != null) {
+            etExpectedGuests.setText(prefillGuests);
+        }
+
+        String prefillBudget = getIntent().getStringExtra("extra_prefill_budget");
+        if (prefillBudget != null && etEstimatedBudget != null) {
+            etEstimatedBudget.setText(prefillBudget);
+        }
+
+        String prefillLocation = getIntent().getStringExtra("extra_prefill_location");
+        if (prefillLocation != null && etEventLocation != null) {
+            etEventLocation.setText(prefillLocation);
+        }
     }
 
     private void bindViews() {
@@ -201,6 +237,7 @@ public class CreateEventActivity extends AppCompatActivity {
             );
 
             FirebaseEventsHelper.saveEvent(this, item);
+            SoundEffectsHelper.playSuccessTring(this);
             Toast.makeText(this, "Saved: " + title, Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(CreateEventActivity.this, AllEventsActivity.class);

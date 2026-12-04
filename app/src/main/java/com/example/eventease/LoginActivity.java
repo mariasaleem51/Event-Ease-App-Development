@@ -10,6 +10,7 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
+import android.util.Log;
 import android.util.Patterns;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -18,10 +19,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 /**
- * Login screen that opens MainActivity directly after login or "Continue with Google"
- * without any Firebase dependency.
+ * Login screen that defaults to Light Mode when app starts and validates user
+ * credentials with theme-aware styling.
  */
 public class LoginActivity extends AppCompatActivity {
 
@@ -51,6 +53,17 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Light mode is DEFAULT when app opens unless user toggling dark mode saved true
+        try {
+            SharedPreferences themePrefs = getSharedPreferences("EventEaseThemePrefs", MODE_PRIVATE);
+            boolean isDarkMode = themePrefs.getBoolean("is_dark_mode", false);
+            int targetMode = isDarkMode ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
+            if (AppCompatDelegate.getDefaultNightMode() != targetMode) {
+                AppCompatDelegate.setDefaultNightMode(targetMode);
+            }
+        } catch (Exception ignored) {}
+
         setContentView(R.layout.activity_login);
 
         if (getSupportActionBar() != null) {
@@ -140,18 +153,28 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void connectWithGoogle() {
-        String gmail = DEFAULT_GOOGLE_EMAIL.trim().toLowerCase();
-        if (etEmail != null) {
-            etEmail.setText(gmail);
+        try {
+            String gmail = DEFAULT_GOOGLE_EMAIL.trim().toLowerCase();
+            if (etEmail != null) {
+                etEmail.setText(gmail);
+            }
+
+            SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
+            editor.putBoolean(KEY_REMEMBER_ME, true);
+            editor.putString(KEY_SAVED_EMAIL, gmail);
+            editor.apply();
+
+            SharedPreferences.Editor accountEditor = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE).edit();
+            accountEditor.putString(SignUpActivity.KEY_REGISTERED_EMAIL, gmail);
+            accountEditor.putString(SignUpActivity.KEY_REGISTERED_NAME, "Maria");
+            accountEditor.apply();
+
+            Toast.makeText(this, "Welcome, Maria", Toast.LENGTH_SHORT).show();
+            navigateToHome();
+        } catch (Exception e) {
+            Log.e("LoginActivity", "Google connect error", e);
+            navigateToHome();
         }
-
-        SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
-        editor.putBoolean(KEY_REMEMBER_ME, true);
-        editor.putString(KEY_SAVED_EMAIL, gmail);
-        editor.apply();
-
-        Toast.makeText(this, "Welcome, Maria", Toast.LENGTH_SHORT).show();
-        navigateToHome();
     }
 
     private void attemptLogin() {
@@ -199,6 +222,18 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
+        // Validate updated password if changed via ChangePasswordActivity
+        SharedPreferences accountPrefs = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE);
+        String updatedPassword = accountPrefs.getString(ChangePasswordActivity.KEY_REGISTERED_PASSWORD, "");
+        if (!TextUtils.isEmpty(updatedPassword) && !updatedPassword.equals(password)) {
+            if (etPassword != null) {
+                etPassword.setError("Incorrect password. Please use your new password.");
+                etPassword.requestFocus();
+            }
+            Toast.makeText(this, "Incorrect password. Please enter your updated password.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
         if (cbRememberMe != null && cbRememberMe.isChecked()) {
             editor.putBoolean(KEY_REMEMBER_ME, true);
@@ -219,7 +254,13 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void navigateToHome() {
-        startActivity(new Intent(LoginActivity.this, TARGET_HOME_ACTIVITY));
-        finish();
+        try {
+            Intent intent = new Intent(LoginActivity.this, TARGET_HOME_ACTIVITY);
+            intent.putExtra(MainActivity.EXTRA_USER_NAME, "Maria");
+            startActivity(intent);
+            finish();
+        } catch (Exception e) {
+            Log.e("LoginActivity", "Failed to navigate to MainActivity", e);
+        }
     }
 }

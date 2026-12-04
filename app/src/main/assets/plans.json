@@ -1,0 +1,1730 @@
+{
+  "Elegant Garden Birthday Party": {
+    "event_type": "Birthday",
+    "theme": "Elegant",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 1600,
+    "typical_guests": 30,
+    "description": "An elegant birthday party in an open outdoor setting, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Cake table and balloon garland",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Finger sandwiches and samosas",
+      "Mini pasta cups",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Plan music and games",
+      "Arrange a rain backup"
+    ]
+  },
+  "Elegant Hall Birthday Party": {
+    "event_type": "Birthday",
+    "theme": "Elegant",
+    "venue_type": "Indoor",
+    "cost_per_guest": 2000,
+    "typical_guests": 30,
+    "description": "An elegant birthday party in an indoor hall, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Cake table and balloon garland",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Finger sandwiches and samosas",
+      "Mini pasta cups",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 35,
+      "Decoration": 25,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Plan music and games",
+      "Book the hall"
+    ]
+  },
+  "Floral Garden Birthday Party": {
+    "event_type": "Birthday",
+    "theme": "Floral",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 1350,
+    "typical_guests": 30,
+    "description": "A floral birthday party in an open outdoor setting, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Cake table and balloon garland",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Finger sandwiches and samosas",
+      "Mini pasta cups",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 35,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Plan music and games",
+      "Arrange a rain backup"
+    ]
+  },
+  "Floral Hall Birthday Party": {
+    "event_type": "Birthday",
+    "theme": "Floral",
+    "venue_type": "Indoor",
+    "cost_per_guest": 1650,
+    "typical_guests": 30,
+    "description": "A floral birthday party in an indoor hall, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Cake table and balloon garland",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Finger sandwiches and samosas",
+      "Mini pasta cups",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Plan music and games",
+      "Book the hall"
+    ]
+  },
+  "Minimal Garden Birthday Party": {
+    "event_type": "Birthday",
+    "theme": "Minimal",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 950,
+    "typical_guests": 30,
+    "description": "A minimal birthday party in an open outdoor setting, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Cake table and balloon garland",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Finger sandwiches and samosas",
+      "Mini pasta cups",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 50,
+      "Decoration": 15,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Plan music and games",
+      "Arrange a rain backup"
+    ]
+  },
+  "Minimal Hall Birthday Party": {
+    "event_type": "Birthday",
+    "theme": "Minimal",
+    "venue_type": "Indoor",
+    "cost_per_guest": 1150,
+    "typical_guests": 30,
+    "description": "A minimal birthday party in an indoor hall, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Cake table and balloon garland",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Finger sandwiches and samosas",
+      "Mini pasta cups",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 50,
+      "Decoration": 10,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Plan music and games",
+      "Book the hall"
+    ]
+  },
+  "Luxury Garden Birthday Party": {
+    "event_type": "Birthday",
+    "theme": "Luxury",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 2450,
+    "typical_guests": 30,
+    "description": "A luxury birthday party in an open outdoor setting, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Cake table and balloon garland",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Finger sandwiches and samosas",
+      "Mini pasta cups",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 30,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Plan music and games",
+      "Arrange a rain backup"
+    ]
+  },
+  "Luxury Hall Birthday Party": {
+    "event_type": "Birthday",
+    "theme": "Luxury",
+    "venue_type": "Indoor",
+    "cost_per_guest": 2950,
+    "typical_guests": 30,
+    "description": "A luxury birthday party in an indoor hall, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Cake table and balloon garland",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Finger sandwiches and samosas",
+      "Mini pasta cups",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 30,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Plan music and games",
+      "Book the hall"
+    ]
+  },
+  "Elegant Lawn Wedding": {
+    "event_type": "Wedding",
+    "theme": "Elegant",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 3800,
+    "typical_guests": 200,
+    "description": "An elegant wedding in an open outdoor setting, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Decorated wedding stage",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Buffet dinner",
+      "BBQ and rice counter",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the caterer",
+      "Book the photographer",
+      "Arrange a rain backup"
+    ]
+  },
+  "Elegant Banquet Wedding": {
+    "event_type": "Wedding",
+    "theme": "Elegant",
+    "venue_type": "Indoor",
+    "cost_per_guest": 4600,
+    "typical_guests": 200,
+    "description": "An elegant wedding in an indoor hall, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Decorated wedding stage",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Buffet dinner",
+      "BBQ and rice counter",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 35,
+      "Decoration": 25,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the caterer",
+      "Book the photographer",
+      "Book the hall"
+    ]
+  },
+  "Floral Lawn Wedding": {
+    "event_type": "Wedding",
+    "theme": "Floral",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 3150,
+    "typical_guests": 200,
+    "description": "A floral wedding in an open outdoor setting, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Decorated wedding stage",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Buffet dinner",
+      "BBQ and rice counter",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 35,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the caterer",
+      "Book the photographer",
+      "Arrange a rain backup"
+    ]
+  },
+  "Floral Banquet Wedding": {
+    "event_type": "Wedding",
+    "theme": "Floral",
+    "venue_type": "Indoor",
+    "cost_per_guest": 3850,
+    "typical_guests": 200,
+    "description": "A floral wedding in an indoor hall, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Decorated wedding stage",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Buffet dinner",
+      "BBQ and rice counter",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the caterer",
+      "Book the photographer",
+      "Book the hall"
+    ]
+  },
+  "Minimal Lawn Wedding": {
+    "event_type": "Wedding",
+    "theme": "Minimal",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 2200,
+    "typical_guests": 200,
+    "description": "A minimal wedding in an open outdoor setting, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Decorated wedding stage",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Buffet dinner",
+      "BBQ and rice counter",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 50,
+      "Decoration": 15,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the caterer",
+      "Book the photographer",
+      "Arrange a rain backup"
+    ]
+  },
+  "Minimal Banquet Wedding": {
+    "event_type": "Wedding",
+    "theme": "Minimal",
+    "venue_type": "Indoor",
+    "cost_per_guest": 2700,
+    "typical_guests": 200,
+    "description": "A minimal wedding in an indoor hall, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Decorated wedding stage",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Buffet dinner",
+      "BBQ and rice counter",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 50,
+      "Decoration": 10,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the caterer",
+      "Book the photographer",
+      "Book the hall"
+    ]
+  },
+  "Luxury Lawn Wedding": {
+    "event_type": "Wedding",
+    "theme": "Luxury",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 5650,
+    "typical_guests": 200,
+    "description": "A luxury wedding in an open outdoor setting, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Decorated wedding stage",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Buffet dinner",
+      "BBQ and rice counter",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 30,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the caterer",
+      "Book the photographer",
+      "Arrange a rain backup"
+    ]
+  },
+  "Luxury Banquet Wedding": {
+    "event_type": "Wedding",
+    "theme": "Luxury",
+    "venue_type": "Indoor",
+    "cost_per_guest": 6950,
+    "typical_guests": 200,
+    "description": "A luxury wedding in an indoor hall, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Decorated wedding stage",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Buffet dinner",
+      "BBQ and rice counter",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 30,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the caterer",
+      "Book the photographer",
+      "Book the hall"
+    ]
+  },
+  "Elegant Garden Engagement": {
+    "event_type": "Engagement",
+    "theme": "Elegant",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 3000,
+    "typical_guests": 100,
+    "description": "An elegant engagement in an open outdoor setting, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Ring ceremony stage",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Sit-down dinner",
+      "Starters and soup",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the photographer",
+      "Arrange the ring ceremony",
+      "Arrange a rain backup"
+    ]
+  },
+  "Elegant Hall Engagement": {
+    "event_type": "Engagement",
+    "theme": "Elegant",
+    "venue_type": "Indoor",
+    "cost_per_guest": 3700,
+    "typical_guests": 100,
+    "description": "An elegant engagement in an indoor hall, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Ring ceremony stage",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Sit-down dinner",
+      "Starters and soup",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 35,
+      "Decoration": 25,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the photographer",
+      "Arrange the ring ceremony",
+      "Book the hall"
+    ]
+  },
+  "Floral Garden Engagement": {
+    "event_type": "Engagement",
+    "theme": "Floral",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 2500,
+    "typical_guests": 100,
+    "description": "A floral engagement in an open outdoor setting, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Ring ceremony stage",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Sit-down dinner",
+      "Starters and soup",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 35,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the photographer",
+      "Arrange the ring ceremony",
+      "Arrange a rain backup"
+    ]
+  },
+  "Floral Hall Engagement": {
+    "event_type": "Engagement",
+    "theme": "Floral",
+    "venue_type": "Indoor",
+    "cost_per_guest": 3100,
+    "typical_guests": 100,
+    "description": "A floral engagement in an indoor hall, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Ring ceremony stage",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Sit-down dinner",
+      "Starters and soup",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the photographer",
+      "Arrange the ring ceremony",
+      "Book the hall"
+    ]
+  },
+  "Minimal Garden Engagement": {
+    "event_type": "Engagement",
+    "theme": "Minimal",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 1750,
+    "typical_guests": 100,
+    "description": "A minimal engagement in an open outdoor setting, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Ring ceremony stage",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Sit-down dinner",
+      "Starters and soup",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 50,
+      "Decoration": 15,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the photographer",
+      "Arrange the ring ceremony",
+      "Arrange a rain backup"
+    ]
+  },
+  "Minimal Hall Engagement": {
+    "event_type": "Engagement",
+    "theme": "Minimal",
+    "venue_type": "Indoor",
+    "cost_per_guest": 2150,
+    "typical_guests": 100,
+    "description": "A minimal engagement in an indoor hall, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Ring ceremony stage",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Sit-down dinner",
+      "Starters and soup",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 50,
+      "Decoration": 10,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the photographer",
+      "Arrange the ring ceremony",
+      "Book the hall"
+    ]
+  },
+  "Luxury Garden Engagement": {
+    "event_type": "Engagement",
+    "theme": "Luxury",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 4550,
+    "typical_guests": 100,
+    "description": "A luxury engagement in an open outdoor setting, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Ring ceremony stage",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Sit-down dinner",
+      "Starters and soup",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 30,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the photographer",
+      "Arrange the ring ceremony",
+      "Arrange a rain backup"
+    ]
+  },
+  "Luxury Hall Engagement": {
+    "event_type": "Engagement",
+    "theme": "Luxury",
+    "venue_type": "Indoor",
+    "cost_per_guest": 5550,
+    "typical_guests": 100,
+    "description": "A luxury engagement in an indoor hall, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Ring ceremony stage",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Sit-down dinner",
+      "Starters and soup",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 30,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Book the photographer",
+      "Arrange the ring ceremony",
+      "Book the hall"
+    ]
+  },
+  "Elegant Garden Graduation Party": {
+    "event_type": "Graduation",
+    "theme": "Elegant",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 1600,
+    "typical_guests": 60,
+    "description": "An elegant graduation party in an open outdoor setting, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Photo wall with cap and gown props",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Lunch buffet",
+      "Snack platters",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Arrange the photo wall",
+      "Arrange a rain backup"
+    ]
+  },
+  "Elegant Hall Graduation Party": {
+    "event_type": "Graduation",
+    "theme": "Elegant",
+    "venue_type": "Indoor",
+    "cost_per_guest": 2000,
+    "typical_guests": 60,
+    "description": "An elegant graduation party in an indoor hall, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Photo wall with cap and gown props",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Lunch buffet",
+      "Snack platters",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 35,
+      "Decoration": 25,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Arrange the photo wall",
+      "Book the hall"
+    ]
+  },
+  "Floral Garden Graduation Party": {
+    "event_type": "Graduation",
+    "theme": "Floral",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 1350,
+    "typical_guests": 60,
+    "description": "A floral graduation party in an open outdoor setting, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Photo wall with cap and gown props",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Lunch buffet",
+      "Snack platters",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 35,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Arrange the photo wall",
+      "Arrange a rain backup"
+    ]
+  },
+  "Floral Hall Graduation Party": {
+    "event_type": "Graduation",
+    "theme": "Floral",
+    "venue_type": "Indoor",
+    "cost_per_guest": 1650,
+    "typical_guests": 60,
+    "description": "A floral graduation party in an indoor hall, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Photo wall with cap and gown props",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Lunch buffet",
+      "Snack platters",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Arrange the photo wall",
+      "Book the hall"
+    ]
+  },
+  "Minimal Garden Graduation Party": {
+    "event_type": "Graduation",
+    "theme": "Minimal",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 950,
+    "typical_guests": 60,
+    "description": "A minimal graduation party in an open outdoor setting, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Photo wall with cap and gown props",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Lunch buffet",
+      "Snack platters",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 50,
+      "Decoration": 15,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Arrange the photo wall",
+      "Arrange a rain backup"
+    ]
+  },
+  "Minimal Hall Graduation Party": {
+    "event_type": "Graduation",
+    "theme": "Minimal",
+    "venue_type": "Indoor",
+    "cost_per_guest": 1150,
+    "typical_guests": 60,
+    "description": "A minimal graduation party in an indoor hall, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Photo wall with cap and gown props",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Lunch buffet",
+      "Snack platters",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 50,
+      "Decoration": 10,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Arrange the photo wall",
+      "Book the hall"
+    ]
+  },
+  "Luxury Garden Graduation Party": {
+    "event_type": "Graduation",
+    "theme": "Luxury",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 2450,
+    "typical_guests": 60,
+    "description": "A luxury graduation party in an open outdoor setting, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Photo wall with cap and gown props",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Lunch buffet",
+      "Snack platters",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 30,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Arrange the photo wall",
+      "Arrange a rain backup"
+    ]
+  },
+  "Luxury Hall Graduation Party": {
+    "event_type": "Graduation",
+    "theme": "Luxury",
+    "venue_type": "Indoor",
+    "cost_per_guest": 2950,
+    "typical_guests": 60,
+    "description": "A luxury graduation party in an indoor hall, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Photo wall with cap and gown props",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Lunch buffet",
+      "Snack platters",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 30,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the cake",
+      "Arrange the photo wall",
+      "Book the hall"
+    ]
+  },
+  "Elegant Lawn Corporate Event": {
+    "event_type": "Corporate",
+    "theme": "Elegant",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 2700,
+    "typical_guests": 80,
+    "description": "An elegant corporate event in an open outdoor setting, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Branded banner and welcome desk",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Finger food",
+      "Tea and coffee",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Arrange the stage and screen",
+      "Order the catering",
+      "Arrange a rain backup"
+    ]
+  },
+  "Elegant Hall Corporate Event": {
+    "event_type": "Corporate",
+    "theme": "Elegant",
+    "venue_type": "Indoor",
+    "cost_per_guest": 3300,
+    "typical_guests": 80,
+    "description": "An elegant corporate event in an indoor hall, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Branded banner and welcome desk",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Finger food",
+      "Tea and coffee",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 35,
+      "Decoration": 25,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Arrange the stage and screen",
+      "Order the catering",
+      "Book the hall"
+    ]
+  },
+  "Floral Lawn Corporate Event": {
+    "event_type": "Corporate",
+    "theme": "Floral",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 2250,
+    "typical_guests": 80,
+    "description": "A floral corporate event in an open outdoor setting, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Branded banner and welcome desk",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Finger food",
+      "Tea and coffee",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 35,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Arrange the stage and screen",
+      "Order the catering",
+      "Arrange a rain backup"
+    ]
+  },
+  "Floral Hall Corporate Event": {
+    "event_type": "Corporate",
+    "theme": "Floral",
+    "venue_type": "Indoor",
+    "cost_per_guest": 2750,
+    "typical_guests": 80,
+    "description": "A floral corporate event in an indoor hall, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Branded banner and welcome desk",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Finger food",
+      "Tea and coffee",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Arrange the stage and screen",
+      "Order the catering",
+      "Book the hall"
+    ]
+  },
+  "Minimal Lawn Corporate Event": {
+    "event_type": "Corporate",
+    "theme": "Minimal",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 1600,
+    "typical_guests": 80,
+    "description": "A minimal corporate event in an open outdoor setting, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Branded banner and welcome desk",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Finger food",
+      "Tea and coffee",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 50,
+      "Decoration": 15,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Arrange the stage and screen",
+      "Order the catering",
+      "Arrange a rain backup"
+    ]
+  },
+  "Minimal Hall Corporate Event": {
+    "event_type": "Corporate",
+    "theme": "Minimal",
+    "venue_type": "Indoor",
+    "cost_per_guest": 1950,
+    "typical_guests": 80,
+    "description": "A minimal corporate event in an indoor hall, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Branded banner and welcome desk",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Finger food",
+      "Tea and coffee",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 50,
+      "Decoration": 10,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Arrange the stage and screen",
+      "Order the catering",
+      "Book the hall"
+    ]
+  },
+  "Luxury Lawn Corporate Event": {
+    "event_type": "Corporate",
+    "theme": "Luxury",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 4050,
+    "typical_guests": 80,
+    "description": "A luxury corporate event in an open outdoor setting, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Branded banner and welcome desk",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Finger food",
+      "Tea and coffee",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 30,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Arrange the stage and screen",
+      "Order the catering",
+      "Arrange a rain backup"
+    ]
+  },
+  "Luxury Hall Corporate Event": {
+    "event_type": "Corporate",
+    "theme": "Luxury",
+    "venue_type": "Indoor",
+    "cost_per_guest": 4950,
+    "typical_guests": 80,
+    "description": "A luxury corporate event in an indoor hall, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Branded banner and welcome desk",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Finger food",
+      "Tea and coffee",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 30,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Arrange the stage and screen",
+      "Order the catering",
+      "Book the hall"
+    ]
+  },
+  "Elegant Rooftop Anniversary Dinner": {
+    "event_type": "Anniversary",
+    "theme": "Elegant",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 2700,
+    "typical_guests": 40,
+    "description": "An elegant anniversary dinner in an open outdoor setting, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Anniversary cake and photo frames",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Three-course dinner",
+      "Mocktails",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the anniversary cake",
+      "Arrange flowers and music",
+      "Arrange a rain backup"
+    ]
+  },
+  "Elegant Candlelit Anniversary Dinner": {
+    "event_type": "Anniversary",
+    "theme": "Elegant",
+    "venue_type": "Indoor",
+    "cost_per_guest": 3300,
+    "typical_guests": 40,
+    "description": "An elegant anniversary dinner in an indoor hall, with soft lighting, neat table settings and a classy stage.",
+    "colours": [
+      "#E1BEE7",
+      "#FFFFFF",
+      "#FFE0B2"
+    ],
+    "decoration": [
+      "Anniversary cake and photo frames",
+      "Soft warm lighting",
+      "Draped backdrop",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Three-course dinner",
+      "Mocktails",
+      "Starters and dessert platter"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 35,
+      "Decoration": 25,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the anniversary cake",
+      "Arrange flowers and music",
+      "Book the hall"
+    ]
+  },
+  "Floral Rooftop Anniversary Dinner": {
+    "event_type": "Anniversary",
+    "theme": "Floral",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 2250,
+    "typical_guests": 40,
+    "description": "A floral anniversary dinner in an open outdoor setting, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Anniversary cake and photo frames",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Three-course dinner",
+      "Mocktails",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 35,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the anniversary cake",
+      "Arrange flowers and music",
+      "Arrange a rain backup"
+    ]
+  },
+  "Floral Candlelit Anniversary Dinner": {
+    "event_type": "Anniversary",
+    "theme": "Floral",
+    "venue_type": "Indoor",
+    "cost_per_guest": 2750,
+    "typical_guests": 40,
+    "description": "A floral anniversary dinner in an indoor hall, with fresh flowers, pastel colours and a soft, fresh look.",
+    "colours": [
+      "#F8BBD0",
+      "#B2DFDB",
+      "#FFF59D"
+    ],
+    "decoration": [
+      "Anniversary cake and photo frames",
+      "Flower wall or arch",
+      "Flower table centrepieces",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Three-course dinner",
+      "Mocktails",
+      "Tea and flower-topped desserts"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 35,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the anniversary cake",
+      "Arrange flowers and music",
+      "Book the hall"
+    ]
+  },
+  "Minimal Rooftop Anniversary Dinner": {
+    "event_type": "Anniversary",
+    "theme": "Minimal",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 1600,
+    "typical_guests": 40,
+    "description": "A minimal anniversary dinner in an open outdoor setting, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Anniversary cake and photo frames",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Three-course dinner",
+      "Mocktails",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 20,
+      "Food": 50,
+      "Decoration": 15,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the anniversary cake",
+      "Arrange flowers and music",
+      "Arrange a rain backup"
+    ]
+  },
+  "Minimal Candlelit Anniversary Dinner": {
+    "event_type": "Anniversary",
+    "theme": "Minimal",
+    "venue_type": "Indoor",
+    "cost_per_guest": 1950,
+    "typical_guests": 40,
+    "description": "A minimal anniversary dinner in an indoor hall, with clean and simple decoration with only two or three colours.",
+    "colours": [
+      "#FFFFFF",
+      "#CFD8DC",
+      "#B39DDB"
+    ],
+    "decoration": [
+      "Anniversary cake and photo frames",
+      "Simple balloons or paper decor",
+      "Neutral table setting",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Three-course dinner",
+      "Mocktails",
+      "Simple snack platters"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 50,
+      "Decoration": 10,
+      "Other": 15
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the anniversary cake",
+      "Arrange flowers and music",
+      "Book the hall"
+    ]
+  },
+  "Luxury Rooftop Anniversary Dinner": {
+    "event_type": "Anniversary",
+    "theme": "Luxury",
+    "venue_type": "Outdoor",
+    "cost_per_guest": 4050,
+    "typical_guests": 40,
+    "description": "A luxury anniversary dinner in an open outdoor setting, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Anniversary cake and photo frames",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Lantern and string lights"
+    ],
+    "food": [
+      "Three-course dinner",
+      "Mocktails",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 25,
+      "Food": 30,
+      "Decoration": 35,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the anniversary cake",
+      "Arrange flowers and music",
+      "Arrange a rain backup"
+    ]
+  },
+  "Luxury Candlelit Anniversary Dinner": {
+    "event_type": "Anniversary",
+    "theme": "Luxury",
+    "venue_type": "Indoor",
+    "cost_per_guest": 4950,
+    "typical_guests": 40,
+    "description": "A luxury anniversary dinner in an indoor hall, with gold accents, a grand entrance and premium service.",
+    "colours": [
+      "#FFD54F",
+      "#FFFFFF",
+      "#212121"
+    ],
+    "decoration": [
+      "Anniversary cake and photo frames",
+      "Gold and crystal decoration",
+      "Grand entrance and stage",
+      "Ceiling lights and drapes"
+    ],
+    "food": [
+      "Three-course dinner",
+      "Mocktails",
+      "Live counters and dessert bar"
+    ],
+    "budget_split": {
+      "Venue": 30,
+      "Food": 30,
+      "Decoration": 30,
+      "Other": 10
+    },
+    "checklist": [
+      "Send invitations",
+      "Order the anniversary cake",
+      "Arrange flowers and music",
+      "Book the hall"
+    ]
+  }
+}

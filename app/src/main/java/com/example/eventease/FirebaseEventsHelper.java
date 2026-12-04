@@ -184,21 +184,51 @@ public class FirebaseEventsHelper {
         return calculateAutoStatus(dayStr, monthStr, "", fallbackStatus);
     }
 
+    public static String getCleanMonthName(String monthInput) {
+        if (monthInput == null || monthInput.trim().isEmpty()) {
+            return "DEC";
+        }
+        String m = monthInput.trim().toUpperCase();
+
+        if (m.contains("JAN") || m.equals("01") || m.equals("1")) return "JAN";
+        if (m.contains("FEB") || m.equals("02") || m.equals("2")) return "FEB";
+        if (m.contains("MAR") || m.equals("03") || m.equals("3")) return "MAR";
+        if (m.contains("APR") || m.equals("04") || m.equals("4")) return "APR";
+        if (m.contains("MAY") || m.equals("05") || m.equals("5")) return "MAY";
+        if (m.contains("JUN") || m.equals("06") || m.equals("6")) return "JUN";
+        if (m.contains("JUL") || m.equals("07") || m.equals("7")) return "JUL";
+        if (m.contains("AUG") || m.equals("08") || m.equals("8")) return "AUG";
+        if (m.contains("SEP") || m.equals("09") || m.equals("9")) return "SEP";
+        if (m.contains("OCT") || m.equals("10")) return "OCT";
+        if (m.contains("NOV") || m.equals("11")) return "NOV";
+        if (m.contains("DEC") || m.equals("12")) return "DEC";
+
+        try {
+            int num = Integer.parseInt(m.replaceAll("[^0-9]", "").trim());
+            String[] months = new String[]{"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"};
+            if (num >= 1 && num <= 12) {
+                return months[num - 1];
+            }
+        } catch (Exception ignored) {
+        }
+        return m.length() > 3 ? m.substring(0, 3) : m;
+    }
+
     private static int parseMonthIndex(String monthStr) {
         if (monthStr == null) return -1;
         String m = monthStr.trim().toUpperCase();
-        if (m.contains("JAN") || m.contains("/01/") || m.contains("-01-")) return 0;
-        if (m.contains("FEB") || m.contains("/02/") || m.contains("-02-")) return 1;
-        if (m.contains("MAR") || m.contains("/03/") || m.contains("-03-")) return 2;
-        if (m.contains("APR") || m.contains("/04/") || m.contains("-04-")) return 3;
-        if (m.contains("MAY") || m.contains("/05/") || m.contains("-05-")) return 4;
-        if (m.contains("JUN") || m.contains("/06/") || m.contains("-06-")) return 5;
-        if (m.contains("JUL") || m.contains("/07/") || m.contains("-07-")) return 6;
-        if (m.contains("AUG") || m.contains("/08/") || m.contains("-08-")) return 7;
-        if (m.contains("SEP") || m.contains("/09/") || m.contains("-09-")) return 8;
-        if (m.contains("OCT") || m.contains("/10/") || m.contains("-10-")) return 9;
-        if (m.contains("NOV") || m.contains("/11/") || m.contains("-11-")) return 10;
-        if (m.contains("DEC") || m.contains("/12/") || m.contains("-12-")) return 11;
+        if (m.contains("JAN") || m.contains("/01/") || m.contains("-01-") || m.equals("01") || m.equals("1")) return 0;
+        if (m.contains("FEB") || m.contains("/02/") || m.contains("-02-") || m.equals("02") || m.equals("2")) return 1;
+        if (m.contains("MAR") || m.contains("/03/") || m.contains("-03-") || m.equals("03") || m.equals("3")) return 2;
+        if (m.contains("APR") || m.contains("/04/") || m.contains("-04-") || m.equals("04") || m.equals("4")) return 3;
+        if (m.contains("MAY") || m.contains("/05/") || m.contains("-05-") || m.equals("05") || m.equals("5")) return 4;
+        if (m.contains("JUN") || m.contains("/06/") || m.contains("-06-") || m.equals("06") || m.equals("6")) return 5;
+        if (m.contains("JUL") || m.contains("/07/") || m.contains("-07-") || m.equals("07") || m.equals("7")) return 6;
+        if (m.contains("AUG") || m.contains("/08/") || m.contains("-08-") || m.equals("08") || m.equals("8")) return 7;
+        if (m.contains("SEP") || m.contains("/09/") || m.contains("-09-") || m.equals("09") || m.equals("9")) return 8;
+        if (m.contains("OCT") || m.contains("/10/") || m.contains("-10-") || m.equals("10")) return 9;
+        if (m.contains("NOV") || m.contains("/11/") || m.contains("-11-") || m.equals("11")) return 10;
+        if (m.contains("DEC") || m.contains("/12/") || m.contains("-12-") || m.equals("12")) return 11;
         return -1;
     }
 
@@ -220,7 +250,8 @@ public class FirebaseEventsHelper {
         item.id = id;
 
         String day = nonEmptyOrDefault(item.day, DEFAULT_DAY);
-        String month = nonEmptyOrDefault(item.month, DEFAULT_MONTH).toUpperCase();
+        String month = getCleanMonthName(nonEmptyOrDefault(item.month, DEFAULT_MONTH));
+        item.month = month;
         String title = nonEmptyOrDefault(item.title, fallbackTitle);
         String rawStatus = nonEmptyOrDefault(item.status, DEFAULT_STATUS);
         String rawDate = nonEmptyOrDefault(item.date, "");
