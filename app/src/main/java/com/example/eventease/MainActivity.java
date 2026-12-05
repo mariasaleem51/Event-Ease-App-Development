@@ -990,29 +990,6 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
-        // Sound Effects & Alerts Switch
-        SwitchCompat switchSoundEffects = view.findViewById(R.id.switchSoundEffects);
-        if (switchSoundEffects != null) {
-            switchSoundEffects.setChecked(SoundEffectsHelper.isSoundEnabled(this));
-            switchSoundEffects.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                SoundEffectsHelper.setSoundEnabled(MainActivity.this, isChecked);
-                if (isChecked) {
-                    SoundEffectsHelper.playSuccessTring(MainActivity.this);
-                }
-                Toast.makeText(MainActivity.this, isChecked ? "Sound Effects Enabled" : "Sound Effects Muted", Toast.LENGTH_SHORT).show();
-            });
-        }
-
-        // Background Music Switch
-        SwitchCompat switchBackgroundMusic = view.findViewById(R.id.switchBackgroundMusic);
-        if (switchBackgroundMusic != null) {
-            switchBackgroundMusic.setChecked(SoundEffectsHelper.isMusicEnabled(this));
-            switchBackgroundMusic.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                SoundEffectsHelper.setMusicEnabled(MainActivity.this, isChecked);
-                Toast.makeText(MainActivity.this, isChecked ? "Background Music Enabled" : "Background Music Stopped", Toast.LENGTH_SHORT).show();
-            });
-        }
-
         // Change Password Item -> Opens ChangePasswordActivity
         View cardChangePassword = view.findViewById(R.id.cardSettingsChangePassword);
         if (cardChangePassword != null) {
