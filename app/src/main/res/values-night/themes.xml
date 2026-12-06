@@ -7,12 +7,12 @@
 
     <style name="Theme.EventEase" parent="Base.Theme.EventEase" />
 
-    <!-- Full screen Splash theme for Night mode -->
-    <style name="Theme.EventEase.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@android:color/transparent</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_transparent</item>
-        <item name="postSplashScreenTheme">@style/Theme.EventEase</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
+    <!-- Direct Full Screen Purple Splash Theme (Zero White Screen/Flash) -->
+    <style name="Theme.EventEase.SplashDirect" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowBackground">#6021C0</item>
+        <item name="android:statusBarColor">#6021C0</item>
+        <item name="android:navigationBarColor">#6021C0</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
     </style>
 </resources>
