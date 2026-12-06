@@ -7,25 +7,16 @@
 
     <style name="Theme.EventEase" parent="Base.Theme.EventEase" />
 
-    <!-- Android 12+ System Splash Screen Theme (Instant 0ms Dismissal & Full Purple) -->
-    <style name="Theme.EventEase.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">#6021C0</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_transparent</item>
-        <item name="windowSplashScreenAnimationDuration">0</item>
-        <item name="postSplashScreenTheme">@style/Theme.EventEase.SplashDirect</item>
-        <item name="android:windowBackground">#6021C0</item>
+    <!-- Transparent Launch Theme for 0ms Direct Custom Splash Screen -->
+    <style name="Theme.EventEase.Splash" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowDisablePreview">true</item>
         <item name="android:statusBarColor">#6021C0</item>
         <item name="android:navigationBarColor">#6021C0</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
     </style>
 
-    <!-- Direct Full Screen Purple Splash Theme -->
-    <style name="Theme.EventEase.SplashDirect" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="android:windowBackground">#6021C0</item>
-        <item name="android:statusBarColor">#6021C0</item>
-        <item name="android:navigationBarColor">#6021C0</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
-    </style>
+    <style name="Theme.EventEase.SplashDirect" parent="Theme.EventEase.Splash" />
 </resources>
