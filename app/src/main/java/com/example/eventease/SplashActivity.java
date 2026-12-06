@@ -24,6 +24,9 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        androidx.core.splashscreen.SplashScreen splashScreen = androidx.core.splashscreen.SplashScreen.installSplashScreen(this);
+        splashScreen.setOnExitAnimationListener(splashScreenView -> splashScreenView.remove());
+
         EventEaseThemeHelper.applyTheme(this);
         super.onCreate(savedInstanceState);
 
