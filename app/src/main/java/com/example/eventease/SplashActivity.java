@@ -38,6 +38,16 @@ public class SplashActivity extends AppCompatActivity {
             getSupportActionBar().hide();
         }
 
+        android.widget.TextView tvVersion = findViewById(R.id.tvSplashVersion);
+        if (tvVersion != null) {
+            try {
+                String verName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                tvVersion.setText("v" + verName);
+            } catch (Exception ignored) {
+                tvVersion.setText("v2.0");
+            }
+        }
+
         try {
             FirebaseEventsHelper.ensureInitialized(this);
         } catch (Exception ignored) {
