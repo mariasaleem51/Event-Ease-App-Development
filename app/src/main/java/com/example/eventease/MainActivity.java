@@ -29,6 +29,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * MainActivity featuring smooth sliding ViewPager2 navigation.
