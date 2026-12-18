@@ -324,54 +324,12 @@
                     android:textSize="11.5sp" />
             </LinearLayout>
 
-            <!-- Bottom Actions: Print (Inactive), Save (Inactive), Edit Details -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:orientation="horizontal">
-
-                <!-- Print Button (Active) -->
-                <Button
-                    android:id="@+id/btnPrintReceipt"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:alpha="1.0"
-                    android:background="@drawable/bg_button_rounded_box"
-                    app:backgroundTint="@null"
-                    android:clickable="true"
-                    android:enabled="true"
-                    android:text="🖨 Print"
-                    android:textAllCaps="false"
-                    android:textColor="#7B3FE4"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <!-- Save Button (Active) -->
-                <Button
-                    android:id="@+id/btnSaveReceipt"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:alpha="1.0"
-                    android:backgroundTint="#7B3FE4"
-                    android:clickable="true"
-                    android:enabled="true"
-                    android:text="📥 Save"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
             <!-- Edit Details Button -->
             <Button
                 android:id="@+id/btnEditReceiptDetails"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="18dp"
                 android:background="@drawable/bg_button_secondary"
                 app:backgroundTint="@null"
                 android:text="Edit Details"
@@ -379,6 +337,39 @@
                 android:textColor="#7B3FE4"
                 android:textSize="14sp"
                 android:textStyle="bold" />
+
+            <!-- Download PDF & WhatsApp Share Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnDownloadPdf"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#7B3FE4"
+                    android:text="📥 Download PDF"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnWhatsAppShare"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#25D366"
+                    android:text="💬 WhatsApp Share"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
