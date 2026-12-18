@@ -234,9 +234,15 @@ public class GuestManagementActivity extends AppCompatActivity {
         }
     }
 
+    private final android.os.Handler renderHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private Runnable currentChunkRunnable;
+
     private void renderGuestList() {
         if (containerGuestList == null) {
             return;
+        }
+        if (currentChunkRunnable != null) {
+            renderHandler.removeCallbacks(currentChunkRunnable);
         }
         containerGuestList.removeAllViews();
 
@@ -272,12 +278,22 @@ public class GuestManagementActivity extends AppCompatActivity {
         resultIntent.putExtra(EXTRA_UPDATED_GUEST_COUNT, String.valueOf(totalCount));
         setResult(RESULT_OK, resultIntent);
 
+        renderGuestChunk(0, 40);
+    }
+
+    private void renderGuestChunk(final int startIndex, final int chunkSize) {
+        if (isFinishing() || isDestroyed() || containerGuestList == null) {
+            return;
+        }
+
         float density = getResources().getDisplayMetrics().density;
         int cardMargin = Math.round(10 * density);
         int cardPadding = Math.round(14 * density);
         int avatarSize = Math.round(42 * density);
 
-        for (GuestItem guest : guestList) {
+        int endIndex = Math.min(startIndex + chunkSize, guestList.size());
+        for (int i = startIndex; i < endIndex; i++) {
+            GuestItem guest = guestList.get(i);
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.HORIZONTAL);
             card.setGravity(Gravity.CENTER_VERTICAL);
@@ -373,6 +389,11 @@ public class GuestManagementActivity extends AppCompatActivity {
             card.addView(tvBadge);
 
             containerGuestList.addView(card);
+        }
+
+        if (endIndex < guestList.size()) {
+            currentChunkRunnable = () -> renderGuestChunk(endIndex, chunkSize);
+            renderHandler.postDelayed(currentChunkRunnable, 16);
         }
     }
 }
