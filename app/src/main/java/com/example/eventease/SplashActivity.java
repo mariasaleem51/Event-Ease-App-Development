@@ -7,17 +7,16 @@ import android.os.Handler;
 import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.splashscreen.SplashScreen;
 
 import java.util.concurrent.Executors;
 
 /**
  * Splash screen for EventEase.
- * Installs system splash screen handling and displays custom layout for 3 seconds.
+ * Displays custom layout with logo and tagline for 3 seconds.
  */
 public class SplashActivity extends AppCompatActivity {
 
-    private static final long SPLASH_DELAY_MS = 3000L;
+    private static final long SPLASH_DELAY_MS = 1800L;
     private static final Class<?> NEXT_ACTIVITY = LoginActivity.class;
 
     private final Handler splashHandler = new Handler(Looper.getMainLooper());
@@ -25,24 +24,44 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        SplashScreen.installSplashScreen(this);
+        EventEaseThemeHelper.applyTheme(this);
+        EventEaseLanguageHelper.applySavedLanguage(this);
         super.onCreate(savedInstanceState);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(android.graphics.Color.parseColor("#6021C0"));
+            getWindow().setNavigationBarColor(android.graphics.Color.parseColor("#6021C0"));
+        }
+
         setContentView(R.layout.activity_splash);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
 
+        android.widget.TextView tvVersion = findViewById(R.id.tvSplashVersion);
+        if (tvVersion != null) {
+            try {
+                String verName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                tvVersion.setText("v" + verName);
+            } catch (Exception ignored) {
+                tvVersion.setText("v2.0");
+            }
+        }
+
+        try {
+            FirebaseEventsHelper.ensureInitialized(this);
+        } catch (Exception ignored) {
+        }
+
         Executors.newSingleThreadExecutor().execute(() -> {
             try {
-                if (com.google.firebase.FirebaseApp.getApps(SplashActivity.this).isEmpty()) {
-                    com.google.firebase.FirebaseApp.initializeApp(SplashActivity.this);
-                }
-                FirebaseEventsHelper.ensureInitialized(SplashActivity.this);
                 EventsListStore.loadFromPreferences(SplashActivity.this);
                 FirebaseEventsHelper.fetchEvents(SplashActivity.this, null);
                 GuestStore.syncAllEventsGuestsToFirebase(SplashActivity.this);
                 BudgetStore.syncAllEventsBudgetsToFirebase(SplashActivity.this);
+                VenueStore.syncVenuesToFirebase(SplashActivity.this);
+                EventEaseAiRepository.getInstance(SplashActivity.this);
             } catch (Exception ignored) {
             }
         });
@@ -55,7 +74,11 @@ public class SplashActivity extends AppCompatActivity {
             return;
         }
 
-        Intent intent = new Intent(SplashActivity.this, NEXT_ACTIVITY);
+        android.content.SharedPreferences prefs = getSharedPreferences("EventEaseLoginPrefs", MODE_PRIVATE);
+        boolean isLoggedIn = prefs.getBoolean("is_logged_in", false);
+        Class<?> targetActivity = isLoggedIn ? MainActivity.class : LoginActivity.class;
+
+        Intent intent = new Intent(SplashActivity.this, targetActivity);
         startActivity(intent);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
