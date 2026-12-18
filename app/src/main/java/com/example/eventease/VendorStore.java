@@ -1,0 +1,59 @@
+package com.example.eventease;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Store holding Vendor Marketplace directory for Photographers, Caterers, DJs, and Decorators.
+ */
+public class VendorStore {
+
+    public static class VendorItem {
+        public String id;
+        public String name;
+        public String category; // Photographer, Caterer, DJ, Decorator
+        public String rating;
+        public String priceRange;
+        public String phone;
+        public String description;
+        public String imageName;
+
+        public VendorItem(String id, String name, String category, String rating, String priceRange, String phone, String description, String imageName) {
+            this.id = id;
+            this.name = name;
+            this.category = category;
+            this.rating = rating;
+            this.priceRange = priceRange;
+            this.phone = phone;
+            this.description = description;
+            this.imageName = imageName;
+        }
+    }
+
+    private static final List<VendorItem> vendorList = new ArrayList<>();
+
+    static {
+        initDefaultVendors();
+    }
+
+    private static void initDefaultVendors() {
+        if (!vendorList.isEmpty()) return;
+
+        vendorList.add(new VendorItem("v_01", "Maha's Photography & Films", "Photographer", "4.9 ⭐", "PKR 45,000 - 120,000", "+923001234567", "Cinematic wedding shoots, drone coverage, and candid albums.", "img_wedding"));
+        vendorList.add(new VendorItem("v_02", "Royal Gourmet Catering & Buffet", "Caterer", "4.8 ⭐", "PKR 1,500 / guest", "+923009876543", "5-star continental, traditional BBQ, and live cooking counters.", "monal"));
+        vendorList.add(new VendorItem("v_03", "Aura Stage & Floral Decorators", "Decorator", "4.9 ⭐", "PKR 80,000 - 250,000", "+923125557788", "Luxury fresh flower stages, entryway tunnels, and LED setups.", "serena"));
+        vendorList.add(new VendorItem("v_04", "DJ Capital Sound & Light Beats", "DJ", "4.7 ⭐", "PKR 35,000 / night", "+923334445566", "High-power sound system, fog machines, and dynamic dance floor lights.", "img_party"));
+
+        vendorList.add(new VendorItem("v_05", "Studio X Cinematic Weddings", "Photographer", "4.8 ⭐", "PKR 60,000 - 150,000", "+923018889900", "Bridal portraiture, pre-wedding teasers, and 4K video editing.", "img_engagement"));
+        vendorList.add(new VendorItem("v_06", "Islamabad Spice & Feast Caterers", "Caterer", "4.7 ⭐", "PKR 1,200 / guest", "+923217771122", "Authentic Biryani, Karahi, Mithai, and mocktail stations.", "ramada"));
+        vendorList.add(new VendorItem("v_07", "Blossom Theme Event Decorators", "Decorator", "4.8 ⭐", "PKR 50,000 - 180,000", "+923456662233", "Minimalist pastel themes, balloon arches, and birthday backdrops.", "img_birthday"));
+        vendorList.add(new VendorItem("v_08", "SoundWave DJ & Anchor Crew", "DJ", "4.6 ⭐", "PKR 30,000 / night", "+923021113344", "Professional MC/Anchor, party remixes, and concert sound audio.", "img_corporate"));
+    }
+
+    public static synchronized List<VendorItem> getAllVendors() {
+        if (vendorList.isEmpty()) {
+            initDefaultVendors();
+        }
+        return new ArrayList<>(vendorList);
+    }
+}

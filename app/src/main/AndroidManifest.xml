@@ -45,6 +45,7 @@
         <activity android:name=".ChangePasswordActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".PrivacyPolicyActivity" android:exported="false" />
         <activity android:name=".VenueDetailsActivity" android:exported="false" />
+        <activity android:name=".VendorMarketplaceActivity" android:exported="false" />
 
         <receiver android:name=".EventReminderReceiver" android:exported="false">
             <intent-filter>
