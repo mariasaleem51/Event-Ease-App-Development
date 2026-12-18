@@ -1,6 +1,8 @@
 package com.example.eventease;
 
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -10,6 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -18,15 +21,22 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
  * MainActivity featuring smooth sliding ViewPager2 navigation.
- * - Home screen features enhanced logo, oval button styling, and only "More" category is clickable.
- * - Budget section is removed from Home screen as requested.
+ * - Home screen features enhanced logo and oval button styling.
+ * - AI Plan features the 3-screen Plan Recommender workflow matching AI specs.
+ * - Venues screen displays 30 real Islamabad venues with search & filter.
+ * - Profile screen displays user details, real-time Dark Mode toggle, Change Password screen,
+ *   and Privacy Policy.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -64,31 +74,53 @@ public class MainActivity extends AppCompatActivity {
     // Filter for Events Page
     private String eventsFilter = "All";
 
+    // Selections for AI Plan Page (Screen 1)
+    private String aiSelectedType = "Birthday";
+    private String aiSelectedTheme = "Floral";
+    private String aiSelectedVenue = "Outdoor";
+
+    // Filter & Search for Venues Page
+    private String venueFilter = "All";
+    private String venueSearchQuery = "";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EventEaseThemeHelper.applyTheme(this);
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_main);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().hide();
-        }
+        try {
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().hide();
+            }
+        } catch (Exception ignored) {}
 
         bindBottomNavViews();
         setupViewPager();
         setupBottomNavClicks();
 
-        EventsListStore.loadFromPreferences(this);
-        GuestStore.syncAllEventsGuestsToFirebase(this);
-        BudgetStore.syncAllEventsBudgetsToFirebase(this);
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            try {
+                EventsListStore.loadFromPreferences(MainActivity.this);
+                GuestStore.syncAllEventsGuestsToFirebase(MainActivity.this);
+                BudgetStore.syncAllEventsBudgetsToFirebase(MainActivity.this);
+            } catch (Exception e) {
+                Log.w(TAG, "Store sync error", e);
+            }
+        });
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        EventsListStore.loadFromPreferences(this);
-        if (viewPagerMain != null && viewPagerMain.getAdapter() != null) {
-            viewPagerMain.getAdapter().notifyDataSetChanged();
-        }
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            try {
+                EventsListStore.loadFromPreferences(MainActivity.this);
+            } catch (Exception e) {
+                Log.w(TAG, "Resume error", e);
+            }
+        });
     }
 
     private void bindBottomNavViews() {
@@ -117,6 +149,12 @@ public class MainActivity extends AppCompatActivity {
         tvNavAiPlan = findViewById(R.id.tvNavAiPlan);
         tvNavVenues = findViewById(R.id.tvNavVenues);
         tvNavProfile = findViewById(R.id.tvNavProfile);
+
+        if (tvNavHome != null) tvNavHome.setText(EventEaseLanguageHelper.tr(this, "Home"));
+        if (tvNavEvents != null) tvNavEvents.setText(EventEaseLanguageHelper.tr(this, "Events"));
+        if (tvNavAiPlan != null) tvNavAiPlan.setText(EventEaseLanguageHelper.tr(this, "AI Plan"));
+        if (tvNavVenues != null) tvNavVenues.setText(EventEaseLanguageHelper.tr(this, "Venues"));
+        if (tvNavProfile != null) tvNavProfile.setText(EventEaseLanguageHelper.tr(this, "Profile"));
     }
 
     private void setupViewPager() {
@@ -124,6 +162,7 @@ public class MainActivity extends AppCompatActivity {
 
         MainPagerAdapter adapter = new MainPagerAdapter();
         viewPagerMain.setAdapter(adapter);
+        viewPagerMain.setOffscreenPageLimit(4);
 
         viewPagerMain.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
@@ -243,11 +282,16 @@ public class MainActivity extends AppCompatActivity {
                         bindHomePage(itemView);
                         break;
                     case 1:
-                        bindEventsPage(itemView);
+                        itemView.post(() -> bindEventsPage(itemView));
                         break;
                     case 2:
+                        itemView.post(() -> bindAiPlanPage(itemView));
+                        break;
                     case 3:
+                        itemView.post(() -> bindVenuesPage(itemView));
+                        break;
                     case 4:
+                        itemView.post(() -> bindProfilePage(itemView));
                         break;
                 }
             }
@@ -258,16 +302,18 @@ public class MainActivity extends AppCompatActivity {
     private void bindHomePage(View view) {
         TextView tvGreeting = view.findViewById(R.id.tvGreeting);
         if (tvGreeting != null) {
-            tvGreeting.setText("Hello, " + GREETING_NAME);
+            tvGreeting.setText(EventEaseLanguageHelper.tr(this, "Hello, ") + GREETING_NAME);
         }
 
         Button btnCreateNewEvent = view.findViewById(R.id.btnCreateNewEvent);
         if (btnCreateNewEvent != null) {
+            btnCreateNewEvent.setText(EventEaseLanguageHelper.tr(this, "Create New Event"));
             btnCreateNewEvent.setOnClickListener(v -> openScreen(CreateEventActivity.class));
         }
 
         TextView tvSeeAll = view.findViewById(R.id.tvSeeAll);
         if (tvSeeAll != null) {
+            tvSeeAll.setText(EventEaseLanguageHelper.tr(this, "See All"));
             tvSeeAll.setOnClickListener(v -> viewPagerMain.setCurrentItem(1, true));
         }
 
@@ -282,6 +328,7 @@ public class MainActivity extends AppCompatActivity {
     private void bindEventsPage(View view) {
         Button btnAddEvent = view.findViewById(R.id.btnAddEventFromEventsPage);
         if (btnAddEvent != null) {
+            btnAddEvent.setText(EventEaseLanguageHelper.tr(this, "Add Event"));
             btnAddEvent.setOnClickListener(v -> openScreen(CreateEventActivity.class));
         }
 
@@ -290,6 +337,7 @@ public class MainActivity extends AppCompatActivity {
         TextView chipCompleted = view.findViewById(R.id.chipPageCompletedEvents);
 
         if (chipAll != null) {
+            chipAll.setText(EventEaseLanguageHelper.tr(this, "All"));
             chipAll.setOnClickListener(v -> {
                 eventsFilter = "All";
                 updatePageFilterChips(chipAll, chipUpcoming, chipCompleted);
@@ -297,6 +345,7 @@ public class MainActivity extends AppCompatActivity {
             });
         }
         if (chipUpcoming != null) {
+            chipUpcoming.setText(EventEaseLanguageHelper.tr(this, "Upcoming"));
             chipUpcoming.setOnClickListener(v -> {
                 eventsFilter = "Upcoming";
                 updatePageFilterChips(chipAll, chipUpcoming, chipCompleted);
@@ -304,6 +353,7 @@ public class MainActivity extends AppCompatActivity {
             });
         }
         if (chipCompleted != null) {
+            chipCompleted.setText(EventEaseLanguageHelper.tr(this, "Completed"));
             chipCompleted.setOnClickListener(v -> {
                 eventsFilter = "Completed";
                 updatePageFilterChips(chipAll, chipUpcoming, chipCompleted);
@@ -314,7 +364,10 @@ public class MainActivity extends AppCompatActivity {
         updatePageFilterChips(chipAll, chipUpcoming, chipCompleted);
         renderEventsPageCards(view);
 
-        FirebaseEventsHelper.fetchEvents(this, items -> renderEventsPageCards(view));
+        if (view.getTag(R.id.chipPageAllEvents) == null) {
+            view.setTag(R.id.chipPageAllEvents, true);
+            FirebaseEventsHelper.fetchEvents(this, items -> runOnUiThread(() -> renderEventsPageCards(view)));
+        }
     }
 
     private void updatePageFilterChips(TextView chipAll, TextView chipUpcoming, TextView chipCompleted) {
@@ -331,15 +384,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void renderEventsPageCards(View view) {
+        if (view == null) return;
         LinearLayout container = view.findViewById(R.id.containerPageEventsCards);
         if (container == null) return;
-        container.removeAllViews();
 
-        float d = getResources().getDisplayMetrics().density;
-        int cardPad = Math.round(14 * d);
-        int cardGap = Math.round(12 * d);
+        container.post(() -> {
+            container.removeAllViews();
 
-        List<EventsListStore.EventCardItem> items = EventsListStore.getAllItems();
+            float d = getResources().getDisplayMetrics().density;
+            int cardPad = Math.round(14 * d);
+            int cardGap = Math.round(12 * d);
+
+            List<EventsListStore.EventCardItem> items = EventsListStore.getAllItems();
         for (EventsListStore.EventCardItem event : items) {
             if (!"All".equals(eventsFilter) && !eventsFilter.equalsIgnoreCase(event.status)) {
                 continue;
@@ -426,7 +482,7 @@ public class MainActivity extends AppCompatActivity {
             actionRow.setLayoutParams(actLp);
 
             Button btnViewDetails = new Button(this);
-            btnViewDetails.setText("View Details");
+            btnViewDetails.setText(EventEaseLanguageHelper.tr(this, "View Details"));
             btnViewDetails.setAllCaps(false);
             btnViewDetails.setTextSize(12f);
             btnViewDetails.setTextColor(Color.WHITE);
@@ -455,7 +511,7 @@ public class MainActivity extends AppCompatActivity {
             });
 
             Button btnEdit = new Button(this);
-            btnEdit.setText("Edit");
+            btnEdit.setText(EventEaseLanguageHelper.tr(this, "Edit"));
             btnEdit.setAllCaps(false);
             btnEdit.setTextSize(12f);
             btnEdit.setTextColor(Color.parseColor("#2B2A3C"));
@@ -477,7 +533,7 @@ public class MainActivity extends AppCompatActivity {
             });
 
             Button btnDelete = new Button(this);
-            btnDelete.setText("Delete");
+            btnDelete.setText(EventEaseLanguageHelper.tr(this, "Delete"));
             btnDelete.setAllCaps(false);
             btnDelete.setTextSize(12f);
             btnDelete.setTextColor(Color.parseColor("#C6432B"));
@@ -499,6 +555,7 @@ public class MainActivity extends AppCompatActivity {
             card.addView(actionRow);
             container.addView(card);
         }
+        });
     }
 
     private String buildEventSubtitle(String day, String month, String timeAndGuests) {
@@ -530,5 +587,630 @@ public class MainActivity extends AppCompatActivity {
             sb.append(timeAndGuests.trim());
         }
         return sb.toString();
+    }
+
+    // --- Page 2: AI Plan Page Binding (Screen 1 - Plan Recommender) ---
+    private void bindAiPlanPage(View view) {
+        TextView chipTypeBirthday = view.findViewById(R.id.chipAiTypeBirthday);
+        TextView chipTypeWedding = view.findViewById(R.id.chipAiTypeWedding);
+        TextView chipTypeEngagement = view.findViewById(R.id.chipAiTypeEngagement);
+        TextView chipTypeGraduation = view.findViewById(R.id.chipAiTypeGraduation);
+        TextView chipTypeCorporate = view.findViewById(R.id.chipAiTypeCorporate);
+        TextView chipTypeAnniversary = view.findViewById(R.id.chipAiTypeAnniversary);
+
+        TextView chipThemeElegant = view.findViewById(R.id.chipAiThemeElegant);
+        TextView chipThemeFloral = view.findViewById(R.id.chipAiThemeFloral);
+        TextView chipThemeMinimal = view.findViewById(R.id.chipAiThemeMinimal);
+        TextView chipThemeLuxury = view.findViewById(R.id.chipAiThemeLuxury);
+
+        TextView chipVenueOutdoor = view.findViewById(R.id.chipAiVenueOutdoor);
+        TextView chipVenueIndoor = view.findViewById(R.id.chipAiVenueIndoor);
+
+        Button btnRecommend = view.findViewById(R.id.btnRecommendPlans);
+
+        TextView[] typeChips = new TextView[]{
+                chipTypeBirthday, chipTypeWedding, chipTypeEngagement,
+                chipTypeGraduation, chipTypeCorporate, chipTypeAnniversary
+        };
+
+        if (chipTypeBirthday != null) chipTypeBirthday.setOnClickListener(v -> { aiSelectedType = "Birthday"; updateAiTypeChips(typeChips); });
+        if (chipTypeWedding != null) chipTypeWedding.setOnClickListener(v -> { aiSelectedType = "Wedding"; updateAiTypeChips(typeChips); });
+        if (chipTypeEngagement != null) chipTypeEngagement.setOnClickListener(v -> { aiSelectedType = "Engagement"; updateAiTypeChips(typeChips); });
+        if (chipTypeGraduation != null) chipTypeGraduation.setOnClickListener(v -> { aiSelectedType = "Graduation"; updateAiTypeChips(typeChips); });
+        if (chipTypeCorporate != null) chipTypeCorporate.setOnClickListener(v -> { aiSelectedType = "Corporate"; updateAiTypeChips(typeChips); });
+        if (chipTypeAnniversary != null) chipTypeAnniversary.setOnClickListener(v -> { aiSelectedType = "Anniversary"; updateAiTypeChips(typeChips); });
+
+        if (chipThemeElegant != null) chipThemeElegant.setOnClickListener(v -> { aiSelectedTheme = "Elegant"; updateAiThemeChips(chipThemeElegant, chipThemeFloral, chipThemeMinimal, chipThemeLuxury); });
+        if (chipThemeFloral != null) chipThemeFloral.setOnClickListener(v -> { aiSelectedTheme = "Floral"; updateAiThemeChips(chipThemeElegant, chipThemeFloral, chipThemeMinimal, chipThemeLuxury); });
+        if (chipThemeMinimal != null) chipThemeMinimal.setOnClickListener(v -> { aiSelectedTheme = "Minimal"; updateAiThemeChips(chipThemeElegant, chipThemeFloral, chipThemeMinimal, chipThemeLuxury); });
+        if (chipThemeLuxury != null) chipThemeLuxury.setOnClickListener(v -> { aiSelectedTheme = "Luxury"; updateAiThemeChips(chipThemeElegant, chipThemeFloral, chipThemeMinimal, chipThemeLuxury); });
+
+        if (chipVenueOutdoor != null) chipVenueOutdoor.setOnClickListener(v -> { aiSelectedVenue = "Outdoor"; updateAiVenueChips(chipVenueOutdoor, chipVenueIndoor); });
+        if (chipVenueIndoor != null) chipVenueIndoor.setOnClickListener(v -> { aiSelectedVenue = "Indoor"; updateAiVenueChips(chipVenueOutdoor, chipVenueIndoor); });
+
+        if (btnRecommend != null) {
+            btnRecommend.setText(EventEaseLanguageHelper.tr(this, "Recommend Plans"));
+            btnRecommend.setOnClickListener(v -> {
+                String budgetStr = EventsListStore.getCategoryDefaultBudget(aiSelectedType).replaceAll("[^0-9]", "");
+                if (budgetStr.isEmpty()) budgetStr = "50000";
+
+                Intent intent = new Intent(MainActivity.this, AiRecommendedPlansActivity.class);
+                intent.putExtra(AiRecommendedPlansActivity.EXTRA_EVENT, aiSelectedType);
+                intent.putExtra(AiRecommendedPlansActivity.EXTRA_THEME, aiSelectedTheme);
+                intent.putExtra(AiRecommendedPlansActivity.EXTRA_VENUE, aiSelectedVenue);
+                startActivity(intent);
+            });
+        }
+
+        updateAiTypeChips(typeChips);
+        updateAiThemeChips(chipThemeElegant, chipThemeFloral, chipThemeMinimal, chipThemeLuxury);
+        updateAiVenueChips(chipVenueOutdoor, chipVenueIndoor);
+    }
+
+    private void updateAiTypeChips(TextView[] chips) {
+        String[] types = new String[]{"Birthday", "Wedding", "Engagement", "Graduation", "Corporate", "Anniversary"};
+        for (int i = 0; i < chips.length && i < types.length; i++) {
+            if (chips[i] != null) {
+                setPageChipStyle(chips[i], types[i].equalsIgnoreCase(aiSelectedType));
+            }
+        }
+    }
+
+    private void updateAiThemeChips(TextView cE, TextView cF, TextView cM, TextView cL) {
+        setPageChipStyle(cE, "Elegant".equalsIgnoreCase(aiSelectedTheme));
+        setPageChipStyle(cF, "Floral".equalsIgnoreCase(aiSelectedTheme));
+        setPageChipStyle(cM, "Minimal".equalsIgnoreCase(aiSelectedTheme));
+        setPageChipStyle(cL, "Luxury".equalsIgnoreCase(aiSelectedTheme));
+    }
+
+    private void updateAiVenueChips(TextView cOut, TextView cIn) {
+        setPageChipStyle(cOut, "Outdoor".equalsIgnoreCase(aiSelectedVenue));
+        setPageChipStyle(cIn, "Indoor".equalsIgnoreCase(aiSelectedVenue));
+    }
+
+    // --- Page 3: Venues Page Binding (30 Islamabad Venues - Non Clickable Cards) ---
+    private void bindVenuesPage(View view) {
+        TextView chipAll = view.findViewById(R.id.chipVenueAll);
+        TextView chipFavorites = view.findViewById(R.id.chipVenueFavorites);
+        TextView chipCapacity = view.findViewById(R.id.chipVenueCapacity);
+        TextView chipPrice = view.findViewById(R.id.chipVenuePrice);
+
+        EditText etSearch = view.findViewById(R.id.etVenueSearch);
+
+        if (chipAll != null) chipAll.setText(EventEaseLanguageHelper.tr(this, "All"));
+        if (chipFavorites != null) chipFavorites.setText(EventEaseLanguageHelper.tr(this, "Favorites"));
+        if (chipCapacity != null) chipCapacity.setText(EventEaseLanguageHelper.tr(this, "Capacity"));
+        if (chipPrice != null) chipPrice.setText(EventEaseLanguageHelper.tr(this, "Price"));
+        if (etSearch != null) etSearch.setHint(EventEaseLanguageHelper.tr(this, "Search venues..."));
+
+        if (chipAll != null) {
+            chipAll.setOnClickListener(v -> {
+                venueFilter = "All";
+                updateVenueFilterChips(chipAll, chipFavorites, chipCapacity, chipPrice);
+                renderVenuesCards(view);
+            });
+        }
+        if (chipFavorites != null) {
+            chipFavorites.setOnClickListener(v -> {
+                venueFilter = "Favorites";
+                updateVenueFilterChips(chipAll, chipFavorites, chipCapacity, chipPrice);
+                renderVenuesCards(view);
+            });
+        }
+        if (chipCapacity != null) {
+            chipCapacity.setOnClickListener(v -> {
+                venueFilter = "Capacity";
+                updateVenueFilterChips(chipAll, chipFavorites, chipCapacity, chipPrice);
+                renderVenuesCards(view);
+            });
+        }
+        if (chipPrice != null) {
+            chipPrice.setOnClickListener(v -> {
+                venueFilter = "Price";
+                updateVenueFilterChips(chipAll, chipFavorites, chipCapacity, chipPrice);
+                renderVenuesCards(view);
+            });
+        }
+
+        if (etSearch != null && etSearch.getTag() == null) {
+            etSearch.setTag("initialized");
+            etSearch.addTextChangedListener(new android.text.TextWatcher() {
+                private final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+                private Runnable searchRunnable;
+
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    if (searchRunnable != null) {
+                        searchHandler.removeCallbacks(searchRunnable);
+                    }
+                    searchRunnable = () -> {
+                        venueSearchQuery = s.toString().trim().toLowerCase();
+                        renderVenuesCards(view);
+                    };
+                    searchHandler.postDelayed(searchRunnable, 200);
+                }
+
+                @Override
+                public void afterTextChanged(android.text.Editable s) {}
+            });
+        }
+
+        updateVenueFilterChips(chipAll, chipFavorites, chipCapacity, chipPrice);
+        renderVenuesCards(view);
+        if (view.getTag(R.id.chipVenueAll) == null) {
+            view.setTag(R.id.chipVenueAll, true);
+            VenueStore.fetchVenuesFromFirebase(this, items -> runOnUiThread(() -> renderVenuesCards(view)));
+        }
+    }
+
+    private void updateVenueFilterChips(TextView chipAll, TextView chipFav, TextView chipCap, TextView chipPrice) {
+        setPageChipStyle(chipAll, "All".equalsIgnoreCase(venueFilter));
+        setPageChipStyle(chipFav, "Favorites".equalsIgnoreCase(venueFilter));
+        setPageChipStyle(chipCap, "Capacity".equalsIgnoreCase(venueFilter));
+        setPageChipStyle(chipPrice, "Price".equalsIgnoreCase(venueFilter));
+    }
+
+    private static final java.util.Map<String, Integer> VENUE_IMAGE_MAP = new java.util.HashMap<>();
+    static {
+        VENUE_IMAGE_MAP.put("serena", R.drawable.serena);
+        VENUE_IMAGE_MAP.put("monal", R.drawable.monal);
+        VENUE_IMAGE_MAP.put("marriot_marquee", R.drawable.marriot_marquee);
+        VENUE_IMAGE_MAP.put("islmabaad_club_lawn", R.drawable.islmabaad_club_lawn);
+        VENUE_IMAGE_MAP.put("gun_and_country_club", R.drawable.gun_and_country_club);
+        VENUE_IMAGE_MAP.put("aura_grand_marquee", R.drawable.aura_grand_marquee);
+        VENUE_IMAGE_MAP.put("harwan_marquee", R.drawable.harwan_marquee);
+        VENUE_IMAGE_MAP.put("koral_marquee", R.drawable.koral_marquee);
+        VENUE_IMAGE_MAP.put("monal_executive_lawn", R.drawable.monal_executive_lawn);
+        VENUE_IMAGE_MAP.put("majestic_marquee", R.drawable.majestic_marquee);
+        VENUE_IMAGE_MAP.put("royal_orchard", R.drawable.royal_orchard);
+        VENUE_IMAGE_MAP.put("centaurus_ballroom", R.drawable.centaurus_ballroom);
+        VENUE_IMAGE_MAP.put("ramada", R.drawable.ramada);
+        VENUE_IMAGE_MAP.put("hotel_hill_view", R.drawable.hotel_hill_view);
+        VENUE_IMAGE_MAP.put("margalla_hotel_grand_hall", R.drawable.margalla_hotel_grand_hall);
+        VENUE_IMAGE_MAP.put("hotel_royal_palace", R.drawable.hotel_royal_palace);
+        VENUE_IMAGE_MAP.put("empire_marquee", R.drawable.empire_marquee);
+        VENUE_IMAGE_MAP.put("hotel_crown", R.drawable.hotel_crown);
+        VENUE_IMAGE_MAP.put("regency_marquee", R.drawable.regency_marquee);
+        VENUE_IMAGE_MAP.put("orchid_marquee", R.drawable.orchid_marquee);
+        VENUE_IMAGE_MAP.put("tulip", R.drawable.tulip);
+        VENUE_IMAGE_MAP.put("grand_palm_marquee", R.drawable.grand_palm_marquee);
+        VENUE_IMAGE_MAP.put("paradise_marquee", R.drawable.paradise_marquee);
+        VENUE_IMAGE_MAP.put("pak_continental_marquee", R.drawable.pak_continental_marquee);
+        VENUE_IMAGE_MAP.put("pearl_continental_lawn", R.drawable.pearl_continental_lawn);
+        VENUE_IMAGE_MAP.put("club_lawn", R.drawable.club_lawn);
+        VENUE_IMAGE_MAP.put("club_marquee", R.drawable.club_marquee);
+        VENUE_IMAGE_MAP.put("rose_and_jasmine_garden_lawn", R.drawable.rose_and_jasmine_garden_lawn);
+        VENUE_IMAGE_MAP.put("serena_garden_lawn", R.drawable.serena_garden_lawn);
+        VENUE_IMAGE_MAP.put("rawal_lake", R.drawable.rawal_lake);
+    }
+
+    private final android.util.LruCache<Integer, android.graphics.Bitmap> venueBitmapCache = new android.util.LruCache<>(40);
+
+    private android.graphics.Bitmap getOptimizedBitmap(int resId, int reqWidth, int reqHeight) {
+        if (resId == 0) return null;
+        android.graphics.Bitmap cached = venueBitmapCache.get(resId);
+        if (cached != null && !cached.isRecycled()) {
+            return cached;
+        }
+
+        try {
+            final android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            android.graphics.BitmapFactory.decodeResource(getResources(), resId, options);
+
+            int inSampleSize = 1;
+            if (options.outHeight > reqHeight || options.outWidth > reqWidth) {
+                final int halfHeight = options.outHeight / 2;
+                final int halfWidth = options.outWidth / 2;
+                while ((halfHeight / inSampleSize) >= reqHeight && (halfWidth / inSampleSize) >= reqWidth) {
+                    inSampleSize *= 2;
+                }
+            }
+            options.inSampleSize = inSampleSize;
+            options.inJustDecodeBounds = false;
+            options.inPreferredConfig = android.graphics.Bitmap.Config.RGB_565;
+
+            android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeResource(getResources(), resId, options);
+            if (bmp != null) {
+                venueBitmapCache.put(resId, bmp);
+            }
+            return bmp;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private int getVenueImageResId(String imageName) {
+        if (imageName == null || imageName.trim().isEmpty()) return 0;
+        Integer resId = VENUE_IMAGE_MAP.get(imageName.trim().toLowerCase());
+        if (resId != null) return resId;
+        try {
+            return getResources().getIdentifier(imageName.trim(), "drawable", getPackageName());
+        } catch (Exception ignored) {
+            return 0;
+        }
+    }
+
+    private void renderVenuesCards(View view) {
+        LinearLayout container = view.findViewById(R.id.containerVenuesList);
+        if (container == null) return;
+        container.removeAllViews();
+
+        float d = getResources().getDisplayMetrics().density;
+        int cardGap = Math.round(16 * d);
+        int pad = Math.round(16 * d);
+        int imgHeight = Math.round(150 * d);
+
+        List<VenueStore.VenueItem> venues = new ArrayList<>(VenueStore.getAllVenues());
+
+        if ("Capacity".equalsIgnoreCase(venueFilter)) {
+            Collections.sort(venues, (a, b) -> Integer.compare(b.capacity, a.capacity));
+        } else if ("Price".equalsIgnoreCase(venueFilter)) {
+            Collections.sort(venues, (a, b) -> Integer.compare(a.price, b.price));
+        }
+
+        for (VenueStore.VenueItem venue : venues) {
+            if ("Favorites".equalsIgnoreCase(venueFilter) && !venue.isFavorite) {
+                continue;
+            }
+
+            if (!venueSearchQuery.isEmpty()) {
+                String matchStr = (venue.name + " " + venue.location + " " + venue.description).toLowerCase();
+                if (!matchStr.contains(venueSearchQuery)) {
+                    continue;
+                }
+            }
+
+            // Outer Card Container (Clickable to view Venue Details)
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackgroundResource(R.drawable.bg_card_rounded);
+            card.setClickable(true);
+            card.setFocusable(true);
+            card.setOnClickListener(v -> {
+                Intent intent = new Intent(MainActivity.this, VenueDetailsActivity.class);
+                intent.putExtra(VenueDetailsActivity.EXTRA_VENUE_ID, venue.id);
+                intent.putExtra(VenueDetailsActivity.EXTRA_VENUE_NAME, venue.name);
+                intent.putExtra(VenueDetailsActivity.EXTRA_VENUE_LOCATION, venue.location);
+                intent.putExtra(VenueDetailsActivity.EXTRA_VENUE_CAPACITY, venue.capacity);
+                intent.putExtra(VenueDetailsActivity.EXTRA_VENUE_PRICE, venue.price);
+                intent.putExtra(VenueDetailsActivity.EXTRA_VENUE_DESC, venue.description);
+                intent.putExtra(VenueDetailsActivity.EXTRA_VENUE_IMAGE, venue.imageName);
+                startActivity(intent);
+            });
+
+            LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            cardLp.bottomMargin = cardGap;
+            card.setLayoutParams(cardLp);
+
+            // Top Part: VENUE IMAGE Oval/Stadium Container
+            FrameLayout imgBox = new FrameLayout(this);
+            imgBox.setBackgroundResource(R.drawable.bg_venue_image_oval);
+            int m8 = Math.round(8 * d);
+            LinearLayout.LayoutParams imgLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, imgHeight
+            );
+            imgLp.setMargins(m8, m8, m8, 0);
+            imgBox.setLayoutParams(imgLp);
+            imgBox.setClipToOutline(true);
+
+            int imgResId = getVenueImageResId(venue.imageName);
+
+            if (imgResId != 0) {
+                ImageView ivPhoto = new ImageView(this);
+                android.graphics.Bitmap bmp = getOptimizedBitmap(imgResId, 360, 180);
+                if (bmp != null) {
+                    ivPhoto.setImageBitmap(bmp);
+                } else {
+                    ivPhoto.setImageResource(imgResId);
+                }
+                ivPhoto.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                FrameLayout.LayoutParams photoLp = new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+                );
+                ivPhoto.setLayoutParams(photoLp);
+                imgBox.addView(ivPhoto);
+            } else {
+                TextView tvImgLabel = new TextView(this);
+                tvImgLabel.setText("VENUE IMAGE");
+                tvImgLabel.setTextColor(Color.parseColor("#7B3FE4"));
+                tvImgLabel.setTextSize(13f);
+                tvImgLabel.setTypeface(tvImgLabel.getTypeface(), Typeface.BOLD);
+                FrameLayout.LayoutParams labelLp = new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT
+                );
+                labelLp.gravity = Gravity.CENTER;
+                tvImgLabel.setLayoutParams(labelLp);
+
+                imgBox.addView(tvImgLabel);
+            }
+
+            // Bottom Part: Content Container
+            LinearLayout contentBox = new LinearLayout(this);
+            contentBox.setOrientation(LinearLayout.VERTICAL);
+            contentBox.setPadding(pad, pad, pad, pad);
+
+            // Row 1: Title + Favorite Heart Button
+            LinearLayout titleRow = new LinearLayout(this);
+            titleRow.setOrientation(LinearLayout.HORIZONTAL);
+            titleRow.setGravity(Gravity.CENTER_VERTICAL);
+
+            TextView tvName = new TextView(this);
+            tvName.setText(venue.name);
+            tvName.setTextColor(Color.parseColor("#181826"));
+            tvName.setTextSize(16f);
+            tvName.setTypeface(tvName.getTypeface(), Typeface.BOLD);
+            LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+            );
+            tvName.setLayoutParams(titleLp);
+
+            // Heart Favorite Button (Interactive)
+            FrameLayout btnFav = new FrameLayout(this);
+            int favSize = Math.round(38 * d);
+            btnFav.setLayoutParams(new LinearLayout.LayoutParams(favSize, favSize));
+            btnFav.setBackgroundResource(venue.isFavorite ? R.drawable.bg_chip_selected : R.drawable.bg_favorite_circle);
+            btnFav.setClickable(true);
+            btnFav.setFocusable(true);
+
+            TextView tvHeart = new TextView(this);
+            tvHeart.setText(venue.isFavorite ? "♥" : "♡");
+            tvHeart.setTextColor(venue.isFavorite ? Color.WHITE : Color.parseColor("#7B3FE4"));
+            tvHeart.setTextSize(18f);
+            FrameLayout.LayoutParams heartLp = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT
+            );
+            heartLp.gravity = Gravity.CENTER;
+            tvHeart.setLayoutParams(heartLp);
+
+            btnFav.addView(tvHeart);
+
+            btnFav.setOnClickListener(v -> {
+                venue.isFavorite = !venue.isFavorite;
+                renderVenuesCards(view);
+            });
+
+            titleRow.addView(tvName);
+            titleRow.addView(btnFav);
+
+            // Row 2: Location · Capacity
+            TextView tvLocationCap = new TextView(this);
+            tvLocationCap.setText(venue.location + " · Capacity " + venue.capacity);
+            tvLocationCap.setTextColor(Color.parseColor("#6E6D80"));
+            tvLocationCap.setTextSize(13f);
+            LinearLayout.LayoutParams locLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            locLp.topMargin = Math.round(4 * d);
+            tvLocationCap.setLayoutParams(locLp);
+
+            // Row 3: Description
+            TextView tvDesc = new TextView(this);
+            tvDesc.setText(venue.description);
+            tvDesc.setTextColor(Color.parseColor("#6E6D80"));
+            tvDesc.setTextSize(12.5f);
+            LinearLayout.LayoutParams descLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            descLp.topMargin = Math.round(4 * d);
+            tvDesc.setLayoutParams(descLp);
+
+            // Row 4: Price
+            TextView tvPrice = new TextView(this);
+            tvPrice.setText("Rs. " + String.format("%,d", venue.price));
+            tvPrice.setTextColor(Color.parseColor("#7B3FE4"));
+            tvPrice.setTextSize(15.5f);
+            tvPrice.setTypeface(tvPrice.getTypeface(), Typeface.BOLD);
+            LinearLayout.LayoutParams priceLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            priceLp.topMargin = Math.round(8 * d);
+            tvPrice.setLayoutParams(priceLp);
+
+            contentBox.addView(titleRow);
+            contentBox.addView(tvLocationCap);
+            contentBox.addView(tvDesc);
+            contentBox.addView(tvPrice);
+
+            card.addView(imgBox);
+            card.addView(contentBox);
+
+            container.addView(card);
+        }
+    }
+
+    // --- Page 4: Profile Page Binding ---
+    private void bindProfilePage(View view) {
+        SharedPreferences accountPrefs = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE);
+        String savedName = accountPrefs.getString(SignUpActivity.KEY_REGISTERED_NAME, "Maria");
+        String savedEmail = accountPrefs.getString(SignUpActivity.KEY_REGISTERED_EMAIL, "maria@example.com");
+        String savedPhone = accountPrefs.getString(SignUpActivity.KEY_REGISTERED_PHONE, "+92 300 0000000");
+
+        TextView tvHeaderEmail = view.findViewById(R.id.tvHeaderEmail);
+        TextView tvProfileName = view.findViewById(R.id.tvProfileName);
+        TextView tvProfileEmail = view.findViewById(R.id.tvProfileEmail);
+        TextView tvProfilePhone = view.findViewById(R.id.tvProfilePhone);
+
+        TextView tvUserProfileHeader = view.findViewById(R.id.tvUserProfileHeader);
+        if (tvUserProfileHeader != null) tvUserProfileHeader.setText(EventEaseLanguageHelper.tr(this, "User Profile"));
+
+        TextView tvLabelName = view.findViewById(R.id.tvLabelName);
+        if (tvLabelName != null) tvLabelName.setText(EventEaseLanguageHelper.tr(this, "Name"));
+
+        TextView tvLabelEmail = view.findViewById(R.id.tvLabelEmail);
+        if (tvLabelEmail != null) tvLabelEmail.setText(EventEaseLanguageHelper.tr(this, "Email"));
+
+        TextView tvLabelPhone = view.findViewById(R.id.tvLabelPhone);
+        if (tvLabelPhone != null) tvLabelPhone.setText(EventEaseLanguageHelper.tr(this, "Phone"));
+
+        if (tvHeaderEmail != null) tvHeaderEmail.setText(savedEmail);
+        if (tvProfileName != null) tvProfileName.setText(savedName);
+        if (tvProfileEmail != null) tvProfileEmail.setText(savedEmail);
+        if (tvProfilePhone != null) tvProfilePhone.setText(savedPhone);
+
+        // Edit Profile Button
+        Button btnEditProfile = view.findViewById(R.id.btnEditProfile);
+        if (btnEditProfile != null) {
+            btnEditProfile.setText(EventEaseLanguageHelper.tr(this, "Edit Profile"));
+            btnEditProfile.setOnClickListener(v -> showEditProfileDialog(savedName, savedEmail, savedPhone));
+        }
+
+        TextView tvSettingsHeader = view.findViewById(R.id.tvSettingsHeader);
+        if (tvSettingsHeader != null) tvSettingsHeader.setText(EventEaseLanguageHelper.tr(this, "Settings"));
+
+        TextView tvDarkModeLabel = view.findViewById(R.id.tvDarkModeLabel);
+        if (tvDarkModeLabel != null) tvDarkModeLabel.setText(EventEaseLanguageHelper.tr(this, "Dark Mode"));
+
+        TextView tvAppLanguageLabel = view.findViewById(R.id.tvAppLanguageLabel);
+        if (tvAppLanguageLabel != null) tvAppLanguageLabel.setText(EventEaseLanguageHelper.tr(this, "App Language"));
+
+        TextView tvChangePasswordLabel = view.findViewById(R.id.tvChangePasswordLabel);
+        if (tvChangePasswordLabel != null) tvChangePasswordLabel.setText(EventEaseLanguageHelper.tr(this, "Change Password"));
+
+        TextView tvPrivacyPolicyLabel = view.findViewById(R.id.tvPrivacyPolicyLabel);
+        if (tvPrivacyPolicyLabel != null) tvPrivacyPolicyLabel.setText(EventEaseLanguageHelper.tr(this, "Privacy Policy"));
+
+        TextView tvLogoutLabel = view.findViewById(R.id.tvLogoutLabel);
+        if (tvLogoutLabel != null) tvLogoutLabel.setText(EventEaseLanguageHelper.tr(this, "Logout"));
+
+        // Dark Mode Working Switch
+        SwitchCompat switchDarkMode = view.findViewById(R.id.switchDarkMode);
+        if (switchDarkMode != null) {
+            SharedPreferences themePrefs = getSharedPreferences("EventEaseThemePrefs", MODE_PRIVATE);
+            boolean isDark = themePrefs.getBoolean("is_dark_mode", false);
+            switchDarkMode.setChecked(isDark);
+
+            switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                getSharedPreferences("EventEaseThemePrefs", MODE_PRIVATE)
+                        .edit().putBoolean("is_dark_mode", isChecked).apply();
+
+                int mode = isChecked ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
+                AppCompatDelegate.setDefaultNightMode(mode);
+
+                Toast.makeText(MainActivity.this, isChecked ? "Dark Mode Enabled" : "Light Mode Enabled", Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        // Language Selector Item
+        TextView tvCurrentLanguage = view.findViewById(R.id.tvCurrentLanguage);
+        if (tvCurrentLanguage != null) {
+            tvCurrentLanguage.setText(EventEaseLanguageHelper.getLanguageDisplayName(this));
+        }
+
+        View cardLanguage = view.findViewById(R.id.cardSettingsLanguage);
+        if (cardLanguage != null) {
+            cardLanguage.setOnClickListener(v -> showLanguageSelectionDialog(tvCurrentLanguage));
+        }
+
+        // Change Password Item -> Opens ChangePasswordActivity
+        View cardChangePassword = view.findViewById(R.id.cardSettingsChangePassword);
+        if (cardChangePassword != null) {
+            cardChangePassword.setOnClickListener(v -> openScreen(ChangePasswordActivity.class));
+        }
+
+        // Privacy Policy Item -> Opens PrivacyPolicyActivity
+        View cardPrivacy = view.findViewById(R.id.cardSettingsPrivacyPolicy);
+        if (cardPrivacy != null) {
+            cardPrivacy.setOnClickListener(v -> openScreen(PrivacyPolicyActivity.class));
+        }
+
+        // Logout Item -> Clears session & opens LoginActivity
+        View cardLogout = view.findViewById(R.id.cardSettingsLogout);
+        if (cardLogout != null) {
+            cardLogout.setOnClickListener(v -> {
+                getSharedPreferences(LoginActivity.PREFS_NAME, MODE_PRIVATE)
+                        .edit().putBoolean(LoginActivity.KEY_IS_LOGGED_IN, false).apply();
+
+                Toast.makeText(MainActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+
+                Intent logoutIntent = new Intent(MainActivity.this, LoginActivity.class);
+                logoutIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(logoutIntent);
+                finish();
+            });
+        }
+    }
+
+    private void showEditProfileDialog(String currentName, String currentEmail, String currentPhone) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Edit Profile");
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(40, 20, 40, 20);
+
+        final EditText etName = new EditText(this);
+        etName.setHint("Full Name");
+        etName.setText(currentName);
+        layout.addView(etName);
+
+        final EditText etEmail = new EditText(this);
+        etEmail.setHint("Email");
+        etEmail.setText(currentEmail);
+        layout.addView(etEmail);
+
+        final EditText etPhone = new EditText(this);
+        etPhone.setHint("Phone");
+        etPhone.setText(currentPhone);
+        layout.addView(etPhone);
+
+        builder.setView(layout);
+
+        builder.setPositiveButton("Save", (dialog, which) -> {
+            String newName = etName.getText().toString().trim();
+            String newEmail = etEmail.getText().toString().trim();
+            String newPhone = etPhone.getText().toString().trim();
+
+            SharedPreferences.Editor editor = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE).edit();
+            if (!newName.isEmpty()) editor.putString(SignUpActivity.KEY_REGISTERED_NAME, newName);
+            if (!newEmail.isEmpty()) editor.putString(SignUpActivity.KEY_REGISTERED_EMAIL, newEmail);
+            if (!newPhone.isEmpty()) editor.putString(SignUpActivity.KEY_REGISTERED_PHONE, newPhone);
+            editor.apply();
+
+            Toast.makeText(MainActivity.this, "Profile updated successfully!", Toast.LENGTH_SHORT).show();
+            if (viewPagerMain != null && viewPagerMain.getAdapter() != null) {
+                viewPagerMain.getAdapter().notifyDataSetChanged();
+            }
+        });
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
+        builder.show();
+    }
+
+    private void showLanguageSelectionDialog(TextView tvCurrentLanguage) {
+        String currentLangCode = EventEaseLanguageHelper.getSavedLanguage(this);
+        int checkedItem = 0;
+        for (int i = 0; i < EventEaseLanguageHelper.SUPPORTED_LANG_CODES.length; i++) {
+            if (EventEaseLanguageHelper.SUPPORTED_LANG_CODES[i].equalsIgnoreCase(currentLangCode)) {
+                checkedItem = i;
+                break;
+            }
+        }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Select App Language");
+
+        builder.setSingleChoiceItems(
+                EventEaseLanguageHelper.SUPPORTED_LANG_NAMES,
+                checkedItem,
+                (dialog, which) -> {
+                    String selectedCode = EventEaseLanguageHelper.SUPPORTED_LANG_CODES[which];
+                    EventEaseLanguageHelper.applyLanguage(MainActivity.this, selectedCode);
+                    if (tvCurrentLanguage != null) {
+                        tvCurrentLanguage.setText(EventEaseLanguageHelper.SUPPORTED_LANG_NAMES[which]);
+                    }
+                    Toast.makeText(MainActivity.this, "Language set to " + EventEaseLanguageHelper.SUPPORTED_LANG_NAMES[which], Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
+
+                    recreate();
+                }
+        );
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
+        builder.show();
     }
 }
