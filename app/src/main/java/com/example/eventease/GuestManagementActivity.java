@@ -8,6 +8,7 @@ import android.view.Gravity;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -384,9 +385,29 @@ public class GuestManagementActivity extends AppCompatActivity {
                 renderGuestList();
             });
 
+            // QR Pass & Check-in Button
+            TextView tvQrBtn = new TextView(this);
+            tvQrBtn.setText(" 🎟️ QR ");
+            tvQrBtn.setTextSize(12f);
+            tvQrBtn.setTypeface(tvQrBtn.getTypeface(), Typeface.BOLD);
+            tvQrBtn.setTextColor(Color.parseColor("#7B3FE4"));
+            tvQrBtn.setBackgroundResource(R.drawable.bg_pill_active);
+            int qPadH = Math.round(8 * density);
+            int qPadV = Math.round(5 * density);
+            tvQrBtn.setPadding(qPadH, qPadV, qPadH, qPadV);
+            LinearLayout.LayoutParams qrLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            qrLp.leftMargin = Math.round(6 * density);
+            tvQrBtn.setLayoutParams(qrLp);
+            tvQrBtn.setClickable(true);
+            tvQrBtn.setFocusable(true);
+            tvQrBtn.setOnClickListener(v -> showQrInvitationDialog(guest));
+
             card.addView(avatarBox);
             card.addView(infoCol);
             card.addView(tvBadge);
+            card.addView(tvQrBtn);
 
             containerGuestList.addView(card);
         }
@@ -395,5 +416,64 @@ public class GuestManagementActivity extends AppCompatActivity {
             currentChunkRunnable = () -> renderGuestChunk(endIndex, chunkSize);
             renderHandler.postDelayed(currentChunkRunnable, 16);
         }
+    }
+
+    private void showQrInvitationDialog(GuestItem guest) {
+        if (guest == null) return;
+
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
+        builder.setTitle("QR E-Invitation Pass");
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(40, 20, 40, 20);
+        layout.setGravity(Gravity.CENTER_HORIZONTAL);
+
+        TextView tvInfo = new TextView(this);
+        tvInfo.setText("Ticket for: " + guest.name + "\nEvent: " + eventTitle);
+        tvInfo.setTextSize(14.5f);
+        tvInfo.setGravity(Gravity.CENTER);
+        tvInfo.setTextColor(Color.parseColor("#181826"));
+        tvInfo.setTypeface(tvInfo.getTypeface(), Typeface.BOLD);
+        layout.addView(tvInfo);
+
+        ImageView ivQr = new ImageView(this);
+        int qrSize = (int) (200 * getResources().getDisplayMetrics().density);
+        LinearLayout.LayoutParams qrLp = new LinearLayout.LayoutParams(qrSize, qrSize);
+        qrLp.topMargin = 20;
+        qrLp.bottomMargin = 20;
+        ivQr.setLayoutParams(qrLp);
+
+        String payload = "EVENT:" + eventTitle + "|GUEST:" + guest.name + "|ID:" + guest.id;
+        android.graphics.Bitmap qrBmp = QrCodeHelper.generateQrCode(payload, qrSize, qrSize);
+        ivQr.setImageBitmap(qrBmp);
+        layout.addView(ivQr);
+
+        Button btnShareQr = new Button(this);
+        btnShareQr.setText("📲 Share E-Pass on WhatsApp");
+        btnShareQr.setAllCaps(false);
+        btnShareQr.setTextColor(Color.WHITE);
+        btnShareQr.setBackgroundResource(R.drawable.bg_button_primary);
+        btnShareQr.setOnClickListener(v -> {
+            String msg = "🎟️ *Digital Invitation E-Pass*\n\n"
+                    + "📌 *Event:* " + eventTitle + "\n"
+                    + "👤 *Guest:* " + guest.name + "\n"
+                    + "🆔 *Ticket ID:* " + guest.id + "\n\n"
+                    + "Please show this E-Pass at the entrance QR check-in counter! 🌟";
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            intent.putExtra(Intent.EXTRA_TEXT, msg);
+            startActivity(Intent.createChooser(intent, "Share E-Pass via"));
+        });
+        layout.addView(btnShareQr);
+
+        builder.setView(layout);
+        builder.setPositiveButton("✅ Mark Attending (Check-in)", (dialog, which) -> {
+            guest.rsvpStatus = "Attending";
+            renderGuestList();
+            Toast.makeText(this, "Checked in: " + guest.name, Toast.LENGTH_SHORT).show();
+        });
+        builder.setNegativeButton("Close", (dialog, which) -> dialog.dismiss());
+        builder.show();
     }
 }
