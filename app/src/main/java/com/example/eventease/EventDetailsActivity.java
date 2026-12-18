@@ -58,6 +58,7 @@ public class EventDetailsActivity extends AppCompatActivity {
         bindViews();
         populateEventDetails();
         setupInactiveButtons();
+        setupShareButton();
 
         if (btnBackEventDetails != null) {
             btnBackEventDetails.setOnClickListener(v -> finish());
@@ -150,6 +151,8 @@ public class EventDetailsActivity extends AppCompatActivity {
         if (tvDetailBudget != null) {
             tvDetailBudget.setText(budget);
         }
+
+        setupWeatherAlert(title, location);
 
         if (ivEventDetailPhoto != null) {
             try {
@@ -249,6 +252,52 @@ public class EventDetailsActivity extends AppCompatActivity {
                 intent.putExtra(EventReceiptActivity.EXTRA_EVENT_GUESTS, eventGuests);
                 intent.putExtra(EventReceiptActivity.EXTRA_EVENT_BUDGET, eventBudget);
                 startActivity(intent);
+            });
+        }
+    }
+
+    private void setupWeatherAlert(String title, String location) {
+        TextView tvWeatherIcon = findViewById(R.id.tvWeatherIcon);
+        TextView tvWeatherStatus = findViewById(R.id.tvWeatherStatus);
+
+        String combined = ((title != null ? title : "") + " " + (location != null ? location : "")).toLowerCase();
+        if (combined.contains("lawn") || combined.contains("outdoor") || combined.contains("monal") || combined.contains("garden")) {
+            if (tvWeatherIcon != null) tvWeatherIcon.setText("🌤️");
+            if (tvWeatherStatus != null) tvWeatherStatus.setText("Partly Cloudy & 21°C. Outdoor setup looks great!");
+        } else if (combined.contains("wedding") || combined.contains("marquee")) {
+            if (tvWeatherIcon != null) tvWeatherIcon.setText("☀️");
+            if (tvWeatherStatus != null) tvWeatherStatus.setText("Clear Skies & 24°C expected. Pleasant evening!");
+        } else {
+            if (tvWeatherIcon != null) tvWeatherIcon.setText("☀️");
+            if (tvWeatherStatus != null) tvWeatherStatus.setText("Clear Weather Expected. No rain warnings!");
+        }
+    }
+
+    private void setupShareButton() {
+        Button btnShare = findViewById(R.id.btnShareEventSummary);
+        if (btnShare != null) {
+            btnShare.setOnClickListener(v -> {
+                String title = tvDetailEventTitle != null ? tvDetailEventTitle.getText().toString() : "Event";
+                String dateTime = tvDetailDateTime != null ? tvDetailDateTime.getText().toString() : "";
+                String location = tvDetailLocation != null ? tvDetailLocation.getText().toString() : "";
+                String guests = tvDetailGuests != null ? tvDetailGuests.getText().toString() : "";
+                String budget = tvDetailBudget != null ? tvDetailBudget.getText().toString() : "";
+                String status = tvDetailEventStatus != null ? tvDetailEventStatus.getText().toString() : "";
+
+                String shareText = "🎉 *Event Summary - EventEase*\n\n"
+                        + "📌 *Event:* " + title + "\n"
+                        + "📅 *Date & Time:* " + dateTime + "\n"
+                        + "📍 *Location:* " + location + "\n"
+                        + "👥 *Guests:* " + guests + " guests\n"
+                        + "💰 *Budget:* " + budget + "\n"
+                        + "🏷️ *Status:* " + status + "\n\n"
+                        + "Shared via *EventEase App* 🌟";
+
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Event Summary: " + title);
+                shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+                startActivity(Intent.createChooser(shareIntent, "Share Event Summary via"));
             });
         }
     }

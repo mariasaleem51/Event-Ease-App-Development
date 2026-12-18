@@ -317,10 +317,53 @@ public class MainActivity extends AppCompatActivity {
             tvSeeAll.setOnClickListener(v -> viewPagerMain.setCurrentItem(1, true));
         }
 
+        updateCountdownTimer(view);
+
         // Only "More" category is clickable
         View layoutCategoryMore = view.findViewById(R.id.layoutCategoryMore);
         if (layoutCategoryMore != null) {
             layoutCategoryMore.setOnClickListener(v -> openScreen(MoreCategoriesActivity.class));
+        }
+    }
+
+    private void updateCountdownTimer(View view) {
+        TextView tvTitle = view.findViewById(R.id.tvCountdownTitle);
+        TextView tvTimer = view.findViewById(R.id.tvCountdownTimer);
+        View cardCountdown = view.findViewById(R.id.cardCountdownTimer);
+        if (tvTimer == null || cardCountdown == null) return;
+
+        List<EventsListStore.EventCardItem> items = EventsListStore.getAllItems();
+        EventsListStore.EventCardItem nextUpcoming = null;
+
+        for (EventsListStore.EventCardItem item : items) {
+            if ("Upcoming".equalsIgnoreCase(item.status)) {
+                nextUpcoming = item;
+                break;
+            }
+        }
+
+        if (nextUpcoming == null) {
+            if (tvTitle != null) tvTitle.setText("No Upcoming Events");
+            tvTimer.setText("Tap + to create a new event!");
+            return;
+        }
+
+        if (tvTitle != null) tvTitle.setText("⏳ " + nextUpcoming.title + " Countdown");
+
+        FirebaseEventsHelper.EventDateInfo dateInfo = FirebaseEventsHelper.parseEventDate(nextUpcoming.day, nextUpcoming.month, "");
+        java.util.Calendar target = java.util.Calendar.getInstance();
+        target.set(dateInfo.year, dateInfo.monthIndex, dateInfo.day, 19, 0, 0);
+
+        long now = System.currentTimeMillis();
+        long diff = target.getTimeInMillis() - now;
+
+        if (diff <= 0) {
+            tvTimer.setText("Event Starting Today!");
+        } else {
+            long days = diff / (1000 * 60 * 60 * 24);
+            long hours = (diff / (1000 * 60 * 60)) % 24;
+            long mins = (diff / (1000 * 60)) % 60;
+            tvTimer.setText(days + " Days · " + String.format(Locale.US, "%02d", hours) + " Hours · " + String.format(Locale.US, "%02d", mins) + " Mins Left");
         }
     }
 
@@ -1003,7 +1046,7 @@ public class MainActivity extends AppCompatActivity {
 
             // Row 4: Price
             TextView tvPrice = new TextView(this);
-            tvPrice.setText("Rs. " + String.format("%,d", venue.price));
+            tvPrice.setText(EventEaseCurrencyHelper.formatAmount(this, venue.price));
             tvPrice.setTextColor(Color.parseColor("#7B3FE4"));
             tvPrice.setTextSize(15.5f);
             tvPrice.setTypeface(tvPrice.getTypeface(), Typeface.BOLD);
@@ -1108,6 +1151,23 @@ public class MainActivity extends AppCompatActivity {
             cardLanguage.setOnClickListener(v -> showLanguageSelectionDialog(tvCurrentLanguage));
         }
 
+        // Currency Selector Item
+        TextView tvCurrentCurrency = view.findViewById(R.id.tvCurrentCurrency);
+        if (tvCurrentCurrency != null) {
+            String savedCode = EventEaseCurrencyHelper.getSavedCurrency(this);
+            for (int i = 0; i < EventEaseCurrencyHelper.SUPPORTED_CURRENCIES.length; i++) {
+                if (EventEaseCurrencyHelper.SUPPORTED_CURRENCIES[i].equalsIgnoreCase(savedCode)) {
+                    tvCurrentCurrency.setText(EventEaseCurrencyHelper.CURRENCY_LABELS[i]);
+                    break;
+                }
+            }
+        }
+
+        View cardCurrency = view.findViewById(R.id.cardSettingsCurrency);
+        if (cardCurrency != null) {
+            cardCurrency.setOnClickListener(v -> showCurrencySelectionDialog(tvCurrentCurrency));
+        }
+
         // Change Password Item -> Opens ChangePasswordActivity
         View cardChangePassword = view.findViewById(R.id.cardSettingsChangePassword);
         if (cardChangePassword != null) {
@@ -1208,6 +1268,40 @@ public class MainActivity extends AppCompatActivity {
                     dialog.dismiss();
 
                     recreate();
+                }
+        );
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
+        builder.show();
+    }
+
+    private void showCurrencySelectionDialog(TextView tvCurrentCurrency) {
+        String currentCode = EventEaseCurrencyHelper.getSavedCurrency(this);
+        int checkedItem = 0;
+        for (int i = 0; i < EventEaseCurrencyHelper.SUPPORTED_CURRENCIES.length; i++) {
+            if (EventEaseCurrencyHelper.SUPPORTED_CURRENCIES[i].equalsIgnoreCase(currentCode)) {
+                checkedItem = i;
+                break;
+            }
+        }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Select App Currency");
+
+        builder.setSingleChoiceItems(
+                EventEaseCurrencyHelper.CURRENCY_LABELS,
+                checkedItem,
+                (dialog, which) -> {
+                    String selectedCode = EventEaseCurrencyHelper.SUPPORTED_CURRENCIES[which];
+                    EventEaseCurrencyHelper.setSavedCurrency(MainActivity.this, selectedCode);
+                    if (tvCurrentCurrency != null) {
+                        tvCurrentCurrency.setText(EventEaseCurrencyHelper.CURRENCY_LABELS[which]);
+                    }
+                    Toast.makeText(MainActivity.this, "Currency set to " + selectedCode, Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
+
+                    if (viewPagerMain != null && viewPagerMain.getAdapter() != null) {
+                        viewPagerMain.getAdapter().notifyDataSetChanged();
+                    }
                 }
         );
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
