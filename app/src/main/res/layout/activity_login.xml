@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- EventEase Login Screen layout with valid app: ConstraintLayout attributes -->
+<!-- EventEase Login Screen layout with valid theme colors -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FC"
+    android:background="@color/bg_main"
     android:fillViewport="true"
     tools:context=".LoginActivity">
 
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="Welcome back"
-            android:textColor="#111827"
+            android:textColor="@color/text_main"
             android:textSize="26sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Log in to manage your events on EventEase"
-            android:textColor="#6B7280"
+            android:textColor="@color/text_sub"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -69,7 +69,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="Email"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_main"
             android:textSize="13sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
@@ -85,8 +85,8 @@
             android:hint="you@example.com"
             android:inputType="textEmailAddress"
             android:paddingHorizontal="14dp"
-            android:textColor="#111827"
-            android:textColorHint="#9CA3AF"
+            android:textColor="@color/text_main"
+            android:textColorHint="@color/text_sub"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -99,7 +99,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Password"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_main"
             android:textSize="13sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
@@ -115,8 +115,8 @@
             android:hint="Enter password"
             android:inputType="textPassword"
             android:paddingHorizontal="14dp"
-            android:textColor="#111827"
-            android:textColorHint="#9CA3AF"
+            android:textColor="@color/text_main"
+            android:textColorHint="@color/text_sub"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -131,7 +131,7 @@
             android:buttonTint="#7B3FE4"
             android:checked="true"
             android:text="Remember Me"
-            android:textColor="#4B5563"
+            android:textColor="@color/text_sub"
             android:textSize="13sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etPassword" />
@@ -168,7 +168,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/cbRememberMe" />
 
-        <!-- Adjustable parameters: Continue with Google button ID, colors, icon, and text -->
+        <!-- Continue with Google button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnContinueWithGoogle"
             android:layout_width="0dp"
@@ -176,10 +176,10 @@
             android:layout_marginTop="12dp"
             android:text="Continue with Google"
             android:textAllCaps="false"
-            android:textColor="#111827"
+            android:textColor="@color/text_main"
             android:textSize="14sp"
             android:textStyle="bold"
-            app:backgroundTint="#FFFFFF"
+            app:backgroundTint="@color/bg_card"
             app:cornerRadius="10dp"
             app:icon="@android:drawable/ic_menu_search"
             app:iconGravity="textStart"
@@ -188,7 +188,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btnLogin"
-            app:strokeColor="#D1D5DB"
+            app:strokeColor="@color/border_input"
             app:strokeWidth="1dp" />
 
         <!-- Bottom prompt: Don't have an account? Create Account -->
@@ -201,7 +201,7 @@
             android:focusable="true"
             android:padding="4dp"
             android:text="Don't have an account? Create Account"
-            android:textColor="#6B7280"
+            android:textColor="@color/text_sub"
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
