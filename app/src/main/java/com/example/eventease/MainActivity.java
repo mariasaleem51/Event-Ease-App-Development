@@ -84,6 +84,10 @@ public class MainActivity extends AppCompatActivity {
     private String venueFilter = "All";
     private String venueSearchQuery = "";
 
+    // Filter & Search for Vendors Tab Page
+    private String vendorTabFilter = "All";
+    private String vendorTabSearchQuery = "";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         EventEaseThemeHelper.applyTheme(this);
@@ -250,7 +254,7 @@ public class MainActivity extends AppCompatActivity {
                     layoutId = R.layout.layout_page_ai_plan;
                     break;
                 case 3:
-                    layoutId = R.layout.layout_page_venues;
+                    layoutId = R.layout.layout_page_vendors;
                     break;
                 case 4:
                     layoutId = R.layout.layout_page_profile;
@@ -289,7 +293,7 @@ public class MainActivity extends AppCompatActivity {
                         itemView.post(() -> bindAiPlanPage(itemView));
                         break;
                     case 3:
-                        itemView.post(() -> bindVenuesPage(itemView));
+                        itemView.post(() -> bindVendorsPage(itemView));
                         break;
                     case 4:
                         itemView.post(() -> bindProfilePage(itemView));
@@ -710,6 +714,221 @@ public class MainActivity extends AppCompatActivity {
     private void updateAiVenueChips(TextView cOut, TextView cIn) {
         setPageChipStyle(cOut, "Outdoor".equalsIgnoreCase(aiSelectedVenue));
         setPageChipStyle(cIn, "Indoor".equalsIgnoreCase(aiSelectedVenue));
+    }
+
+    // --- Page 3: Vendors Tab Page Binding (Photographers, Caterers, DJs, Decorators) ---
+    private void bindVendorsPage(View view) {
+        TextView chipAll = view.findViewById(R.id.chipTabVendorAll);
+        TextView chipPhoto = view.findViewById(R.id.chipTabVendorPhoto);
+        TextView chipCaterer = view.findViewById(R.id.chipTabVendorCaterer);
+        TextView chipDecorator = view.findViewById(R.id.chipTabVendorDecorator);
+        TextView chipDJ = view.findViewById(R.id.chipTabVendorDJ);
+        EditText etSearch = view.findViewById(R.id.etVendorSearchTab);
+
+        if (chipAll != null) chipAll.setOnClickListener(v -> { vendorTabFilter = "All"; updateVendorTabFilterChips(chipAll, chipPhoto, chipCaterer, chipDecorator, chipDJ); renderVendorsTabCards(view); });
+        if (chipPhoto != null) chipPhoto.setOnClickListener(v -> { vendorTabFilter = "Photographer"; updateVendorTabFilterChips(chipAll, chipPhoto, chipCaterer, chipDecorator, chipDJ); renderVendorsTabCards(view); });
+        if (chipCaterer != null) chipCaterer.setOnClickListener(v -> { vendorTabFilter = "Caterer"; updateVendorTabFilterChips(chipAll, chipPhoto, chipCaterer, chipDecorator, chipDJ); renderVendorsTabCards(view); });
+        if (chipDecorator != null) chipDecorator.setOnClickListener(v -> { vendorTabFilter = "Decorator"; updateVendorTabFilterChips(chipAll, chipPhoto, chipCaterer, chipDecorator, chipDJ); renderVendorsTabCards(view); });
+        if (chipDJ != null) chipDJ.setOnClickListener(v -> { vendorTabFilter = "DJ"; updateVendorTabFilterChips(chipAll, chipPhoto, chipCaterer, chipDecorator, chipDJ); renderVendorsTabCards(view); });
+
+        if (etSearch != null && etSearch.getTag() == null) {
+            etSearch.setTag("initialized");
+            etSearch.addTextChangedListener(new android.text.TextWatcher() {
+                private final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+                private Runnable searchRunnable;
+
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    if (searchRunnable != null) searchHandler.removeCallbacks(searchRunnable);
+                    searchRunnable = () -> {
+                        vendorTabSearchQuery = s.toString().trim().toLowerCase();
+                        renderVendorsTabCards(view);
+                    };
+                    searchHandler.postDelayed(searchRunnable, 200);
+                }
+
+                @Override
+                public void afterTextChanged(android.text.Editable s) {}
+            });
+        }
+
+        updateVendorTabFilterChips(chipAll, chipPhoto, chipCaterer, chipDecorator, chipDJ);
+        renderVendorsTabCards(view);
+    }
+
+    private void updateVendorTabFilterChips(TextView cAll, TextView cPhoto, TextView cCat, TextView cDec, TextView cDj) {
+        setPageChipStyle(cAll, "All".equalsIgnoreCase(vendorTabFilter));
+        setPageChipStyle(cPhoto, "Photographer".equalsIgnoreCase(vendorTabFilter));
+        setPageChipStyle(cCat, "Caterer".equalsIgnoreCase(vendorTabFilter));
+        setPageChipStyle(cDec, "Decorator".equalsIgnoreCase(vendorTabFilter));
+        setPageChipStyle(cDj, "DJ".equalsIgnoreCase(vendorTabFilter));
+    }
+
+    private void renderVendorsTabCards(View view) {
+        LinearLayout container = view.findViewById(R.id.containerTabVendorsList);
+        if (container == null) return;
+        container.removeAllViews();
+
+        float density = getResources().getDisplayMetrics().density;
+        int cardMargin = Math.round(14 * density);
+        int cardPadding = Math.round(14 * density);
+        int imgHeight = Math.round(130 * density);
+
+        List<VendorStore.VendorItem> vendors = VendorStore.getAllVendors();
+
+        for (VendorStore.VendorItem vendor : vendors) {
+            if (!"All".equalsIgnoreCase(vendorTabFilter) && !vendorTabFilter.equalsIgnoreCase(vendor.category)) {
+                continue;
+            }
+
+            if (!vendorTabSearchQuery.isEmpty()) {
+                String matchStr = (vendor.name + " " + vendor.category + " " + vendor.description).toLowerCase();
+                if (!matchStr.contains(vendorTabSearchQuery)) continue;
+            }
+
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackgroundResource(R.drawable.bg_card_rounded);
+            card.setPadding(cardPadding, cardPadding, cardPadding, cardPadding);
+
+            LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            cardLp.bottomMargin = cardMargin;
+            card.setLayoutParams(cardLp);
+
+            // Clean Photo Placeholder Frame (Leaving space for user to add their own photo)
+            FrameLayout imgBox = new FrameLayout(this);
+            imgBox.setBackgroundResource(R.drawable.bg_venue_image_oval);
+            LinearLayout.LayoutParams imgLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, imgHeight
+            );
+            imgBox.setLayoutParams(imgLp);
+
+            TextView tvPlaceholder = new TextView(this);
+            tvPlaceholder.setText("📷 " + vendor.name + "\n(PHOTO PLACEHOLDER)");
+            tvPlaceholder.setTextColor(Color.parseColor("#7B3FE4"));
+            tvPlaceholder.setTextSize(13f);
+            tvPlaceholder.setGravity(Gravity.CENTER);
+            tvPlaceholder.setTypeface(tvPlaceholder.getTypeface(), Typeface.BOLD);
+            FrameLayout.LayoutParams pLp = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT
+            );
+            pLp.gravity = Gravity.CENTER;
+            tvPlaceholder.setLayoutParams(pLp);
+            imgBox.addView(tvPlaceholder);
+
+            // Details
+            LinearLayout infoCol = new LinearLayout(this);
+            infoCol.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            infoLp.topMargin = Math.round(10 * density);
+            infoCol.setLayoutParams(infoLp);
+
+            LinearLayout titleRow = new LinearLayout(this);
+            titleRow.setOrientation(LinearLayout.HORIZONTAL);
+            titleRow.setGravity(Gravity.CENTER_VERTICAL);
+
+            TextView tvName = new TextView(this);
+            tvName.setText(vendor.name);
+            tvName.setTextColor(Color.parseColor("#181826"));
+            tvName.setTextSize(16f);
+            tvName.setTypeface(tvName.getTypeface(), Typeface.BOLD);
+            LinearLayout.LayoutParams nameLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            tvName.setLayoutParams(nameLp);
+
+            TextView tvRating = new TextView(this);
+            tvRating.setText(vendor.rating);
+            tvRating.setTextColor(Color.parseColor("#138A36"));
+            tvRating.setTextSize(12.5f);
+            tvRating.setTypeface(tvRating.getTypeface(), Typeface.BOLD);
+            tvRating.setBackgroundResource(R.drawable.bg_badge_completed);
+            int padH = Math.round(10 * density);
+            int padV = Math.round(4 * density);
+            tvRating.setPadding(padH, padV, padH, padV);
+
+            titleRow.addView(tvName);
+            titleRow.addView(tvRating);
+
+            TextView tvSub = new TextView(this);
+            tvSub.setText(vendor.category + " · " + vendor.priceRange);
+            tvSub.setTextColor(Color.parseColor("#7B3FE4"));
+            tvSub.setTextSize(13f);
+            tvSub.setTypeface(tvSub.getTypeface(), Typeface.BOLD);
+            LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            subLp.topMargin = Math.round(4 * density);
+            tvSub.setLayoutParams(subLp);
+
+            TextView tvDesc = new TextView(this);
+            tvDesc.setText(vendor.description);
+            tvDesc.setTextColor(Color.parseColor("#6E6D80"));
+            tvDesc.setTextSize(12.5f);
+            LinearLayout.LayoutParams descLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            descLp.topMargin = Math.round(4 * density);
+            tvDesc.setLayoutParams(descLp);
+
+            // Action Buttons
+            LinearLayout actRow = new LinearLayout(this);
+            actRow.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams actLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            actLp.topMargin = Math.round(12 * density);
+            actRow.setLayoutParams(actLp);
+
+            Button btnCall = new Button(this);
+            btnCall.setText("📞 Direct Call");
+            btnCall.setAllCaps(false);
+            btnCall.setTextSize(12.5f);
+            btnCall.setTextColor(Color.parseColor("#2B2A3C"));
+            btnCall.setBackgroundResource(R.drawable.bg_button_secondary);
+            LinearLayout.LayoutParams callLp = new LinearLayout.LayoutParams(0, Math.round(40 * density), 1f);
+            callLp.rightMargin = Math.round(6 * density);
+            btnCall.setLayoutParams(callLp);
+            btnCall.setOnClickListener(v -> {
+                try {
+                    Intent dialIntent = new Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:" + vendor.phone));
+                    startActivity(dialIntent);
+                } catch (Exception e) {
+                    Toast.makeText(this, "Calling: " + vendor.phone, Toast.LENGTH_SHORT).show();
+                }
+            });
+
+            Button btnWa = new Button(this);
+            btnWa.setText("💬 WhatsApp Book");
+            btnWa.setAllCaps(false);
+            btnWa.setTextSize(12.5f);
+            btnWa.setTextColor(Color.WHITE);
+            btnWa.setBackgroundResource(R.drawable.bg_button_primary);
+            LinearLayout.LayoutParams waLp = new LinearLayout.LayoutParams(0, Math.round(40 * density), 1.2f);
+            waLp.leftMargin = Math.round(6 * density);
+            btnWa.setLayoutParams(waLp);
+            btnWa.setOnClickListener(v -> {
+                try {
+                    String url = "https://api.whatsapp.com/send?phone=" + vendor.phone + "&text=" + android.net.Uri.encode("Hello " + vendor.name + ", I found your profile on EventEase and want to book your " + vendor.category + " services!");
+                    Intent waIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                    startActivity(waIntent);
+                } catch (Exception e) {
+                    Toast.makeText(this, "Opening WhatsApp for " + vendor.name, Toast.LENGTH_SHORT).show();
+                }
+            });
+
+            actRow.addView(btnCall);
+            actRow.addView(btnWa);
+
+            infoCol.addView(titleRow);
+            infoCol.addView(tvSub);
+            infoCol.addView(tvDesc);
+            infoCol.addView(actRow);
+
+            card.addView(imgBox);
+            card.addView(infoCol);
+
+            container.addView(card);
+        }
     }
 
     // --- Page 3: Venues Page Binding (30 Islamabad Venues - Non Clickable Cards) ---

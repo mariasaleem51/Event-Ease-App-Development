@@ -139,7 +139,7 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- Tab 4: Venues -->
+        <!-- Tab 4: Vendors Marketplace -->
         <LinearLayout
             android:id="@+id/navVenues"
             android:layout_width="0dp"
@@ -161,7 +161,7 @@
                     android:layout_height="18dp"
                     android:layout_gravity="center"
                     android:contentDescription="@string/app_name"
-                    android:src="@android:drawable/ic_menu_mylocation"
+                    android:src="@android:drawable/ic_menu_camera"
                     app:tint="#6E6D80" />
             </FrameLayout>
 
@@ -170,7 +170,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Venues"
+                android:text="Vendors"
                 android:textColor="#6E6D80"
                 android:textSize="11sp" />
         </LinearLayout>
