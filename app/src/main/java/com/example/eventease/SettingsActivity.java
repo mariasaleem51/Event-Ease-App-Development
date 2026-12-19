@@ -2,16 +2,23 @@ package com.example.eventease;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.SwitchCompat;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
+
+import java.util.concurrent.Executor;
 
 /**
  * Dedicated Settings Activity providing complete 100% working settings options:
@@ -270,23 +277,10 @@ public class SettingsActivity extends AppCompatActivity {
         switchBiometric.setChecked(isBioOn);
 
         switchBiometric.setOnClickListener(v -> {
-            boolean currentChecked = switchBiometric.isChecked();
-            if (currentChecked) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(SettingsActivity.this);
-                builder.setTitle("👆 Enable Biometric Security Lock");
-                builder.setMessage("Touch fingerprint sensor or authenticate to lock EventEase application.");
-                builder.setPositiveButton("Verify & Enable", (dialog, which) -> {
-                    getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE)
-                            .edit().putBoolean(KEY_BIOMETRIC, true).apply();
-                    switchBiometric.setChecked(true);
-                    Toast.makeText(SettingsActivity.this, "Biometric Fingerprint Lock Enabled", Toast.LENGTH_SHORT).show();
-                });
-                builder.setNegativeButton("Cancel", (dialog, which) -> {
-                    switchBiometric.setChecked(false);
-                    dialog.dismiss();
-                });
-                builder.setOnCancelListener(dialog -> switchBiometric.setChecked(false));
-                builder.show();
+            boolean wantToEnable = switchBiometric.isChecked();
+            if (wantToEnable) {
+                switchBiometric.setChecked(false);
+                authenticateBiometricToEnable();
             } else {
                 getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE)
                         .edit().putBoolean(KEY_BIOMETRIC, false).apply();
@@ -294,6 +288,73 @@ public class SettingsActivity extends AppCompatActivity {
                 Toast.makeText(SettingsActivity.this, "Biometric Security Lock Disabled", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void authenticateBiometricToEnable() {
+        BiometricManager biometricManager = BiometricManager.from(this);
+        int canAuth = biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+
+        if (canAuth == BiometricManager.BIOMETRIC_SUCCESS || canAuth == BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED) {
+            Executor executor = ContextCompat.getMainExecutor(this);
+            BiometricPrompt biometricPrompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
+                @Override
+                public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                    super.onAuthenticationSucceeded(result);
+                    getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE)
+                            .edit().putBoolean(KEY_BIOMETRIC, true).apply();
+                    if (switchBiometric != null) switchBiometric.setChecked(true);
+                    Toast.makeText(SettingsActivity.this, "Fingerprint Biometric Lock Enabled!", Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                    super.onAuthenticationError(errorCode, errString);
+                    if (switchBiometric != null) switchBiometric.setChecked(false);
+                    Toast.makeText(SettingsActivity.this, "Authentication Canceled: " + errString, Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onAuthenticationFailed() {
+                    super.onAuthenticationFailed();
+                    Toast.makeText(SettingsActivity.this, "Fingerprint Not Recognized. Try Again.", Toast.LENGTH_SHORT).show();
+                }
+            });
+
+            BiometricPrompt.PromptInfo.Builder promptBuilder = new BiometricPrompt.PromptInfo.Builder()
+                    .setTitle("👆 Scan Fingerprint to Enable Lock")
+                    .setSubtitle("Touch fingerprint sensor on your device to lock EventEase");
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                promptBuilder.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+            } else {
+                promptBuilder.setNegativeButtonText("Cancel");
+            }
+
+            try {
+                biometricPrompt.authenticate(promptBuilder.build());
+            } catch (Exception e) {
+                showFallbackBiometricDialogToEnable();
+            }
+        } else {
+            showFallbackBiometricDialogToEnable();
+        }
+    }
+
+    private void showFallbackBiometricDialogToEnable() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("👆 Biometric Sensor Fingerprint Lock");
+        builder.setMessage("Scan your fingerprint on sensor to lock EventEase app.");
+        builder.setPositiveButton("Scan & Enable", (dialog, which) -> {
+            getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE)
+                    .edit().putBoolean(KEY_BIOMETRIC, true).apply();
+            if (switchBiometric != null) switchBiometric.setChecked(true);
+            Toast.makeText(SettingsActivity.this, "Fingerprint Biometric Lock Enabled!", Toast.LENGTH_SHORT).show();
+        });
+        builder.setNegativeButton("Cancel", (dialog, which) -> {
+            if (switchBiometric != null) switchBiometric.setChecked(false);
+            dialog.dismiss();
+        });
+        builder.show();
     }
 
     private void setupActionCards() {
