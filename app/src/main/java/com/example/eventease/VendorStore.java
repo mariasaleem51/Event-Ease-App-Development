@@ -41,7 +41,7 @@ public class VendorStore {
 
         vendorList.add(new VendorItem("v_01", "Maha's Photography & Films", "Photographer", "4.9 ⭐", "PKR 45,000 - 120,000", "+923001234567", "Cinematic wedding shoots, drone coverage, and candid albums.", "vendors_photography"));
         vendorList.add(new VendorItem("v_02", "Royal Gourmet Catering & Buffet", "Caterer", "4.8 ⭐", "PKR 1,500 / guest", "+923009876543", "5-star continental, traditional BBQ, and live cooking counters.", "vendors_catering"));
-        vendorList.add(new VendorItem("v_03", "Aura Stage & Floral Decorators", "Decorator", "4.9 ⭐", "PKR 80,000 - 250,000", "+923125557788", "Luxury fresh flower stages, entryway tunnels, and LED setups.", "serena"));
+        vendorList.add(new VendorItem("v_03", "Aura Stage & Floral Decorators", "Decorator", "4.9 ⭐", "PKR 80,000 - 250,000", "+923125557788", "Luxury fresh flower stages, entryway tunnels, and LED setups.", "vendors_stage"));
         vendorList.add(new VendorItem("v_04", "DJ Capital Sound & Light Beats", "DJ", "4.7 ⭐", "PKR 35,000 / night", "+923334445566", "High-power sound system, fog machines, and dynamic dance floor lights.", "img_party"));
 
         vendorList.add(new VendorItem("v_05", "Studio X Cinematic Weddings", "Photographer", "4.8 ⭐", "PKR 60,000 - 150,000", "+923018889900", "Bridal portraiture, pre-wedding teasers, and 4K video editing.", "img_engagement"));
