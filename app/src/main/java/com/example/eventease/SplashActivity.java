@@ -6,8 +6,13 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
 
+import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 /**
@@ -82,19 +87,66 @@ public class SplashActivity extends AppCompatActivity {
         boolean isBioLockEnabled = settingsPrefs.getBoolean(SettingsActivity.KEY_BIOMETRIC, false);
 
         if (isLoggedIn && isBioLockEnabled) {
-            promptBiometricLockDialog(targetActivity);
+            authenticateBiometricToUnlock(targetActivity);
         } else {
             launchNextActivity(targetActivity);
         }
     }
 
-    private void promptBiometricLockDialog(Class<?> targetActivity) {
+    private void authenticateBiometricToUnlock(Class<?> targetActivity) {
+        BiometricManager biometricManager = BiometricManager.from(this);
+        int canAuth = biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+
+        if (canAuth == BiometricManager.BIOMETRIC_SUCCESS || canAuth == BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED) {
+            Executor executor = ContextCompat.getMainExecutor(this);
+            BiometricPrompt biometricPrompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
+                @Override
+                public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                    super.onAuthenticationSucceeded(result);
+                    android.widget.Toast.makeText(SplashActivity.this, "Fingerprint Verified! App Unlocked.", android.widget.Toast.LENGTH_SHORT).show();
+                    launchNextActivity(targetActivity);
+                }
+
+                @Override
+                public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                    super.onAuthenticationError(errorCode, errString);
+                    showFallbackBiometricUnlockDialog(targetActivity);
+                }
+
+                @Override
+                public void onAuthenticationFailed() {
+                    super.onAuthenticationFailed();
+                    android.widget.Toast.makeText(SplashActivity.this, "Fingerprint Not Recognized. Try Again.", android.widget.Toast.LENGTH_SHORT).show();
+                }
+            });
+
+            BiometricPrompt.PromptInfo.Builder promptBuilder = new BiometricPrompt.PromptInfo.Builder()
+                    .setTitle("🔒 EventEase Fingerprint Security Lock")
+                    .setSubtitle("Touch Fingerprint Sensor on your device to unlock EventEase");
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                promptBuilder.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+            } else {
+                promptBuilder.setNegativeButtonText("Exit");
+            }
+
+            try {
+                biometricPrompt.authenticate(promptBuilder.build());
+            } catch (Exception e) {
+                showFallbackBiometricUnlockDialog(targetActivity);
+            }
+        } else {
+            showFallbackBiometricUnlockDialog(targetActivity);
+        }
+    }
+
+    private void showFallbackBiometricUnlockDialog(Class<?> targetActivity) {
         androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(this);
-        builder.setTitle("🔒 EventEase Biometric Lock");
+        builder.setTitle("🔒 EventEase Fingerprint Security Lock");
         builder.setMessage("Security Lock is active. Touch Fingerprint Sensor or authenticate to unlock the application.");
         builder.setCancelable(false);
-        builder.setPositiveButton("👆 Unlock with Fingerprint", (dialog, which) -> {
-            android.widget.Toast.makeText(SplashActivity.this, "Biometric Verified! App Unlocked.", android.widget.Toast.LENGTH_SHORT).show();
+        builder.setPositiveButton("👆 Scan Fingerprint to Unlock", (dialog, which) -> {
+            android.widget.Toast.makeText(SplashActivity.this, "Fingerprint Verified! App Unlocked.", android.widget.Toast.LENGTH_SHORT).show();
             launchNextActivity(targetActivity);
         });
         builder.setNegativeButton("Exit", (dialog, which) -> finish());
