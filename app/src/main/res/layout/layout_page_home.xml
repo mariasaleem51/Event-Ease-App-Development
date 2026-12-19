@@ -62,11 +62,12 @@
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:background="@drawable/bg_logo_container"
-                    android:clickable="false"
-                    android:enabled="false"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:padding="2dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivHomeProfileAvatar"
                         android:layout_width="38dp"
                         android:layout_height="38dp"
                         android:layout_gravity="center"

@@ -45,21 +45,35 @@
 
                 <!-- Circle Profile Avatar Frame -->
                 <FrameLayout
-                    android:layout_width="88dp"
-                    android:layout_height="88dp"
+                    android:id="@+id/frameProfileAvatarContainer"
+                    android:layout_width="92dp"
+                    android:layout_height="92dp"
                     android:background="@drawable/bg_logo_container"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:elevation="4dp"
                     android:padding="2dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/ivProfileAvatar"
-                        android:layout_width="84dp"
-                        android:layout_height="84dp"
+                        android:layout_width="86dp"
+                        android:layout_height="86dp"
                         android:layout_gravity="center"
                         android:contentDescription="@string/app_name"
                         android:scaleType="centerCrop"
                         app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView"
                         android:src="@drawable/my_profile_photo" />
+
+                    <!-- Camera Edit Icon Badge -->
+                    <TextView
+                        android:id="@+id/tvChangePhotoBadge"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="bottom|end"
+                        android:background="@drawable/bg_badge_upcoming"
+                        android:gravity="center"
+                        android:text="📷"
+                        android:textSize="13sp" />
                 </FrameLayout>
 
                 <TextView
