@@ -254,7 +254,7 @@ public class MainActivity extends AppCompatActivity {
                     layoutId = R.layout.layout_page_ai_plan;
                     break;
                 case 3:
-                    layoutId = R.layout.layout_page_vendors;
+                    layoutId = R.layout.layout_page_venues;
                     break;
                 case 4:
                     layoutId = R.layout.layout_page_profile;
@@ -293,7 +293,7 @@ public class MainActivity extends AppCompatActivity {
                         itemView.post(() -> bindAiPlanPage(itemView));
                         break;
                     case 3:
-                        itemView.post(() -> bindVendorsPage(itemView));
+                        itemView.post(() -> bindVenuesPage(itemView));
                         break;
                     case 4:
                         itemView.post(() -> bindProfilePage(itemView));
