@@ -281,7 +281,6 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
             infoCol.addView(tvDesc);
             infoCol.addView(actRow);
 
-            card.addView(imgBox);
             card.addView(infoCol);
 
             containerVendorList.addView(card);
