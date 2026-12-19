@@ -53,6 +53,10 @@ public class SettingsActivity extends AppCompatActivity {
     private TextView tvLabelNotifications;
     private SwitchCompat switchNotifications;
 
+    private View cardSettingsTouchSound;
+    private TextView tvLabelTouchSound;
+    private SwitchCompat switchTouchSound;
+
     private View cardSettingsDarkMode;
     private TextView tvDarkModeLabel;
     private SwitchCompat switchDarkMode;
@@ -89,6 +93,7 @@ public class SettingsActivity extends AppCompatActivity {
         setupLanguageSelector();
         setupCurrencySelector();
         setupNotificationsToggle();
+        setupTouchSoundToggle();
         setupDarkModeToggle();
         setupBiometricToggle();
         setupActionCards();
@@ -110,6 +115,10 @@ public class SettingsActivity extends AppCompatActivity {
         cardSettingsNotifications = findViewById(R.id.cardSettingsNotifications);
         tvLabelNotifications = findViewById(R.id.tvLabelNotifications);
         switchNotifications = findViewById(R.id.switchNotifications);
+
+        cardSettingsTouchSound = findViewById(R.id.cardSettingsTouchSound);
+        tvLabelTouchSound = findViewById(R.id.tvLabelTouchSound);
+        switchTouchSound = findViewById(R.id.switchTouchSound);
 
         cardSettingsDarkMode = findViewById(R.id.cardSettingsDarkMode);
         tvDarkModeLabel = findViewById(R.id.tvDarkModeLabel);
@@ -137,6 +146,7 @@ public class SettingsActivity extends AppCompatActivity {
         if (tvLabelAppLanguage != null) tvLabelAppLanguage.setText(EventEaseLanguageHelper.tr(this, "App Language"));
         if (tvLabelAppCurrency != null) tvLabelAppCurrency.setText(EventEaseLanguageHelper.tr(this, "Default Currency"));
         if (tvLabelNotifications != null) tvLabelNotifications.setText(EventEaseLanguageHelper.tr(this, "Push Notifications"));
+        if (tvLabelTouchSound != null) tvLabelTouchSound.setText(EventEaseLanguageHelper.tr(this, "Touch Sounds"));
         if (tvDarkModeLabel != null) tvDarkModeLabel.setText(EventEaseLanguageHelper.tr(this, "Dark Mode"));
         if (tvSectionSecurity != null) tvSectionSecurity.setText(EventEaseLanguageHelper.tr(this, "Security & Account"));
         if (tvLabelBiometric != null) tvLabelBiometric.setText(EventEaseLanguageHelper.tr(this, "Biometric / Fingerprint Lock"));
@@ -250,6 +260,20 @@ public class SettingsActivity extends AppCompatActivity {
                     .edit().putBoolean(KEY_NOTIFICATIONS, isChecked).apply();
 
             Toast.makeText(SettingsActivity.this, isChecked ? "Push Notifications Enabled" : "Notifications Disabled", Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void setupTouchSoundToggle() {
+        if (switchTouchSound == null) return;
+        boolean isTouchOn = SoundEffectsHelper.isTouchSoundEnabled(this);
+        switchTouchSound.setChecked(isTouchOn);
+
+        switchTouchSound.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            SoundEffectsHelper.setTouchSoundEnabled(SettingsActivity.this, isChecked);
+            if (isChecked) {
+                SoundEffectsHelper.playTouchSound(SettingsActivity.this);
+            }
+            Toast.makeText(SettingsActivity.this, isChecked ? "Touch Sounds Enabled 🔊" : "Touch Sounds Muted 🔇", Toast.LENGTH_SHORT).show();
         });
     }
 
