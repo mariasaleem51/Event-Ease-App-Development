@@ -22,25 +22,18 @@
             android:paddingTop="24dp"
             android:paddingBottom="24dp">
 
-            <!-- Settings Gear Button on Top Right -->
-            <FrameLayout
+            <!-- Settings Gear Direct Icon on Top Right -->
+            <TextView
                 android:id="@+id/btnSettingsHeader"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_alignParentTop="true"
-                android:background="@drawable/bg_date_box_orange"
                 android:clickable="true"
-                android:elevation="4dp"
-                android:focusable="true">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="⚙️"
-                    android:textSize="20sp" />
-            </FrameLayout>
+                android:focusable="true"
+                android:padding="6dp"
+                android:text="⚙️"
+                android:textSize="24sp" />
 
             <!-- Centered Avatar and Name Info -->
             <LinearLayout
