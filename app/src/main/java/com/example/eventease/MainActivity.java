@@ -1317,6 +1317,12 @@ public class MainActivity extends AppCompatActivity {
         if (tvProfileEmail != null) tvProfileEmail.setText(savedEmail);
         if (tvProfilePhone != null) tvProfilePhone.setText(savedPhone);
 
+        // Settings Gear Button in Purple Header -> Opens dedicated SettingsActivity
+        View btnSettingsHeader = view.findViewById(R.id.btnSettingsHeader);
+        if (btnSettingsHeader != null) {
+            btnSettingsHeader.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        }
+
         // Edit Profile Button
         Button btnEditProfile = view.findViewById(R.id.btnEditProfile);
         if (btnEditProfile != null) {
@@ -1324,81 +1330,8 @@ public class MainActivity extends AppCompatActivity {
             btnEditProfile.setOnClickListener(v -> showEditProfileDialog(savedName, savedEmail, savedPhone));
         }
 
-        TextView tvSettingsHeader = view.findViewById(R.id.tvSettingsHeader);
-        if (tvSettingsHeader != null) tvSettingsHeader.setText(EventEaseLanguageHelper.tr(this, "Settings"));
-
-        TextView tvDarkModeLabel = view.findViewById(R.id.tvDarkModeLabel);
-        if (tvDarkModeLabel != null) tvDarkModeLabel.setText(EventEaseLanguageHelper.tr(this, "Dark Mode"));
-
-        TextView tvAppLanguageLabel = view.findViewById(R.id.tvAppLanguageLabel);
-        if (tvAppLanguageLabel != null) tvAppLanguageLabel.setText(EventEaseLanguageHelper.tr(this, "App Language"));
-
-        TextView tvChangePasswordLabel = view.findViewById(R.id.tvChangePasswordLabel);
-        if (tvChangePasswordLabel != null) tvChangePasswordLabel.setText(EventEaseLanguageHelper.tr(this, "Change Password"));
-
-        TextView tvPrivacyPolicyLabel = view.findViewById(R.id.tvPrivacyPolicyLabel);
-        if (tvPrivacyPolicyLabel != null) tvPrivacyPolicyLabel.setText(EventEaseLanguageHelper.tr(this, "Privacy Policy"));
-
         TextView tvLogoutLabel = view.findViewById(R.id.tvLogoutLabel);
         if (tvLogoutLabel != null) tvLogoutLabel.setText(EventEaseLanguageHelper.tr(this, "Logout"));
-
-        // Dark Mode Working Switch
-        SwitchCompat switchDarkMode = view.findViewById(R.id.switchDarkMode);
-        if (switchDarkMode != null) {
-            SharedPreferences themePrefs = getSharedPreferences("EventEaseThemePrefs", MODE_PRIVATE);
-            boolean isDark = themePrefs.getBoolean("is_dark_mode", false);
-            switchDarkMode.setChecked(isDark);
-
-            switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                getSharedPreferences("EventEaseThemePrefs", MODE_PRIVATE)
-                        .edit().putBoolean("is_dark_mode", isChecked).apply();
-
-                int mode = isChecked ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
-                AppCompatDelegate.setDefaultNightMode(mode);
-
-                Toast.makeText(MainActivity.this, isChecked ? "Dark Mode Enabled" : "Light Mode Enabled", Toast.LENGTH_SHORT).show();
-            });
-        }
-
-        // Language Selector Item
-        TextView tvCurrentLanguage = view.findViewById(R.id.tvCurrentLanguage);
-        if (tvCurrentLanguage != null) {
-            tvCurrentLanguage.setText(EventEaseLanguageHelper.getLanguageDisplayName(this));
-        }
-
-        View cardLanguage = view.findViewById(R.id.cardSettingsLanguage);
-        if (cardLanguage != null) {
-            cardLanguage.setOnClickListener(v -> showLanguageSelectionDialog(tvCurrentLanguage));
-        }
-
-        // Currency Selector Item
-        TextView tvCurrentCurrency = view.findViewById(R.id.tvCurrentCurrency);
-        if (tvCurrentCurrency != null) {
-            String savedCode = EventEaseCurrencyHelper.getSavedCurrency(this);
-            for (int i = 0; i < EventEaseCurrencyHelper.SUPPORTED_CURRENCIES.length; i++) {
-                if (EventEaseCurrencyHelper.SUPPORTED_CURRENCIES[i].equalsIgnoreCase(savedCode)) {
-                    tvCurrentCurrency.setText(EventEaseCurrencyHelper.CURRENCY_LABELS[i]);
-                    break;
-                }
-            }
-        }
-
-        View cardCurrency = view.findViewById(R.id.cardSettingsCurrency);
-        if (cardCurrency != null) {
-            cardCurrency.setOnClickListener(v -> showCurrencySelectionDialog(tvCurrentCurrency));
-        }
-
-        // Change Password Item -> Opens ChangePasswordActivity
-        View cardChangePassword = view.findViewById(R.id.cardSettingsChangePassword);
-        if (cardChangePassword != null) {
-            cardChangePassword.setOnClickListener(v -> openScreen(ChangePasswordActivity.class));
-        }
-
-        // Privacy Policy Item -> Opens PrivacyPolicyActivity
-        View cardPrivacy = view.findViewById(R.id.cardSettingsPrivacyPolicy);
-        if (cardPrivacy != null) {
-            cardPrivacy.setOnClickListener(v -> openScreen(PrivacyPolicyActivity.class));
-        }
 
         // Logout Item -> Clears session & opens LoginActivity
         View cardLogout = view.findViewById(R.id.cardSettingsLogout);
