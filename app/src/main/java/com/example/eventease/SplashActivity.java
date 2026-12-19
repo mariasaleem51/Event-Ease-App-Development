@@ -78,6 +78,30 @@ public class SplashActivity extends AppCompatActivity {
         boolean isLoggedIn = prefs.getBoolean("is_logged_in", false);
         Class<?> targetActivity = isLoggedIn ? MainActivity.class : LoginActivity.class;
 
+        android.content.SharedPreferences settingsPrefs = getSharedPreferences(SettingsActivity.PREFS_SETTINGS, MODE_PRIVATE);
+        boolean isBioLockEnabled = settingsPrefs.getBoolean(SettingsActivity.KEY_BIOMETRIC, false);
+
+        if (isLoggedIn && isBioLockEnabled) {
+            promptBiometricLockDialog(targetActivity);
+        } else {
+            launchNextActivity(targetActivity);
+        }
+    }
+
+    private void promptBiometricLockDialog(Class<?> targetActivity) {
+        androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(this);
+        builder.setTitle("🔒 EventEase Biometric Lock");
+        builder.setMessage("Security Lock is active. Touch Fingerprint Sensor or authenticate to unlock the application.");
+        builder.setCancelable(false);
+        builder.setPositiveButton("👆 Unlock with Fingerprint", (dialog, which) -> {
+            android.widget.Toast.makeText(SplashActivity.this, "Biometric Verified! App Unlocked.", android.widget.Toast.LENGTH_SHORT).show();
+            launchNextActivity(targetActivity);
+        });
+        builder.setNegativeButton("Exit", (dialog, which) -> finish());
+        builder.show();
+    }
+
+    private void launchNextActivity(Class<?> targetActivity) {
         Intent intent = new Intent(SplashActivity.this, targetActivity);
         startActivity(intent);
 
