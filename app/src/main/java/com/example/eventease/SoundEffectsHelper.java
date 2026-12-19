@@ -57,13 +57,13 @@ public class SoundEffectsHelper {
 
         try {
             if (customToneGen == null) {
-                customToneGen = new ToneGenerator(AudioManager.STREAM_MUSIC, 70);
+                customToneGen = new ToneGenerator(AudioManager.STREAM_MUSIC, 65);
             }
-            customToneGen.startTone(ToneGenerator.TONE_PROP_BEEP2, 45);
+            customToneGen.startTone(ToneGenerator.TONE_PROP_BEEP2, 35);
         } catch (Throwable t) {
             try {
-                ToneGenerator toneGen = new ToneGenerator(AudioManager.STREAM_SYSTEM, 60);
-                toneGen.startTone(ToneGenerator.TONE_CDMA_KEYPAD_VOLUME_KEY_LITE, 40);
+                ToneGenerator toneGen = new ToneGenerator(AudioManager.STREAM_SYSTEM, 55);
+                toneGen.startTone(ToneGenerator.TONE_PROP_ACK, 35);
             } catch (Throwable ignored) {
             }
         }
