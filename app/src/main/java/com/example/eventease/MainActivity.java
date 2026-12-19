@@ -338,6 +338,16 @@ public class MainActivity extends EventEaseBaseActivity {
             tvGreeting.setText(EventEaseLanguageHelper.tr(this, "Hello, ") + GREETING_NAME);
         }
 
+        ImageView ivHomeAvatar = view.findViewById(R.id.ivHomeProfileAvatar);
+        if (ivHomeAvatar != null) {
+            loadProfilePhotoIntoImageView(ivHomeAvatar);
+        }
+
+        View btnProfileTop = view.findViewById(R.id.btnProfileTop);
+        if (btnProfileTop != null) {
+            btnProfileTop.setOnClickListener(v -> viewPagerMain.setCurrentItem(4, true));
+        }
+
         Button btnCreateNewEvent = view.findViewById(R.id.btnCreateNewEvent);
         if (btnCreateNewEvent != null) {
             btnCreateNewEvent.setText(EventEaseLanguageHelper.tr(this, "Create New Event"));
@@ -352,7 +362,19 @@ public class MainActivity extends EventEaseBaseActivity {
 
         updateCountdownTimer(view);
 
-        // Only "More" category is clickable
+        // Category Vendors -> Opens VendorMarketplaceActivity
+        View layoutCategoryVendors = view.findViewById(R.id.layoutCategoryVendors);
+        if (layoutCategoryVendors != null) {
+            layoutCategoryVendors.setOnClickListener(v -> openScreen(VendorMarketplaceActivity.class));
+        }
+
+        // Home Banner for Vendor Marketplace -> Opens VendorMarketplaceActivity
+        View cardHomeVendorMarketplace = view.findViewById(R.id.cardHomeVendorMarketplace);
+        if (cardHomeVendorMarketplace != null) {
+            cardHomeVendorMarketplace.setOnClickListener(v -> openScreen(VendorMarketplaceActivity.class));
+        }
+
+        // Category "More" -> Opens MoreCategoriesActivity
         View layoutCategoryMore = view.findViewById(R.id.layoutCategoryMore);
         if (layoutCategoryMore != null) {
             layoutCategoryMore.setOnClickListener(v -> openScreen(MoreCategoriesActivity.class));
