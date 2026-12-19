@@ -35,6 +35,7 @@ public class VendorMarketplaceActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EventEaseLanguageHelper.applySavedLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vendor_marketplace);
 
@@ -62,6 +63,12 @@ public class VendorMarketplaceActivity extends AppCompatActivity {
     }
 
     private void setupFilterChips() {
+        if (chipVendorAll != null) chipVendorAll.setText(EventEaseLanguageHelper.tr(this, "All"));
+        if (chipVendorPhoto != null) chipVendorPhoto.setText(EventEaseLanguageHelper.tr(this, "Photographers"));
+        if (chipVendorCaterer != null) chipVendorCaterer.setText(EventEaseLanguageHelper.tr(this, "Caterers"));
+        if (chipVendorDecorator != null) chipVendorDecorator.setText(EventEaseLanguageHelper.tr(this, "Decorators"));
+        if (chipVendorDJ != null) chipVendorDJ.setText(EventEaseLanguageHelper.tr(this, "DJs & Sound"));
+
         updateFilterChips();
 
         if (chipVendorAll != null) {
@@ -220,7 +227,7 @@ public class VendorMarketplaceActivity extends AppCompatActivity {
             actRow.setLayoutParams(actLp);
 
             Button btnCall = new Button(this);
-            btnCall.setText("📞 Direct Call");
+            btnCall.setText("📞 " + EventEaseLanguageHelper.tr(this, "Direct Call"));
             btnCall.setAllCaps(false);
             btnCall.setTextSize(12.5f);
             btnCall.setTextColor(Color.parseColor("#2B2A3C"));
@@ -238,7 +245,7 @@ public class VendorMarketplaceActivity extends AppCompatActivity {
             });
 
             Button btnWa = new Button(this);
-            btnWa.setText("💬 WhatsApp Book");
+            btnWa.setText("💬 " + EventEaseLanguageHelper.tr(this, "WhatsApp Book"));
             btnWa.setAllCaps(false);
             btnWa.setTextSize(12.5f);
             btnWa.setTextColor(Color.WHITE);
