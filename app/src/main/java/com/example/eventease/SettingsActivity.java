@@ -269,11 +269,30 @@ public class SettingsActivity extends AppCompatActivity {
         boolean isBioOn = settingsPrefs.getBoolean(KEY_BIOMETRIC, false);
         switchBiometric.setChecked(isBioOn);
 
-        switchBiometric.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE)
-                    .edit().putBoolean(KEY_BIOMETRIC, isChecked).apply();
-
-            Toast.makeText(SettingsActivity.this, isChecked ? "Biometric Security Lock Enabled" : "Biometric Lock Disabled", Toast.LENGTH_SHORT).show();
+        switchBiometric.setOnClickListener(v -> {
+            boolean currentChecked = switchBiometric.isChecked();
+            if (currentChecked) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(SettingsActivity.this);
+                builder.setTitle("👆 Enable Biometric Security Lock");
+                builder.setMessage("Touch fingerprint sensor or authenticate to lock EventEase application.");
+                builder.setPositiveButton("Verify & Enable", (dialog, which) -> {
+                    getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE)
+                            .edit().putBoolean(KEY_BIOMETRIC, true).apply();
+                    switchBiometric.setChecked(true);
+                    Toast.makeText(SettingsActivity.this, "Biometric Fingerprint Lock Enabled", Toast.LENGTH_SHORT).show();
+                });
+                builder.setNegativeButton("Cancel", (dialog, which) -> {
+                    switchBiometric.setChecked(false);
+                    dialog.dismiss();
+                });
+                builder.setOnCancelListener(dialog -> switchBiometric.setChecked(false));
+                builder.show();
+            } else {
+                getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE)
+                        .edit().putBoolean(KEY_BIOMETRIC, false).apply();
+                switchBiometric.setChecked(false);
+                Toast.makeText(SettingsActivity.this, "Biometric Security Lock Disabled", Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
