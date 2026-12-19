@@ -3,8 +3,11 @@ package com.example.eventease;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
@@ -19,6 +22,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -26,6 +31,9 @@ import androidx.appcompat.widget.SwitchCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -88,6 +96,10 @@ public class MainActivity extends EventEaseBaseActivity {
     private String vendorTabFilter = "All";
     private String vendorTabSearchQuery = "";
 
+    // Activity Result Launchers for Profile Photo
+    private ActivityResultLauncher<Intent> cameraLauncher;
+    private ActivityResultLauncher<Intent> galleryLauncher;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         EventEaseThemeHelper.applyTheme(this);
@@ -104,6 +116,7 @@ public class MainActivity extends EventEaseBaseActivity {
         bindBottomNavViews();
         setupViewPager();
         setupBottomNavClicks();
+        setupPhotoLaunchers();
 
         java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
             try {
@@ -1315,6 +1328,17 @@ public class MainActivity extends EventEaseBaseActivity {
         TextView tvProfileEmail = view.findViewById(R.id.tvProfileEmail);
         TextView tvProfilePhone = view.findViewById(R.id.tvProfilePhone);
 
+        ImageView ivProfileAvatar = view.findViewById(R.id.ivProfileAvatar);
+        if (ivProfileAvatar != null) {
+            loadProfilePhotoIntoImageView(ivProfileAvatar);
+            ivProfileAvatar.setOnClickListener(v -> showPhotoSelectionDialog());
+        }
+
+        View frameAvatarContainer = view.findViewById(R.id.frameProfileAvatarContainer);
+        if (frameAvatarContainer != null) {
+            frameAvatarContainer.setOnClickListener(v -> showPhotoSelectionDialog());
+        }
+
         TextView tvUserProfileHeader = view.findViewById(R.id.tvUserProfileHeader);
         if (tvUserProfileHeader != null) tvUserProfileHeader.setText(EventEaseLanguageHelper.tr(this, "User Profile"));
 
@@ -1373,6 +1397,21 @@ public class MainActivity extends EventEaseBaseActivity {
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(40, 20, 40, 20);
 
+        Button btnChangePhoto = new Button(this);
+        btnChangePhoto.setText("📷 Change Profile Photo");
+        btnChangePhoto.setAllCaps(false);
+        btnChangePhoto.setTextSize(13f);
+        btnChangePhoto.setTextColor(Color.parseColor("#7B3FE4"));
+        btnChangePhoto.setBackgroundResource(R.drawable.bg_button_secondary);
+        LinearLayout.LayoutParams photoBtnLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, Math.round(44 * getResources().getDisplayMetrics().density)
+        );
+        photoBtnLp.topMargin = 10;
+        photoBtnLp.bottomMargin = 14;
+        btnChangePhoto.setLayoutParams(photoBtnLp);
+        btnChangePhoto.setOnClickListener(v -> showPhotoSelectionDialog());
+        layout.addView(btnChangePhoto);
+
         final EditText etName = new EditText(this);
         etName.setHint("Full Name");
         etName.setText(currentName);
@@ -1407,6 +1446,131 @@ public class MainActivity extends EventEaseBaseActivity {
             }
         });
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
+        builder.show();
+    }
+
+    private void setupPhotoLaunchers() {
+        cameraLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        try {
+                            Bitmap bitmap = null;
+                            if (result.getData().getExtras() != null && result.getData().getExtras().get("data") != null) {
+                                bitmap = (Bitmap) result.getData().getExtras().get("data");
+                            } else if (result.getData().getData() != null) {
+                                Uri imageUri = result.getData().getData();
+                                InputStream is = getContentResolver().openInputStream(imageUri);
+                                bitmap = BitmapFactory.decodeStream(is);
+                                if (is != null) is.close();
+                            }
+                            if (bitmap != null) {
+                                saveAndApplyProfilePhoto(bitmap);
+                            }
+                        } catch (Exception e) {
+                            Log.e(TAG, "Camera photo error", e);
+                            Toast.makeText(this, "Failed to capture photo", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }
+        );
+
+        galleryLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null && result.getData().getData() != null) {
+                        try {
+                            Uri selectedUri = result.getData().getData();
+                            InputStream inputStream = getContentResolver().openInputStream(selectedUri);
+                            Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+                            if (inputStream != null) inputStream.close();
+                            if (bitmap != null) {
+                                saveAndApplyProfilePhoto(bitmap);
+                            }
+                        } catch (Exception e) {
+                            Log.e(TAG, "Gallery photo error", e);
+                            Toast.makeText(this, "Failed to load image from gallery", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }
+        );
+    }
+
+    private void saveAndApplyProfilePhoto(Bitmap bitmap) {
+        try {
+            File destFile = new File(getFilesDir(), "user_profile_avatar.jpg");
+            FileOutputStream fos = new FileOutputStream(destFile);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, fos);
+            fos.flush();
+            fos.close();
+
+            SharedPreferences.Editor editor = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE).edit();
+            editor.putString(SignUpActivity.KEY_REGISTERED_PHOTO_URI, destFile.getAbsolutePath());
+            editor.apply();
+
+            Toast.makeText(this, "Profile photo updated successfully!", Toast.LENGTH_SHORT).show();
+
+            if (viewPagerMain != null && viewPagerMain.getAdapter() != null) {
+                viewPagerMain.getAdapter().notifyDataSetChanged();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to save profile photo", e);
+            Toast.makeText(this, "Error saving profile photo", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void loadProfilePhotoIntoImageView(ImageView iv) {
+        if (iv == null) return;
+        SharedPreferences prefs = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE);
+        String savedPhotoPath = prefs.getString(SignUpActivity.KEY_REGISTERED_PHOTO_URI, null);
+
+        if (savedPhotoPath != null) {
+            File imgFile = new File(savedPhotoPath);
+            if (imgFile.exists()) {
+                Bitmap myBitmap = BitmapFactory.decodeFile(imgFile.getAbsolutePath());
+                if (myBitmap != null) {
+                    iv.setImageBitmap(myBitmap);
+                    return;
+                }
+            }
+        }
+        iv.setImageResource(R.drawable.my_profile_photo);
+    }
+
+    private void showPhotoSelectionDialog() {
+        String[] options = {"📷 Take Photo (Camera)", "🖼️ Choose from Gallery", "❌ Remove Photo"};
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Profile Photo");
+        builder.setItems(options, (dialog, which) -> {
+            if (which == 0) {
+                try {
+                    Intent cameraIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                    cameraLauncher.launch(cameraIntent);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Camera not available", Toast.LENGTH_SHORT).show();
+                }
+            } else if (which == 1) {
+                try {
+                    Intent galleryIntent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                    galleryLauncher.launch(galleryIntent);
+                } catch (Exception e) {
+                    try {
+                        Intent altIntent = new Intent(Intent.ACTION_GET_CONTENT);
+                        altIntent.setType("image/*");
+                        galleryLauncher.launch(altIntent);
+                    } catch (Exception ex) {
+                        Toast.makeText(MainActivity.this, "Gallery not available", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            } else if (which == 2) {
+                getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE)
+                        .edit().remove(SignUpActivity.KEY_REGISTERED_PHOTO_URI).apply();
+                Toast.makeText(MainActivity.this, "Profile photo removed", Toast.LENGTH_SHORT).show();
+                if (viewPagerMain != null && viewPagerMain.getAdapter() != null) {
+                    viewPagerMain.getAdapter().notifyDataSetChanged();
+                }
+            }
+        });
         builder.show();
     }
 
