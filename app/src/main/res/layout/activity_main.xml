@@ -139,7 +139,7 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- Tab 4: Vendors Marketplace -->
+        <!-- Tab 4: Venues -->
         <LinearLayout
             android:id="@+id/navVenues"
             android:layout_width="0dp"
@@ -170,7 +170,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Vendors"
+                android:text="Venues"
                 android:textColor="#6E6D80"
                 android:textSize="11sp" />
         </LinearLayout>
