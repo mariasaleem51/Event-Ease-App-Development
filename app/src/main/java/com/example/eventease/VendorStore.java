@@ -47,7 +47,7 @@ public class VendorStore {
         vendorList.add(new VendorItem("v_05", "Studio X Cinematic Weddings", "Photographer", "4.8 ⭐", "PKR 60,000 - 150,000", "+923018889900", "Bridal portraiture, pre-wedding teasers, and 4K video editing.", "vendors_cinemtic"));
         vendorList.add(new VendorItem("v_06", "Islamabad Spice & Feast Caterers", "Caterer", "4.7 ⭐", "PKR 1,200 / guest", "+923217771122", "Authentic Biryani, Karahi, Mithai, and mocktail stations.", "vendors_spics_feast_caterors"));
         vendorList.add(new VendorItem("v_07", "Blossom Theme Event Decorators", "Decorator", "4.8 ⭐", "PKR 50,000 - 180,000", "+923456662233", "Minimalist pastel themes, balloon arches, and birthday backdrops.", "vendors_blossom_theme"));
-        vendorList.add(new VendorItem("v_08", "SoundWave DJ & Anchor Crew", "DJ", "4.6 ⭐", "PKR 30,000 / night", "+923021113344", "Professional MC/Anchor, party remixes, and concert sound audio.", "img_corporate"));
+        vendorList.add(new VendorItem("v_08", "SoundWave DJ & Anchor Crew", "DJ", "4.6 ⭐", "PKR 30,000 / night", "+923021113344", "Professional MC/Anchor, party remixes, and concert sound audio.", "vendors_dj_anchor_crew"));
     }
 
     public static synchronized List<VendorItem> getAllVendors() {
