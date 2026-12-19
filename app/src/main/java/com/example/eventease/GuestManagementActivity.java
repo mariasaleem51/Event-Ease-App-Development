@@ -23,7 +23,7 @@ import java.util.List;
  * new guest addition, and dynamic guest listing with automatic updates back
  * to EventDetailsActivity and AllEventsActivity.
  */
-public class GuestManagementActivity extends AppCompatActivity {
+public class GuestManagementActivity extends EventEaseBaseActivity {
 
     public static final String EXTRA_EVENT_TITLE = "extra_event_title";
     public static final String EXTRA_TOTAL_GUESTS = "extra_total_guests";

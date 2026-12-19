@@ -31,7 +31,7 @@ import java.util.concurrent.Executor;
  * - Privacy Policy link
  * - About App Dialog
  */
-public class SettingsActivity extends AppCompatActivity {
+public class SettingsActivity extends EventEaseBaseActivity {
 
     public static final String PREFS_SETTINGS = "EventEaseSettingsPrefs";
     public static final String KEY_NOTIFICATIONS = "is_notifications_enabled";

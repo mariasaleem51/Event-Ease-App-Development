@@ -21,7 +21,7 @@ import java.util.List;
 /**
  * Vendor Marketplace Activity providing directory listing and booking for Photographers, Caterers, DJs, and Decorators.
  */
-public class VendorMarketplaceActivity extends AppCompatActivity {
+public class VendorMarketplaceActivity extends EventEaseBaseActivity {
 
     private FrameLayout btnBackVendor;
     private TextView chipVendorAll;

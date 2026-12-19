@@ -16,7 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
  * drawable photo for its category/title, and keeps Edit Event, Manage Guests,
  * and View Budget Tracker inactive for now.
  */
-public class EventDetailsActivity extends AppCompatActivity {
+public class EventDetailsActivity extends EventEaseBaseActivity {
 
     private static final String TAG = "EventDetailsActivity";
 

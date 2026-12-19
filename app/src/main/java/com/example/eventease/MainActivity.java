@@ -39,7 +39,7 @@ import java.util.Locale;
  * - Profile screen displays user details, real-time Dark Mode toggle, Change Password screen,
  *   and Privacy Policy.
  */
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends EventEaseBaseActivity {
 
     private static final String TAG = "MainActivity";
     private static final String GREETING_NAME = "Maria";
