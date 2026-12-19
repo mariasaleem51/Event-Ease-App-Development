@@ -244,6 +244,51 @@
                     app:trackTint="#DCD6F7" />
             </LinearLayout>
 
+            <!-- Touch Sounds Working Toggle Card -->
+            <LinearLayout
+                android:id="@+id/cardSettingsTouchSound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card_rounded"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <FrameLayout
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_pill_active">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="🔊"
+                        android:textSize="18sp" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvLabelTouchSound"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:text="Touch Sounds"
+                    android:textColor="@color/text_main"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchTouchSound"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    app:thumbTint="#7B3FE4"
+                    app:trackTint="#DCD6F7" />
+            </LinearLayout>
+
             <!-- Dark / Light Mode Card (Working Toggle) -->
             <LinearLayout
                 android:id="@+id/cardSettingsDarkMode"
