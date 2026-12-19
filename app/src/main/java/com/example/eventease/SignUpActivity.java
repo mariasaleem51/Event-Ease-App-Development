@@ -35,6 +35,7 @@ public class SignUpActivity extends AppCompatActivity {
     public static final String KEY_REGISTERED_EMAIL = "registered_email";
     public static final String KEY_REGISTERED_NAME = "registered_name";
     public static final String KEY_REGISTERED_PHONE = "registered_phone";
+    public static final String KEY_REGISTERED_PHOTO_URI = "registered_photo_uri";
     private static final int MIN_PASSWORD_LENGTH = 6;
 
     private ScrollView scrollViewSignUp;
