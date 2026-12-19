@@ -7,11 +7,10 @@ import android.media.MediaPlayer;
 import android.media.RingtoneManager;
 import android.media.ToneGenerator;
 import android.net.Uri;
-import android.view.SoundEffectConstants;
 import android.view.View;
 
 /**
- * Sound Effects Helper managing Touch Sounds (Tap Audio Feedback),
+ * Sound Effects Helper managing EventEase Custom Touch Sounds (Tap Audio Feedback),
  * Success Sounds ("Tring"), and Event Reminders.
  */
 public class SoundEffectsHelper {
@@ -20,6 +19,8 @@ public class SoundEffectsHelper {
     public static final String PREF_NAME = "EventEaseSoundPrefs";
     public static final String KEY_SOUND_ENABLED = "is_sound_enabled";
     public static final String KEY_TOUCH_SOUND_ENABLED = "is_touch_sound_enabled";
+
+    private static ToneGenerator customToneGen;
 
     private SoundEffectsHelper() {
     }
@@ -49,24 +50,20 @@ public class SoundEffectsHelper {
     }
 
     /**
-     * Plays a crisp touch/tap sound on every click when enabled in Settings.
+     * Plays EventEase's custom distinct audio chime sound on every click when enabled in Settings.
      */
     public static void playTouchSound(Context context, View view) {
         if (!isTouchSoundEnabled(context)) return;
 
         try {
-            if (view != null) {
-                view.playSoundEffect(SoundEffectConstants.CLICK);
-            } else if (context != null) {
-                AudioManager audioManager = (AudioManager) context.getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
-                if (audioManager != null) {
-                    audioManager.playSoundEffect(AudioManager.FX_KEY_CLICK, 0.7f);
-                }
+            if (customToneGen == null) {
+                customToneGen = new ToneGenerator(AudioManager.STREAM_MUSIC, 70);
             }
+            customToneGen.startTone(ToneGenerator.TONE_PROP_BEEP2, 45);
         } catch (Throwable t) {
             try {
-                ToneGenerator toneGen = new ToneGenerator(AudioManager.STREAM_SYSTEM, 50);
-                toneGen.startTone(ToneGenerator.TONE_PROP_BEEP2, 50);
+                ToneGenerator toneGen = new ToneGenerator(AudioManager.STREAM_SYSTEM, 60);
+                toneGen.startTone(ToneGenerator.TONE_CDMA_KEYPAD_VOLUME_KEY_LITE, 40);
             } catch (Throwable ignored) {
             }
         }
