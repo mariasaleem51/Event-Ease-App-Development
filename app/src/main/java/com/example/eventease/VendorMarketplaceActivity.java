@@ -151,7 +151,7 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
             cardLp.bottomMargin = cardMargin;
             card.setLayoutParams(cardLp);
 
-            // Top Banner Image
+            // Top Blank Photo Container (Space reserved for adding custom photos later)
             FrameLayout imgBox = new FrameLayout(this);
             imgBox.setBackgroundResource(R.drawable.bg_venue_image_oval);
             LinearLayout.LayoutParams imgLp = new LinearLayout.LayoutParams(
@@ -160,10 +160,18 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
             imgBox.setLayoutParams(imgLp);
             imgBox.setClipToOutline(true);
 
-            ImageView ivBanner = new ImageView(this);
-            ivBanner.setImageResource(getVendorImageResId(vendor.imageName));
-            ivBanner.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            imgBox.addView(ivBanner);
+            TextView tvBlankPlaceholder = new TextView(this);
+            tvBlankPlaceholder.setText("📷 " + vendor.name + "\n(Blank Photo Frame - Add Photo Later)");
+            tvBlankPlaceholder.setTextColor(Color.parseColor("#7B3FE4"));
+            tvBlankPlaceholder.setTextSize(13f);
+            tvBlankPlaceholder.setGravity(Gravity.CENTER);
+            tvBlankPlaceholder.setTypeface(tvBlankPlaceholder.getTypeface(), Typeface.BOLD);
+            FrameLayout.LayoutParams pLp = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT
+            );
+            pLp.gravity = Gravity.CENTER;
+            tvBlankPlaceholder.setLayoutParams(pLp);
+            imgBox.addView(tvBlankPlaceholder);
 
             // Content Section
             LinearLayout infoCol = new LinearLayout(this);
