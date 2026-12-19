@@ -1331,12 +1331,17 @@ public class MainActivity extends EventEaseBaseActivity {
         ImageView ivProfileAvatar = view.findViewById(R.id.ivProfileAvatar);
         if (ivProfileAvatar != null) {
             loadProfilePhotoIntoImageView(ivProfileAvatar);
-            ivProfileAvatar.setOnClickListener(v -> showPhotoSelectionDialog());
+            ivProfileAvatar.setOnClickListener(v -> showFullScreenPhotoDialog());
         }
 
         View frameAvatarContainer = view.findViewById(R.id.frameProfileAvatarContainer);
         if (frameAvatarContainer != null) {
-            frameAvatarContainer.setOnClickListener(v -> showPhotoSelectionDialog());
+            frameAvatarContainer.setOnClickListener(v -> showFullScreenPhotoDialog());
+        }
+
+        View tvChangeBadge = view.findViewById(R.id.tvChangePhotoBadge);
+        if (tvChangeBadge != null) {
+            tvChangeBadge.setOnClickListener(v -> showPhotoSelectionDialog());
         }
 
         TextView tvUserProfileHeader = view.findViewById(R.id.tvUserProfileHeader);
@@ -1524,6 +1529,11 @@ public class MainActivity extends EventEaseBaseActivity {
         SharedPreferences prefs = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE);
         String savedPhotoPath = prefs.getString(SignUpActivity.KEY_REGISTERED_PHOTO_URI, null);
 
+        if ("REMOVED".equalsIgnoreCase(savedPhotoPath)) {
+            iv.setImageDrawable(null);
+            return;
+        }
+
         if (savedPhotoPath != null) {
             File imgFile = new File(savedPhotoPath);
             if (imgFile.exists()) {
@@ -1538,7 +1548,7 @@ public class MainActivity extends EventEaseBaseActivity {
     }
 
     private void showPhotoSelectionDialog() {
-        String[] options = {"📷 Take Photo (Camera)", "🖼️ Choose from Gallery", "❌ Remove Photo"};
+        String[] options = {"📷 Take Photo (Camera)", "🖼️ Choose from Gallery", "🔍 View Photo (Zoom)", "❌ Remove Photo"};
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Profile Photo");
         builder.setItems(options, (dialog, which) -> {
@@ -1563,8 +1573,10 @@ public class MainActivity extends EventEaseBaseActivity {
                     }
                 }
             } else if (which == 2) {
+                showFullScreenPhotoDialog();
+            } else if (which == 3) {
                 getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE)
-                        .edit().remove(SignUpActivity.KEY_REGISTERED_PHOTO_URI).apply();
+                        .edit().putString(SignUpActivity.KEY_REGISTERED_PHOTO_URI, "REMOVED").apply();
                 Toast.makeText(MainActivity.this, "Profile photo removed", Toast.LENGTH_SHORT).show();
                 if (viewPagerMain != null && viewPagerMain.getAdapter() != null) {
                     viewPagerMain.getAdapter().notifyDataSetChanged();
@@ -1572,6 +1584,88 @@ public class MainActivity extends EventEaseBaseActivity {
             }
         });
         builder.show();
+    }
+
+    private void showFullScreenPhotoDialog() {
+        SharedPreferences prefs = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE);
+        String savedPhotoPath = prefs.getString(SignUpActivity.KEY_REGISTERED_PHOTO_URI, null);
+
+        if ("REMOVED".equalsIgnoreCase(savedPhotoPath)) {
+            Toast.makeText(this, "No profile photo to view. Tap 📷 to add a photo.", Toast.LENGTH_SHORT).show();
+            showPhotoSelectionDialog();
+            return;
+        }
+
+        Bitmap bitmap = null;
+        if (savedPhotoPath != null) {
+            File imgFile = new File(savedPhotoPath);
+            if (imgFile.exists()) {
+                bitmap = BitmapFactory.decodeFile(imgFile.getAbsolutePath());
+            }
+        }
+        if (bitmap == null) {
+            bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.my_profile_photo);
+        }
+
+        final android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        dialog.setContentView(R.layout.dialog_full_screen_photo);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.BLACK));
+        }
+
+        ImageView ivFull = dialog.findViewById(R.id.ivFullScreenPhoto);
+        View btnClose = dialog.findViewById(R.id.btnCloseFullScreenPhoto);
+        View btnChange = dialog.findViewById(R.id.btnChangePhotoFromView);
+        View btnZoomIn = dialog.findViewById(R.id.btnZoomInPhoto);
+        View btnZoomOut = dialog.findViewById(R.id.btnZoomOutPhoto);
+        View btnReset = dialog.findViewById(R.id.btnResetZoomPhoto);
+
+        if (ivFull != null) {
+            ivFull.setImageBitmap(bitmap);
+        }
+
+        final ImageView targetIv = ivFull;
+        if (btnZoomIn != null && targetIv != null) {
+            btnZoomIn.setOnClickListener(v -> {
+                float currentScale = targetIv.getScaleX();
+                if (currentScale < 4.0f) {
+                    float next = currentScale + 0.5f;
+                    targetIv.setScaleX(next);
+                    targetIv.setScaleY(next);
+                }
+            });
+        }
+
+        if (btnZoomOut != null && targetIv != null) {
+            btnZoomOut.setOnClickListener(v -> {
+                float currentScale = targetIv.getScaleX();
+                if (currentScale > 1.0f) {
+                    float next = currentScale - 0.5f;
+                    targetIv.setScaleX(next);
+                    targetIv.setScaleY(next);
+                }
+            });
+        }
+
+        if (btnReset != null && targetIv != null) {
+            btnReset.setOnClickListener(v -> {
+                targetIv.setScaleX(1.0f);
+                targetIv.setScaleY(1.0f);
+            });
+        }
+
+        if (btnClose != null) {
+            btnClose.setOnClickListener(v -> dialog.dismiss());
+        }
+
+        if (btnChange != null) {
+            btnChange.setOnClickListener(v -> {
+                dialog.dismiss();
+                showPhotoSelectionDialog();
+            });
+        }
+
+        dialog.show();
     }
 
     private void showLanguageSelectionDialog(TextView tvCurrentLanguage) {
