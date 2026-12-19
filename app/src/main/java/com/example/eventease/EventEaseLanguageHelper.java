@@ -56,10 +56,18 @@ public class EventEaseLanguageHelper {
         ur.put("User Profile", "صارف کا پروفائل");
         ur.put("Edit Profile", "پروفائل تبدیل کریں");
         ur.put("Settings", "سیٹنگز");
+        ur.put("App Preferences", "ایپ کی ترجیحات");
+        ur.put("Default Currency", "ایپ کی کرنسی");
+        ur.put("App Currency", "ایپ کی کرنسی");
+        ur.put("Push Notifications", "نوٹیفیکیشنز");
         ur.put("Dark Mode", "ڈارک موڈ");
         ur.put("App Language", "ایپ کی زبان");
+        ur.put("Security & Account", "سیکیورٹی اور اکاؤنٹ");
+        ur.put("Biometric / Fingerprint Lock", "بایومیٹرک / فنگر پرنٹ لاک");
         ur.put("Change Password", "پاس ورڈ تبدیل کریں");
+        ur.put("Legal & Info", "قانونی معلومات");
         ur.put("Privacy Policy", "پرائیویسی پالیسی");
+        ur.put("About EventEase", "ایونٹ ایز کے بارے میں");
         ur.put("Logout", "لاگ آؤٹ");
         ur.put("Home", "ہوم");
         ur.put("Events", "ایونٹس");
@@ -86,6 +94,13 @@ public class EventEaseLanguageHelper {
         ur.put("Select Event Type", "ایونٹ کی قسم منتخب کریں");
         ur.put("Select Theme", "تھیم منتخب کریں");
         ur.put("Select Venue Style", "مقام کا انداز منتخب کریں");
+        ur.put("Photographers", "فوٹوگرافرز");
+        ur.put("Caterers", "کیٹرنگ");
+        ur.put("Decorators", "ڈیکوریٹرز");
+        ur.put("DJs & Sound", "ڈی جے اور ساؤنڈ");
+        ur.put("Vendor Marketplace", "وینڈر مارکیٹ پلیس");
+        ur.put("Direct Call", "براہ راست کال");
+        ur.put("WhatsApp Book", "واٹس ایپ پر بکنگ");
         TRANSLATIONS.put(LANG_URDU, ur);
 
         // --- ARABIC ---
