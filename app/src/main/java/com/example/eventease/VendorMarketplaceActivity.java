@@ -151,27 +151,29 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
             cardLp.bottomMargin = cardMargin;
             card.setLayoutParams(cardLp);
 
-            // Top Blank Photo Container (Space reserved for adding custom photos later)
-            FrameLayout imgBox = new FrameLayout(this);
-            imgBox.setBackgroundResource(R.drawable.bg_venue_image_oval);
-            LinearLayout.LayoutParams imgLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, imgHeight
-            );
-            imgBox.setLayoutParams(imgLp);
-            imgBox.setClipToOutline(true);
+            // Top Vendor Banner Photo Container
+            int imgResId = getVendorImageResId(vendor.imageName);
+            if (imgResId != 0) {
+                FrameLayout imgBox = new FrameLayout(this);
+                imgBox.setBackgroundResource(R.drawable.bg_venue_image_oval);
+                int m4 = Math.round(4 * density);
+                LinearLayout.LayoutParams imgLp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, Math.round(180 * density)
+                );
+                imgLp.setMargins(m4, m4, m4, 0);
+                imgBox.setLayoutParams(imgLp);
+                imgBox.setClipToOutline(true);
 
-            TextView tvBlankPlaceholder = new TextView(this);
-            tvBlankPlaceholder.setText("📷 " + vendor.name + "\n(Blank Photo Frame - Add Photo Later)");
-            tvBlankPlaceholder.setTextColor(Color.parseColor("#7B3FE4"));
-            tvBlankPlaceholder.setTextSize(13f);
-            tvBlankPlaceholder.setGravity(Gravity.CENTER);
-            tvBlankPlaceholder.setTypeface(tvBlankPlaceholder.getTypeface(), Typeface.BOLD);
-            FrameLayout.LayoutParams pLp = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT
-            );
-            pLp.gravity = Gravity.CENTER;
-            tvBlankPlaceholder.setLayoutParams(pLp);
-            imgBox.addView(tvBlankPlaceholder);
+                ImageView ivBanner = new ImageView(this);
+                ivBanner.setImageResource(imgResId);
+                ivBanner.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                FrameLayout.LayoutParams photoLp = new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+                );
+                ivBanner.setLayoutParams(photoLp);
+                imgBox.addView(ivBanner);
+                card.addView(imgBox);
+            }
 
             // Content Section
             LinearLayout infoCol = new LinearLayout(this);
@@ -287,14 +289,12 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
     }
 
     private int getVendorImageResId(String imgName) {
-        if ("img_wedding".equalsIgnoreCase(imgName)) return R.drawable.img_wedding;
-        if ("monal".equalsIgnoreCase(imgName)) return R.drawable.monal;
-        if ("serena".equalsIgnoreCase(imgName)) return R.drawable.serena;
-        if ("img_party".equalsIgnoreCase(imgName)) return R.drawable.img_party;
-        if ("img_engagement".equalsIgnoreCase(imgName)) return R.drawable.img_engagement;
-        if ("ramada".equalsIgnoreCase(imgName)) return R.drawable.ramada;
-        if ("img_birthday".equalsIgnoreCase(imgName)) return R.drawable.img_birthday;
-        if ("img_corporate".equalsIgnoreCase(imgName)) return R.drawable.img_corporate;
-        return R.drawable.img_party;
+        if (imgName == null || imgName.trim().isEmpty()) return R.drawable.vendors_photography;
+        try {
+            int resId = getResources().getIdentifier(imgName.trim().toLowerCase(), "drawable", getPackageName());
+            if (resId != 0) return resId;
+        } catch (Exception ignored) {
+        }
+        return R.drawable.vendors_photography;
     }
 }
