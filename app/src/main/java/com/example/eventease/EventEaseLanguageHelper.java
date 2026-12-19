@@ -110,10 +110,18 @@ public class EventEaseLanguageHelper {
         ar.put("User Profile", "ملف المستخدم");
         ar.put("Edit Profile", "تعديل الملف الشخصي");
         ar.put("Settings", "الإعدادات");
+        ar.put("App Preferences", "تفضيلات التطبيق");
+        ar.put("Default Currency", "العملة الافتراضية");
+        ar.put("App Currency", "عملة التطبيق");
+        ar.put("Push Notifications", "الإشعارات");
         ar.put("Dark Mode", "الوضع الداكن");
         ar.put("App Language", "لغة التطبيق");
+        ar.put("Security & Account", "الأمان والحساب");
+        ar.put("Biometric / Fingerprint Lock", "القفل بالبصمة / البيومتري");
         ar.put("Change Password", "تغيير كلمة المرور");
+        ar.put("Legal & Info", "المعلومات القانونية");
         ar.put("Privacy Policy", "سياسة الخصوصية");
+        ar.put("About EventEase", "عن إيفينت إيز");
         ar.put("Logout", "تسجيل الخروج");
         ar.put("Home", "الرئيسية");
         ar.put("Events", "الفعاليات");
@@ -140,6 +148,13 @@ public class EventEaseLanguageHelper {
         ar.put("Select Event Type", "حدد نوع الفعالية");
         ar.put("Select Theme", "حدد الثيم");
         ar.put("Select Venue Style", "حدد نمط المكان");
+        ar.put("Photographers", "المصورون");
+        ar.put("Caterers", "خدمات الضيافة");
+        ar.put("Decorators", "المصممون والديكور");
+        ar.put("DJs & Sound", "الدي جي والصوتيات");
+        ar.put("Vendor Marketplace", "سوق الموردين");
+        ar.put("Direct Call", "اتصال مباشر");
+        ar.put("WhatsApp Book", "حجز عبر الواتساب");
         TRANSLATIONS.put(LANG_ARABIC, ar);
 
         // --- SPANISH ---
@@ -149,10 +164,18 @@ public class EventEaseLanguageHelper {
         es.put("User Profile", "Perfil de Usuario");
         es.put("Edit Profile", "Editar Perfil");
         es.put("Settings", "Ajustes");
+        es.put("App Preferences", "Preferencias de la Aplicación");
+        es.put("Default Currency", "Moneda Predeterminada");
+        es.put("App Currency", "Moneda de la Aplicación");
+        es.put("Push Notifications", "Notificaciones Push");
         es.put("Dark Mode", "Modo Oscuro");
         es.put("App Language", "Idioma de la Aplicación");
+        es.put("Security & Account", "Seguridad y Cuenta");
+        es.put("Biometric / Fingerprint Lock", "Bloqueo Biométrico / Huella");
         es.put("Change Password", "Cambiar Contraseña");
+        es.put("Legal & Info", "Legal e Información");
         es.put("Privacy Policy", "Política de Privacidad");
+        es.put("About EventEase", "Acerca de EventEase");
         es.put("Logout", "Cerrar Sesión");
         es.put("Home", "Inicio");
         es.put("Events", "Eventos");
@@ -179,6 +202,13 @@ public class EventEaseLanguageHelper {
         es.put("Select Event Type", "Seleccionar Tipo de Evento");
         es.put("Select Theme", "Seleccionar Tema");
         es.put("Select Venue Style", "Seleccionar Estilo de Lugar");
+        es.put("Photographers", "Fotógrafos");
+        es.put("Caterers", "Catering");
+        es.put("Decorators", "Decoradores");
+        es.put("DJs & Sound", "DJs y Sonido");
+        es.put("Vendor Marketplace", "Mercado de Proveedores");
+        es.put("Direct Call", "Llamada Directa");
+        es.put("WhatsApp Book", "Reservar por WhatsApp");
         TRANSLATIONS.put(LANG_SPANISH, es);
 
         // --- FRENCH ---
@@ -188,10 +218,18 @@ public class EventEaseLanguageHelper {
         fr.put("User Profile", "Profil Utilisateur");
         fr.put("Edit Profile", "Modifier le Profil");
         fr.put("Settings", "Paramètres");
+        fr.put("App Preferences", "Préférences de l'Application");
+        fr.put("Default Currency", "Devise par Défaut");
+        fr.put("App Currency", "Devise de l'Application");
+        fr.put("Push Notifications", "Notifications Push");
         fr.put("Dark Mode", "Mode Sombre");
         fr.put("App Language", "Langue de l'Application");
+        fr.put("Security & Account", "Sécurité et Compte");
+        fr.put("Biometric / Fingerprint Lock", "Verrouillage Biométrique / Empreinte");
         fr.put("Change Password", "Changer le Mot de Passe");
+        fr.put("Legal & Info", "Mentions Légales");
         fr.put("Privacy Policy", "Politique de Confidentialité");
+        fr.put("About EventEase", "À Propos de EventEase");
         fr.put("Logout", "Déconnexion");
         fr.put("Home", "Accueil");
         fr.put("Events", "Événements");
@@ -218,6 +256,13 @@ public class EventEaseLanguageHelper {
         fr.put("Select Event Type", "Sélectionner le Type d'Événement");
         fr.put("Select Theme", "Sélectionner le Thème");
         fr.put("Select Venue Style", "Sélectionner le Style de Lieu");
+        fr.put("Photographers", "Photographes");
+        fr.put("Caterers", "Traiteurs");
+        fr.put("Decorators", "Décorateurs");
+        fr.put("DJs & Sound", "DJs et Son");
+        fr.put("Vendor Marketplace", "Marché des Prestataires");
+        fr.put("Direct Call", "Appel Direct");
+        fr.put("WhatsApp Book", "Réserver sur WhatsApp");
         TRANSLATIONS.put(LANG_FRENCH, fr);
 
         // --- GERMAN ---
@@ -227,10 +272,18 @@ public class EventEaseLanguageHelper {
         de.put("User Profile", "Benutzerprofil");
         de.put("Edit Profile", "Profil Bearbeiten");
         de.put("Settings", "Einstellungen");
+        de.put("App Preferences", "App-Einstellungen");
+        de.put("Default Currency", "Standardwährung");
+        de.put("App Currency", "App-Währung");
+        de.put("Push Notifications", "Push-Benachrichtigungen");
         de.put("Dark Mode", "Dunkelmodus");
         de.put("App Language", "App-Sprache");
+        de.put("Security & Account", "Sicherheit & Konto");
+        de.put("Biometric / Fingerprint Lock", "Biometrie- / Fingerabdruck-Sperre");
         de.put("Change Password", "Passwort Ändern");
+        de.put("Legal & Info", "Rechtliches & Info");
         de.put("Privacy Policy", "Datenschutz-Bestimmungen");
+        de.put("About EventEase", "Über EventEase");
         de.put("Logout", "Abmelden");
         de.put("Home", "Startseite");
         de.put("Events", "Events");
@@ -257,6 +310,13 @@ public class EventEaseLanguageHelper {
         de.put("Select Event Type", "Event-Typ Auswählen");
         de.put("Select Theme", "Thema Auswählen");
         de.put("Select Venue Style", "Stil Auswählen");
+        de.put("Photographers", "Fotografen");
+        de.put("Caterers", "Catering");
+        de.put("Decorators", "Dekorateure");
+        de.put("DJs & Sound", "DJs & Sound");
+        de.put("Vendor Marketplace", "Anbieter-Marktplatz");
+        de.put("Direct Call", "Direktanruf");
+        de.put("WhatsApp Book", "Über WhatsApp buchen");
         TRANSLATIONS.put(LANG_GERMAN, de);
     }
 
