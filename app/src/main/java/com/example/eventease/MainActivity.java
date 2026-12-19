@@ -180,19 +180,34 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupBottomNavClicks() {
         if (navHome != null) {
-            navHome.setOnClickListener(v -> viewPagerMain.setCurrentItem(0, true));
+            navHome.setOnClickListener(v -> {
+                SoundEffectsHelper.playTouchSound(MainActivity.this, v);
+                viewPagerMain.setCurrentItem(0, true);
+            });
         }
         if (navEvents != null) {
-            navEvents.setOnClickListener(v -> viewPagerMain.setCurrentItem(1, true));
+            navEvents.setOnClickListener(v -> {
+                SoundEffectsHelper.playTouchSound(MainActivity.this, v);
+                viewPagerMain.setCurrentItem(1, true);
+            });
         }
         if (navAiPlan != null) {
-            navAiPlan.setOnClickListener(v -> viewPagerMain.setCurrentItem(2, true));
+            navAiPlan.setOnClickListener(v -> {
+                SoundEffectsHelper.playTouchSound(MainActivity.this, v);
+                viewPagerMain.setCurrentItem(2, true);
+            });
         }
         if (navVenues != null) {
-            navVenues.setOnClickListener(v -> viewPagerMain.setCurrentItem(3, true));
+            navVenues.setOnClickListener(v -> {
+                SoundEffectsHelper.playTouchSound(MainActivity.this, v);
+                viewPagerMain.setCurrentItem(3, true);
+            });
         }
         if (navProfile != null) {
-            navProfile.setOnClickListener(v -> viewPagerMain.setCurrentItem(4, true));
+            navProfile.setOnClickListener(v -> {
+                SoundEffectsHelper.playTouchSound(MainActivity.this, v);
+                viewPagerMain.setCurrentItem(4, true);
+            });
         }
     }
 
