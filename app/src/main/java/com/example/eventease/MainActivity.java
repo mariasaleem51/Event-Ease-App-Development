@@ -362,15 +362,18 @@ public class MainActivity extends EventEaseBaseActivity {
 
         updateCountdownTimer(view);
 
-        // Category Vendors -> Opens VendorMarketplaceActivity
-        View layoutCategoryVendors = view.findViewById(R.id.layoutCategoryVendors);
-        if (layoutCategoryVendors != null) {
-            layoutCategoryVendors.setOnClickListener(v -> openScreen(VendorMarketplaceActivity.class));
-        }
-
         // Home Banner for Vendor Marketplace -> Opens VendorMarketplaceActivity
         View cardHomeVendorMarketplace = view.findViewById(R.id.cardHomeVendorMarketplace);
         if (cardHomeVendorMarketplace != null) {
+            TextView tvVendorCardTitle = view.findViewById(R.id.tvVendorCardTitle);
+            if (tvVendorCardTitle != null) tvVendorCardTitle.setText(EventEaseLanguageHelper.tr(this, "Vendor Marketplace"));
+
+            TextView tvVendorCardSub = view.findViewById(R.id.tvVendorCardSub);
+            if (tvVendorCardSub != null) tvVendorCardSub.setText(EventEaseLanguageHelper.tr(this, "Photographers, Caterers & Decorators"));
+
+            TextView tvVendorCardExplore = view.findViewById(R.id.tvVendorCardExplore);
+            if (tvVendorCardExplore != null) tvVendorCardExplore.setText(EventEaseLanguageHelper.tr(this, "Explore ❯"));
+
             cardHomeVendorMarketplace.setOnClickListener(v -> openScreen(VendorMarketplaceActivity.class));
         }
 
