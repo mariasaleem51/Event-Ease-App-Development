@@ -66,4 +66,7 @@ dependencies {
 
     // TensorFlow Lite dependency for EventEase AI model
     implementation("org.tensorflow:tensorflow-lite-api:2.14.0")
+
+    // AndroidX Biometric Dependency for Fingerprint & Face Authentication
+    implementation("androidx.biometric:biometric:1.1.0")
 }
