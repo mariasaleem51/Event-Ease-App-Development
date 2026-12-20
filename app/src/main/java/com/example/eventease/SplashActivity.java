@@ -66,6 +66,7 @@ public class SplashActivity extends AppCompatActivity {
                 GuestStore.syncAllEventsGuestsToFirebase(SplashActivity.this);
                 BudgetStore.syncAllEventsBudgetsToFirebase(SplashActivity.this);
                 VenueStore.syncVenuesToFirebase(SplashActivity.this);
+                VendorStore.syncVendorsToFirebase(SplashActivity.this);
                 EventEaseAiRepository.getInstance(SplashActivity.this);
             } catch (Exception ignored) {
             }
