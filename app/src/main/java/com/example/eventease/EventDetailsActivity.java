@@ -75,6 +75,9 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
     }
 
     private void refreshGuestCountFromStore() {
+        boolean isCategoryViewOnly = getIntent() != null && getIntent().getBooleanExtra(EXTRA_CATEGORY_VIEW_ONLY, false);
+        if (isCategoryViewOnly) return;
+
         try {
             String currentTitle = tvDetailEventTitle != null ? tvDetailEventTitle.getText().toString() : "";
             if (currentTitle.isEmpty()) {
@@ -121,48 +124,11 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
     private void populateEventDetails() {
         String title = getOrDefault(EXTRA_EVENT_TITLE, DEFAULT_TITLE);
         String category = getOrDefault(EXTRA_EVENT_CATEGORY, "");
-        String status = getOrDefault(EXTRA_EVENT_STATUS, DEFAULT_STATUS);
-        String dateTime = getOrDefault(EXTRA_EVENT_DATE_TIME, DEFAULT_DATE_TIME);
-        String location = getOrDefault(EXTRA_EVENT_LOCATION, DEFAULT_LOCATION);
-
-        FirebaseEventsHelper.EventDateInfo dateInfo = FirebaseEventsHelper.parseEventDate("", "", dateTime);
-        String timePart = dateTime.contains("·") ? dateTime.split("·")[0].trim() : "6:00 PM";
-        String fullFormattedDateTime = dateInfo.formattedDate + " · " + timePart;
-        String autoStatus = FirebaseEventsHelper.calculateAutoStatus(String.valueOf(dateInfo.day), dateInfo.monthStr, dateInfo.formattedDate, status);
-
-        String rawGuests = getIntent() != null ? getIntent().getStringExtra(EXTRA_EVENT_GUESTS) : null;
-        String guests = (rawGuests != null && !rawGuests.trim().isEmpty()) ? rawGuests.trim() : extractGuestCount(dateTime);
-        String budget = getOrDefault(EXTRA_EVENT_BUDGET, EventsListStore.getCategoryDefaultBudget(title));
+        boolean isCategoryViewOnly = getIntent() != null && getIntent().getBooleanExtra(EXTRA_CATEGORY_VIEW_ONLY, false);
 
         if (tvDetailEventTitle != null) {
             tvDetailEventTitle.setText(title);
         }
-        if (tvDetailEventStatus != null) {
-            tvDetailEventStatus.setText(autoStatus);
-            boolean isComp = "Completed".equalsIgnoreCase(autoStatus);
-            tvDetailEventStatus.setTextColor(android.graphics.Color.parseColor(isComp ? "#138A36" : "#6A4CE8"));
-            tvDetailEventStatus.setBackgroundResource(isComp ? R.drawable.bg_badge_completed : R.drawable.bg_badge_upcoming);
-        }
-        if (tvDetailDateTime != null) {
-            tvDetailDateTime.setText(fullFormattedDateTime);
-        }
-        if (tvDetailLocation != null) {
-            tvDetailLocation.setText(location);
-        }
-        if (tvDetailGuests != null) {
-            tvDetailGuests.setText(guests);
-        }
-        if (tvDetailBudget != null) {
-            tvDetailBudget.setText(budget);
-        }
-
-        String rawSummary = getIntent() != null ? getIntent().getStringExtra(EXTRA_EVENT_SUMMARY) : null;
-        String summary = (rawSummary != null && !rawSummary.trim().isEmpty()) ? rawSummary.trim() : generateDefaultSummary(title);
-        if (tvDetailSummary != null) {
-            tvDetailSummary.setText(summary);
-        }
-
-        setupWeatherAlert(title, location);
 
         if (ivEventDetailPhoto != null) {
             try {
@@ -173,7 +139,12 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
             }
         }
 
-        boolean isCategoryViewOnly = getIntent() != null && getIntent().getBooleanExtra(EXTRA_CATEGORY_VIEW_ONLY, false);
+        String rawSummary = getIntent() != null ? getIntent().getStringExtra(EXTRA_EVENT_SUMMARY) : null;
+        String summary = (rawSummary != null && !rawSummary.trim().isEmpty()) ? rawSummary.trim() : generateDefaultSummary(title);
+        if (tvDetailSummary != null) {
+            tvDetailSummary.setText(summary);
+        }
+
         if (isCategoryViewOnly) {
             View rowDateTime = findViewById(R.id.rowDetailDateTime);
             View rowLocation = findViewById(R.id.rowDetailLocation);
@@ -193,7 +164,42 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
             if (cardWeather != null) cardWeather.setVisibility(View.GONE);
             if (btnShare != null) btnShare.setVisibility(View.GONE);
             if (cardReceipt != null) cardReceipt.setVisibility(View.GONE);
+            return;
         }
+
+        String status = getOrDefault(EXTRA_EVENT_STATUS, DEFAULT_STATUS);
+        String dateTime = getOrDefault(EXTRA_EVENT_DATE_TIME, DEFAULT_DATE_TIME);
+        String location = getOrDefault(EXTRA_EVENT_LOCATION, DEFAULT_LOCATION);
+
+        FirebaseEventsHelper.EventDateInfo dateInfo = FirebaseEventsHelper.parseEventDate("", "", dateTime);
+        String timePart = dateTime.contains("·") ? dateTime.split("·")[0].trim() : "6:00 PM";
+        String fullFormattedDateTime = dateInfo.formattedDate + " · " + timePart;
+        String autoStatus = FirebaseEventsHelper.calculateAutoStatus(String.valueOf(dateInfo.day), dateInfo.monthStr, dateInfo.formattedDate, status);
+
+        String rawGuests = getIntent() != null ? getIntent().getStringExtra(EXTRA_EVENT_GUESTS) : null;
+        String guests = (rawGuests != null && !rawGuests.trim().isEmpty()) ? rawGuests.trim() : extractGuestCount(dateTime);
+        String budget = getOrDefault(EXTRA_EVENT_BUDGET, EventsListStore.getCategoryDefaultBudget(title));
+
+        if (tvDetailEventStatus != null) {
+            tvDetailEventStatus.setText(autoStatus);
+            boolean isComp = "Completed".equalsIgnoreCase(autoStatus);
+            tvDetailEventStatus.setTextColor(android.graphics.Color.parseColor(isComp ? "#138A36" : "#6A4CE8"));
+            tvDetailEventStatus.setBackgroundResource(isComp ? R.drawable.bg_badge_completed : R.drawable.bg_badge_upcoming);
+        }
+        if (tvDetailDateTime != null) {
+            tvDetailDateTime.setText(fullFormattedDateTime);
+        }
+        if (tvDetailLocation != null) {
+            tvDetailLocation.setText(location);
+        }
+        if (tvDetailGuests != null) {
+            tvDetailGuests.setText(guests);
+        }
+        if (tvDetailBudget != null) {
+            tvDetailBudget.setText(budget);
+        }
+
+        setupWeatherAlert(title, location);
     }
 
     /**
