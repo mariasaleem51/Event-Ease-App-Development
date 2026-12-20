@@ -95,6 +95,7 @@
 
             <!-- Date & Time -->
             <LinearLayout
+                android:id="@+id/rowDetailDateTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
@@ -121,6 +122,7 @@
 
             <!-- Location -->
             <LinearLayout
+                android:id="@+id/rowDetailLocation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
@@ -147,6 +149,7 @@
 
             <!-- Total Guests -->
             <LinearLayout
+                android:id="@+id/rowDetailGuests"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
@@ -173,6 +176,7 @@
 
             <!-- Estimated Budget -->
             <LinearLayout
+                android:id="@+id/rowDetailBudget"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
