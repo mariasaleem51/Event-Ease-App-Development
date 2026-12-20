@@ -28,6 +28,7 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
     public static final String EXTRA_EVENT_LOCATION = "extra_event_location";
     public static final String EXTRA_EVENT_GUESTS = "extra_event_guests";
     public static final String EXTRA_EVENT_BUDGET = "extra_event_budget";
+    public static final String EXTRA_EVENT_SUMMARY = "extra_event_summary";
 
     private static final String DEFAULT_TITLE = "Birthday Party";
     private static final String DEFAULT_STATUS = "Upcoming";
@@ -43,6 +44,7 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
     private TextView tvDetailLocation;
     private TextView tvDetailGuests;
     private TextView tvDetailBudget;
+    private TextView tvDetailSummary;
     private Button btnManageGuestsAction;
     private Button btnViewBudgetTrackerAction;
 
@@ -110,6 +112,7 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
         tvDetailLocation = findViewById(R.id.tvDetailLocation);
         tvDetailGuests = findViewById(R.id.tvDetailGuests);
         tvDetailBudget = findViewById(R.id.tvDetailBudget);
+        tvDetailSummary = findViewById(R.id.tvDetailSummary);
         btnManageGuestsAction = findViewById(R.id.btnManageGuestsAction);
         btnViewBudgetTrackerAction = findViewById(R.id.btnViewBudgetTrackerAction);
     }
@@ -150,6 +153,12 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
         }
         if (tvDetailBudget != null) {
             tvDetailBudget.setText(budget);
+        }
+
+        String rawSummary = getIntent() != null ? getIntent().getStringExtra(EXTRA_EVENT_SUMMARY) : null;
+        String summary = (rawSummary != null && !rawSummary.trim().isEmpty()) ? rawSummary.trim() : generateDefaultSummary(title);
+        if (tvDetailSummary != null) {
+            tvDetailSummary.setText(summary);
         }
 
         setupWeatherAlert(title, location);
@@ -300,6 +309,34 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
                 startActivity(Intent.createChooser(shareIntent, "Share Event Summary via"));
             });
         }
+    }
+
+    private String generateDefaultSummary(String title) {
+        if (title == null) return "Special event celebration with catering, stage decor, and guest reception.";
+        String t = title.toLowerCase();
+
+        if (t.contains("wedding") || t.contains("nikah") || t.contains("shaadi")) {
+            return "Grand wedding reception featuring royal stage decor, multi-course buffet, photography, and guest reception.";
+        }
+        if (t.contains("birthday") || t.contains("bday")) {
+            return "Special birthday celebration with cake cutting ceremony, music setup, floral decoration, and guest catering.";
+        }
+        if (t.contains("engagement")) {
+            return "Ring ceremony celebration featuring floral stage backdrops, intimate family dinner, and photography sessions.";
+        }
+        if (t.contains("corporate") || t.contains("business")) {
+            return "Business meetup & networking event with presentation AV setup, executive lunch, and guest seating.";
+        }
+        if (t.contains("party") || t.contains("gala")) {
+            return "High-energy party celebration featuring DJ sound system, light effects, dance area, and refreshments.";
+        }
+        if (t.contains("anniversary")) {
+            return "Anniversary dinner party featuring candle-light dining, floral table arrangements, and photo memory albums.";
+        }
+        if (t.contains("graduation")) {
+            return "Graduation celebration party featuring photo booth backdrops, student reception dinner, and music.";
+        }
+        return "Special event celebration with catering, stage decor, photography, and guest reception.";
     }
 
     private String extractGuestCount(String text) {

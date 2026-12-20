@@ -196,6 +196,32 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
+
+            <!-- Event Summary & Description -->
+            <LinearLayout
+                android:id="@+id/layoutSummarySection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Event Summary"
+                    android:textColor="#8A889A"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvDetailSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Special event celebration with catering, stage decor, music setup, and guest reception."
+                    android:textColor="#1F1E2E"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Action Buttons: Manage Guests, View Budget Tracker -->
