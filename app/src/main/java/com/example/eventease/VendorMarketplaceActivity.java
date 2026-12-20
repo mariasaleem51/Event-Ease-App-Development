@@ -46,6 +46,7 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
         bindViews();
         setupFilterChips();
         renderVendorList();
+        VendorStore.fetchVendorsFromFirebase(this, items -> runOnUiThread(this::renderVendorList));
     }
 
     private void bindViews() {
