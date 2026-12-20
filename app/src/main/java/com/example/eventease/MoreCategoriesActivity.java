@@ -24,7 +24,6 @@ public class MoreCategoriesActivity extends AppCompatActivity {
     // Adjustable parameters: event names and badge/icon colors (no category/detail text shown)
     private static final boolean SHOW_SUBTITLE_TEXT = false;
     private static final String[][] EVENT_ITEMS = {
-            {"Vendor Marketplace (Photographers & Caterers)", "#E1BEE7", "#7B1FA2"},
             {"Birthday Party", "#FCE4EC", "#D8436B"},
             {"Wedding", "#FFEAD8", "#E07A22"},
             {"Engagement", "#FFF3C4", "#C8961E"},
@@ -143,11 +142,15 @@ public class MoreCategoriesActivity extends AppCompatActivity {
             card.setClickable(true);
             card.setFocusable(true);
             card.setOnClickListener(v -> {
-                if (eventName.toLowerCase().contains("vendor")) {
-                    startActivity(new android.content.Intent(MoreCategoriesActivity.this, VendorMarketplaceActivity.class));
-                } else {
-                    startActivity(new android.content.Intent(MoreCategoriesActivity.this, CreateEventActivity.class));
-                }
+                android.content.Intent intent = new android.content.Intent(MoreCategoriesActivity.this, EventDetailsActivity.class);
+                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_TITLE, eventName);
+                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_CATEGORY, eventName);
+                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_STATUS, "Upcoming");
+                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_DATE_TIME, "15 Dec 2026 · 7:00 PM");
+                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_LOCATION, "Islamabad Event Hall, City");
+                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_GUESTS, eventName.toLowerCase().contains("wedding") ? "200" : "50");
+                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_BUDGET, EventsListStore.getCategoryDefaultBudget(eventName));
+                startActivity(intent);
             });
 
             containerAllEvents.addView(card);
