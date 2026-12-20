@@ -145,11 +145,7 @@ public class MoreCategoriesActivity extends AppCompatActivity {
                 android.content.Intent intent = new android.content.Intent(MoreCategoriesActivity.this, EventDetailsActivity.class);
                 intent.putExtra(EventDetailsActivity.EXTRA_EVENT_TITLE, eventName);
                 intent.putExtra(EventDetailsActivity.EXTRA_EVENT_CATEGORY, eventName);
-                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_STATUS, "Upcoming");
-                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_DATE_TIME, "15 Dec 2026 · 7:00 PM");
-                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_LOCATION, "Islamabad Event Hall, City");
-                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_GUESTS, eventName.toLowerCase().contains("wedding") ? "200" : "50");
-                intent.putExtra(EventDetailsActivity.EXTRA_EVENT_BUDGET, EventsListStore.getCategoryDefaultBudget(eventName));
+                intent.putExtra(EventDetailsActivity.EXTRA_CATEGORY_VIEW_ONLY, true);
                 startActivity(intent);
             });
 

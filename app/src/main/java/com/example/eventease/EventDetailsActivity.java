@@ -29,6 +29,7 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
     public static final String EXTRA_EVENT_GUESTS = "extra_event_guests";
     public static final String EXTRA_EVENT_BUDGET = "extra_event_budget";
     public static final String EXTRA_EVENT_SUMMARY = "extra_event_summary";
+    public static final String EXTRA_CATEGORY_VIEW_ONLY = "extra_category_view_only";
 
     private static final String DEFAULT_TITLE = "Birthday Party";
     private static final String DEFAULT_STATUS = "Upcoming";
@@ -170,6 +171,28 @@ public class EventDetailsActivity extends EventEaseBaseActivity {
                 Log.w(TAG, "Could not apply event drawable", e);
                 ivEventDetailPhoto.setImageResource(R.drawable.img_party);
             }
+        }
+
+        boolean isCategoryViewOnly = getIntent() != null && getIntent().getBooleanExtra(EXTRA_CATEGORY_VIEW_ONLY, false);
+        if (isCategoryViewOnly) {
+            View rowDateTime = findViewById(R.id.rowDetailDateTime);
+            View rowLocation = findViewById(R.id.rowDetailLocation);
+            View rowGuests = findViewById(R.id.rowDetailGuests);
+            View rowBudget = findViewById(R.id.rowDetailBudget);
+            View cardWeather = findViewById(R.id.cardWeatherAlert);
+            View btnShare = findViewById(R.id.btnShareEventSummary);
+            View cardReceipt = findViewById(R.id.cardEventReceiptAction);
+
+            if (tvDetailEventStatus != null) tvDetailEventStatus.setVisibility(View.GONE);
+            if (rowDateTime != null) rowDateTime.setVisibility(View.GONE);
+            if (rowLocation != null) rowLocation.setVisibility(View.GONE);
+            if (rowGuests != null) rowGuests.setVisibility(View.GONE);
+            if (rowBudget != null) rowBudget.setVisibility(View.GONE);
+            if (btnManageGuestsAction != null) btnManageGuestsAction.setVisibility(View.GONE);
+            if (btnViewBudgetTrackerAction != null) btnViewBudgetTrackerAction.setVisibility(View.GONE);
+            if (cardWeather != null) cardWeather.setVisibility(View.GONE);
+            if (btnShare != null) btnShare.setVisibility(View.GONE);
+            if (cardReceipt != null) cardReceipt.setVisibility(View.GONE);
         }
     }
 
