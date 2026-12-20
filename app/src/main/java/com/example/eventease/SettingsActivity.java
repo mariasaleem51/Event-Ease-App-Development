@@ -243,6 +243,7 @@ public class SettingsActivity extends EventEaseBaseActivity {
                     }
                     Toast.makeText(SettingsActivity.this, "Currency set to " + selectedCode, Toast.LENGTH_SHORT).show();
                     dialog.dismiss();
+                    recreate();
                 }
         );
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
