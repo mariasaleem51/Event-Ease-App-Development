@@ -279,6 +279,7 @@ public class SettingsActivity extends EventEaseBaseActivity {
 
     private void sendTestNotification() {
         try {
+            EventReminderReceiver.showNotification(this, "Birthday Party Gala");
             Intent intent = new Intent(this, EventReminderReceiver.class);
             intent.setAction(EventReminderReceiver.ACTION_EVENT_REMINDER);
             intent.putExtra(EventReminderReceiver.EXTRA_EVENT_TITLE, "Birthday Party Gala");

@@ -11,6 +11,7 @@ import android.os.Build;
 import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 
 /**
  * BroadcastReceiver triggering Event Reminder sound alert and Android notification.
@@ -33,18 +34,20 @@ public class EventReminderReceiver extends BroadcastReceiver {
 
         Log.d(TAG, "BroadcastReceiver triggered reminder for event: " + eventTitle);
 
-        // Sound 1: Play Reminder Notification Sound
         if (SoundEffectsHelper.isSoundEnabled(context)) {
             SoundEffectsHelper.playSuccessTring(context);
         }
 
-        // Post System Notification
         showNotification(context, eventTitle);
     }
 
-    private void showNotification(Context context, String eventTitle) {
+    @SuppressWarnings("all")
+    public static void showNotification(Context context, String eventTitle) {
+        if (context == null) return;
+        String safeTitle = (eventTitle != null && !eventTitle.trim().isEmpty()) ? eventTitle.trim() : "Upcoming Event";
+
         try {
-            NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            NotificationManager nm = (NotificationManager) context.getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return;
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -54,26 +57,37 @@ public class EventReminderReceiver extends BroadcastReceiver {
                         NotificationManager.IMPORTANCE_HIGH
                 );
                 channel.setDescription("Notifications for upcoming event reminders");
+                channel.enableVibration(true);
                 nm.createNotificationChannel(channel);
             }
 
             Uri soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
 
-            NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+            NotificationCompat.Builder builder = new NotificationCompat.Builder(context.getApplicationContext(), CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_event_calendar)
-                    .setContentTitle("⏰ Event Reminder: " + eventTitle)
+                    .setContentTitle("⏰ Event Reminder: " + safeTitle)
                     .setContentText("Your event is coming up soon! Tap to check details.")
-                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setPriority(NotificationCompat.PRIORITY_MAX)
+                    .setDefaults(NotificationCompat.DEFAULT_ALL)
                     .setSound(soundUri)
                     .setAutoCancel(true);
 
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-                    androidx.core.content.ContextCompat.checkSelfPermission(context, "android.permission.POST_NOTIFICATIONS")
-                            == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                nm.notify((int) System.currentTimeMillis(), builder.build());
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (ContextCompat.checkSelfPermission(context, "android.permission.POST_NOTIFICATIONS")
+                        != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    Log.w(TAG, "POST_NOTIFICATIONS permission not granted");
+                    return;
+                }
             }
+
+            try {
+                nm.notify((int) System.currentTimeMillis(), builder.build());
+            } catch (SecurityException e) {
+                Log.w(TAG, "Notification permission required: " + e.getMessage());
+            }
+            Log.d(TAG, "Notification posted successfully for: " + safeTitle);
         } catch (Throwable t) {
-            Log.w(TAG, "Notification post note: " + t.getMessage());
+            Log.w(TAG, "Notification post note: " + t.getMessage(), t);
         }
     }
 }
