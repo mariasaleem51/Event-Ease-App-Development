@@ -139,6 +139,9 @@ public class MainActivity extends EventEaseBaseActivity {
                 Log.w(TAG, "Resume error", e);
             }
         });
+        if (viewPagerMain != null && viewPagerMain.getAdapter() != null) {
+            viewPagerMain.getAdapter().notifyDataSetChanged();
+        }
     }
 
     private void bindBottomNavViews() {
@@ -1749,10 +1752,7 @@ public class MainActivity extends EventEaseBaseActivity {
                     }
                     Toast.makeText(MainActivity.this, "Currency set to " + selectedCode, Toast.LENGTH_SHORT).show();
                     dialog.dismiss();
-
-                    if (viewPagerMain != null && viewPagerMain.getAdapter() != null) {
-                        viewPagerMain.getAdapter().notifyDataSetChanged();
-                    }
+                    recreate();
                 }
         );
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
