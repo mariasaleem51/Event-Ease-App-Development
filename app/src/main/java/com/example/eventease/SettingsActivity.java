@@ -259,8 +259,32 @@ public class SettingsActivity extends EventEaseBaseActivity {
             getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE)
                     .edit().putBoolean(KEY_NOTIFICATIONS, isChecked).apply();
 
-            Toast.makeText(SettingsActivity.this, isChecked ? "Push Notifications Enabled" : "Notifications Disabled", Toast.LENGTH_SHORT).show();
+            if (isChecked) {
+                checkAndRequestNotificationPermission();
+                sendTestNotification();
+                Toast.makeText(SettingsActivity.this, "Test Notification Sent to Top Bar! 🔔", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(SettingsActivity.this, "Notifications Disabled", Toast.LENGTH_SHORT).show();
+            }
         });
+    }
+
+    private void checkAndRequestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, "android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 101);
+            }
+        }
+    }
+
+    private void sendTestNotification() {
+        try {
+            Intent intent = new Intent(this, EventReminderReceiver.class);
+            intent.setAction(EventReminderReceiver.ACTION_EVENT_REMINDER);
+            intent.putExtra(EventReminderReceiver.EXTRA_EVENT_TITLE, "Birthday Party Gala");
+            sendBroadcast(intent);
+        } catch (Exception ignored) {
+        }
     }
 
     private void setupTouchSoundToggle() {
