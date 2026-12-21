@@ -1,8 +1,10 @@
 package com.example.eventease;
 
+import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -28,6 +30,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.SwitchCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -99,6 +103,8 @@ public class MainActivity extends EventEaseBaseActivity {
     // Activity Result Launchers for Profile Photo
     private ActivityResultLauncher<Intent> cameraLauncher;
     private ActivityResultLauncher<Intent> galleryLauncher;
+    private ActivityResultLauncher<String> cameraPermissionLauncher;
+    private Uri tempCameraUri;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -1483,26 +1489,41 @@ public class MainActivity extends EventEaseBaseActivity {
     }
 
     private void setupPhotoLaunchers() {
+        cameraPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(),
+                isGranted -> {
+                    if (isGranted) {
+                        launchCameraIntent();
+                    } else {
+                        Toast.makeText(this, "Camera permission is required to capture profile photo", Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+
         cameraLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
-                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    if (result.getResultCode() == RESULT_OK) {
                         try {
                             Bitmap bitmap = null;
-                            if (result.getData().getExtras() != null && result.getData().getExtras().get("data") != null) {
+                            if (tempCameraUri != null) {
+                                InputStream is = getContentResolver().openInputStream(tempCameraUri);
+                                if (is != null) {
+                                    bitmap = BitmapFactory.decodeStream(is);
+                                    is.close();
+                                }
+                            }
+                            if (bitmap == null && result.getData() != null && result.getData().getExtras() != null) {
                                 bitmap = (Bitmap) result.getData().getExtras().get("data");
-                            } else if (result.getData().getData() != null) {
-                                Uri imageUri = result.getData().getData();
-                                InputStream is = getContentResolver().openInputStream(imageUri);
-                                bitmap = BitmapFactory.decodeStream(is);
-                                if (is != null) is.close();
                             }
                             if (bitmap != null) {
                                 saveAndApplyProfilePhoto(bitmap);
+                            } else {
+                                Toast.makeText(this, "Failed to capture photo", Toast.LENGTH_SHORT).show();
                             }
                         } catch (Exception e) {
                             Log.e(TAG, "Camera photo error", e);
-                            Toast.makeText(this, "Failed to capture photo", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, "Failed to process captured photo", Toast.LENGTH_SHORT).show();
                         }
                     }
                 }
@@ -1527,6 +1548,42 @@ public class MainActivity extends EventEaseBaseActivity {
                     }
                 }
         );
+    }
+
+    private void checkAndLaunchCamera() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            launchCameraIntent();
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+        }
+    }
+
+    private void launchCameraIntent() {
+        try {
+            File photoFile = new File(getCacheDir(), "temp_camera_photo.jpg");
+            if (photoFile.exists()) {
+                photoFile.delete();
+            }
+            tempCameraUri = FileProvider.getUriForFile(
+                    this,
+                    getPackageName() + ".provider",
+                    photoFile
+            );
+
+            Intent cameraIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+            cameraIntent.putExtra(android.provider.MediaStore.EXTRA_OUTPUT, tempCameraUri);
+            cameraIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+
+            cameraLauncher.launch(cameraIntent);
+        } catch (Exception e) {
+            Log.e(TAG, "Error launching camera", e);
+            try {
+                Intent simpleCameraIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                cameraLauncher.launch(simpleCameraIntent);
+            } catch (Exception ex) {
+                Toast.makeText(this, "Cannot launch camera", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private void saveAndApplyProfilePhoto(Bitmap bitmap) {
@@ -1581,12 +1638,7 @@ public class MainActivity extends EventEaseBaseActivity {
         builder.setTitle("Profile Photo");
         builder.setItems(options, (dialog, which) -> {
             if (which == 0) {
-                try {
-                    Intent cameraIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
-                    cameraLauncher.launch(cameraIntent);
-                } catch (Exception e) {
-                    Toast.makeText(MainActivity.this, "Camera not available", Toast.LENGTH_SHORT).show();
-                }
+                checkAndLaunchCamera();
             } else if (which == 1) {
                 try {
                     Intent galleryIntent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
