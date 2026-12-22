@@ -6,7 +6,7 @@
 [![Firebase RTDB](https://img.shields.io/badge/Cloud_Sync-Firebase_Realtime_DB-FFCA28.svg?style=for-the-badge&logo=firebase)](https://firebase.google.com)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
-**EventEase** is a full-stack, production-grade Android application designed to transform event planning into an intelligent, seamless, and automated experience. Powered by an **on-device TensorFlow Lite (TFLite) Machine Learning model**, **Firebase Realtime Database cloud synchronization**, **hybrid offline persistence**, **QR Code digital invitations**, **camera/gallery profile customization**, and **native A4 PDF printing**, EventEase handles every phase of event execution with zero latency.
+**EventEase** is a full-stack, production-grade Android application designed to transform event planning into an intelligent, seamless, and automated experience. Powered by an **on-device TensorFlow Lite (TFLite) Machine Learning model**, **Firebase Realtime Database cloud synchronization**, **hybrid offline persistence**, **camera/gallery profile customization**, and **native A4 PDF printing**, EventEase handles every phase of event execution with zero latency.
 
 ---
 
@@ -37,10 +37,9 @@
 - **Heart Favorite Toggle:** Interactive heart button (`♥ / ♡`) to save favorite venues locally.
 - **Venue Details Activity:** Dedicated detail view showing full venue breakdown, pricing, and guest capacity.
 
-### 🎟️ 5. QR Code Digital Invitations & RSVP Check-in
-- **2D Barcode E-Pass Generation:** Generates sharp 2D QR Code invitation passes natively using Android graphics canvas without heavy external dependencies.
-- **WhatsApp Invitation Sharing:** One-tap digital E-Pass distribution via WhatsApp (`Intent.ACTION_SEND`).
-- **1-Tap Entrance Check-in:** Real-time guest attendance scanner marking RSVP status as **Attending** and instantly recalculating event headcount stats.
+### 👥 5. Guest & Invitation Management
+- **Guest List Directory:** Add, edit, and track event guests with phone numbers, emails, and invitation status.
+- **RSVP Attendance Tracking:** Real-time guest attendance management marking RSVP status as **Attending** or **Not Attending** and recalculating event headcount stats.
 
 ### 💱 6. Multi-Currency Conversion Engine (PKR, USD, AED, SAR)
 - **Real-Time Currency Switcher:** Instant app-wide currency conversion supporting **PKR** (🇵🇰), **USD** (🇺🇸 $), **AED** (🇦🇪), and **SAR** (🇸🇦).
@@ -76,7 +75,6 @@
 |                     DOMAIN & BUSINESS LOGIC LAYER                |
 |  - EventEaseAiRepository.java (TFLite Inference & Fallback)      |
 |  - FirebaseEventsHelper.java (Auto-Status & Cloud Operations)    |
-|  - QrCodeHelper.java (2D Barcode Canvas Engine)                  |
 |  - ReceiptPdfHelper.java (Vector PDF Graphics Engine)            |
 +------------------------------------------------------------------+
                                   |
@@ -130,7 +128,6 @@ EventEase/
         │   ├── EventEaseAiRepository.java    # Singleton ML Model Engine & Fallback
         │   ├── FirebaseEventsHelper.java     # Cloud Realtime DB Sync & Date Calculator
         │   ├── EventsListStore.java          # SharedPreferences Local Disk Cache
-        │   ├── QrCodeHelper.java             # 2D Barcode QR E-Pass Renderer
         │   ├── VendorStore.java              # Marketplace Directory Repository
         │   ├── VenueStore.java               # 30 Islamabad Venues Directory
         │   ├── ReceiptPdfHelper.java         # A4 PDF Canvas Graphics Generator

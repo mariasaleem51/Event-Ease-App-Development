@@ -15,7 +15,10 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -23,6 +26,9 @@ import java.util.Locale;
 
 /**
  * Real PDF Generator and WhatsApp Sharing Helper for EventEase Receipts.
+ * Generates formatted A4 PDF invoices natively using android.graphics.pdf.PdfDocument,
+ * saves them safely to external files storage without permission crashes on Android 10+,
+ * and opens them directly in the device PDF viewer.
  */
 public class ReceiptPdfHelper {
 
@@ -37,6 +43,8 @@ public class ReceiptPdfHelper {
             int totalBudget,
             String receiptNo
     ) {
+        if (context == null) return null;
+
         try {
             PdfDocument document = new PdfDocument();
             PdfDocument.PageInfo pageInfo = new PdfDocument.PageInfo.Builder(595, 842, 1).create(); // A4
@@ -127,36 +135,52 @@ public class ReceiptPdfHelper {
 
             document.finishPage(page);
 
-            // Save PDF File to public Downloads or app external files
-            File pdfFile = null;
-            try {
-                File downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-                if (downloadsDir != null) {
-                    if (!downloadsDir.exists()) {
-                        downloadsDir.mkdirs();
-                    }
-                    String cleanNo = receiptNo.replaceAll("[^a-zA-Z0-9]", "");
-                    pdfFile = new File(downloadsDir, "EventEase_Receipt_" + cleanNo + ".pdf");
-                }
-            } catch (Exception ignored) {
+            // Primary save: App External Files Directory (100% permission-safe on Android 10-15+)
+            String cleanNo = receiptNo != null ? receiptNo.replaceAll("[^a-zA-Z0-9]", "") : "001";
+            String fileName = "EventEase_Receipt_" + cleanNo + ".pdf";
+
+            File appDir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+            if (appDir == null) {
+                appDir = context.getExternalFilesDir(null);
+            }
+            if (appDir == null) {
+                appDir = context.getFilesDir();
+            }
+            if (!appDir.exists()) {
+                boolean ignored = appDir.mkdirs();
             }
 
-            if (pdfFile == null || !pdfFile.getParentFile().exists()) {
-                File appDir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-                if (appDir == null) appDir = context.getFilesDir();
-                String cleanNo = receiptNo.replaceAll("[^a-zA-Z0-9]", "");
-                pdfFile = new File(appDir, "EventEase_Receipt_" + cleanNo + ".pdf");
-            }
-
+            File pdfFile = new File(appDir, fileName);
             FileOutputStream fos = new FileOutputStream(pdfFile);
             document.writeTo(fos);
             document.close();
             fos.close();
 
+            // Optional secondary copy attempt to public Downloads folder if writable
+            try {
+                File downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                if (downloadsDir != null && downloadsDir.exists()) {
+                    File publicFile = new File(downloadsDir, fileName);
+                    copyFile(pdfFile, publicFile);
+                }
+            } catch (Exception ignored) {
+            }
+
             return pdfFile;
         } catch (Exception e) {
             Log.e(TAG, "Error generating PDF: " + e.getMessage(), e);
             return null;
+        }
+    }
+
+    private static void copyFile(File src, File dst) throws Exception {
+        try (InputStream in = new FileInputStream(src);
+             OutputStream out = new FileOutputStream(dst)) {
+            byte[] buf = new byte[1024];
+            int len;
+            while ((len = in.read(buf)) > 0) {
+                out.write(buf, 0, len);
+            }
         }
     }
 
@@ -169,11 +193,25 @@ public class ReceiptPdfHelper {
             int totalBudget,
             String receiptNo
     ) {
+        if (context == null) return;
+
         File file = generateReceiptPdf(context, eventTitle, eventDateTime, eventLocation, eventGuests, totalBudget, receiptNo);
         if (file != null && file.exists()) {
-            Toast.makeText(context, "PDF downloaded: " + file.getName(), Toast.LENGTH_LONG).show();
+            Toast.makeText(context, "📄 PDF Saved: " + file.getName(), Toast.LENGTH_LONG).show();
+
+            // Automatically open the downloaded PDF in PDF viewer app
+            try {
+                Uri pdfUri = FileProvider.getUriForFile(context, context.getPackageName() + ".provider", file);
+                Intent viewIntent = new Intent(Intent.ACTION_VIEW);
+                viewIntent.setDataAndType(pdfUri, "application/pdf");
+                viewIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                viewIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(viewIntent);
+            } catch (Exception e) {
+                Log.w(TAG, "Could not open PDF viewer automatically", e);
+            }
         } else {
-            Toast.makeText(context, "Could not generate PDF", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, "Could not generate PDF receipt", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -186,6 +224,8 @@ public class ReceiptPdfHelper {
             int totalBudget,
             String receiptNo
     ) {
+        if (context == null) return;
+
         File pdfFile = generateReceiptPdf(context, eventTitle, eventDateTime, eventLocation, eventGuests, totalBudget, receiptNo);
 
         String message = "📄 *EventEase Receipt*\n" +
@@ -206,13 +246,19 @@ public class ReceiptPdfHelper {
         }
 
         whatsappIntent.putExtra(Intent.EXTRA_TEXT, message);
-        whatsappIntent.setPackage("com.whatsapp");
 
         try {
+            whatsappIntent.setPackage("com.whatsapp");
             context.startActivity(whatsappIntent);
         } catch (ActivityNotFoundException e) {
-            Intent chooser = Intent.createChooser(whatsappIntent, "Share Receipt via");
-            context.startActivity(chooser);
+            try {
+                whatsappIntent.setPackage("com.whatsapp.w4b");
+                context.startActivity(whatsappIntent);
+            } catch (ActivityNotFoundException e2) {
+                whatsappIntent.setPackage(null);
+                Intent chooser = Intent.createChooser(whatsappIntent, "Share Receipt via");
+                context.startActivity(chooser);
+            }
         }
     }
 }

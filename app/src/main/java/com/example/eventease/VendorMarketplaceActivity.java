@@ -5,18 +5,24 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Vendor Marketplace Activity providing directory listing and booking for Photographers, Caterers, DJs, and Decorators.
@@ -230,52 +236,25 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
             descLp.topMargin = Math.round(4 * density);
             tvDesc.setLayoutParams(descLp);
 
-            // Action Buttons (Call & WhatsApp)
+            // Action Button (In-App Direct Booking)
             LinearLayout actRow = new LinearLayout(this);
             actRow.setOrientation(LinearLayout.HORIZONTAL);
             LinearLayout.LayoutParams actLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             actLp.topMargin = Math.round(12 * density);
             actRow.setLayoutParams(actLp);
 
-            Button btnCall = new Button(this);
-            btnCall.setText("📞 " + EventEaseLanguageHelper.tr(this, "Direct Call"));
-            btnCall.setAllCaps(false);
-            btnCall.setTextSize(12.5f);
-            btnCall.setTextColor(Color.parseColor("#2B2A3C"));
-            btnCall.setBackgroundResource(R.drawable.bg_button_secondary);
-            LinearLayout.LayoutParams callLp = new LinearLayout.LayoutParams(0, Math.round(40 * density), 1f);
-            callLp.rightMargin = Math.round(6 * density);
-            btnCall.setLayoutParams(callLp);
-            btnCall.setOnClickListener(v -> {
-                try {
-                    Intent dialIntent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + vendor.phone));
-                    startActivity(dialIntent);
-                } catch (Exception e) {
-                    Toast.makeText(this, "Calling: " + vendor.phone, Toast.LENGTH_SHORT).show();
-                }
-            });
+            Button btnBook = new Button(this);
+            btnBook.setText("📅 " + EventEaseLanguageHelper.tr(this, "Book Vendor Now"));
+            btnBook.setAllCaps(false);
+            btnBook.setTextSize(13.5f);
+            btnBook.setTypeface(btnBook.getTypeface(), Typeface.BOLD);
+            btnBook.setTextColor(Color.WHITE);
+            btnBook.setBackgroundResource(R.drawable.bg_button_primary);
+            LinearLayout.LayoutParams bookLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Math.round(44 * density));
+            btnBook.setLayoutParams(bookLp);
+            btnBook.setOnClickListener(v -> showBookingDialog(vendor));
 
-            Button btnWa = new Button(this);
-            btnWa.setText("💬 " + EventEaseLanguageHelper.tr(this, "WhatsApp Book"));
-            btnWa.setAllCaps(false);
-            btnWa.setTextSize(12.5f);
-            btnWa.setTextColor(Color.WHITE);
-            btnWa.setBackgroundResource(R.drawable.bg_button_primary);
-            LinearLayout.LayoutParams waLp = new LinearLayout.LayoutParams(0, Math.round(40 * density), 1.2f);
-            waLp.leftMargin = Math.round(6 * density);
-            btnWa.setLayoutParams(waLp);
-            btnWa.setOnClickListener(v -> {
-                try {
-                    String url = "https://api.whatsapp.com/send?phone=" + vendor.phone + "&text=" + Uri.encode("Hello " + vendor.name + ", I found your profile on EventEase and want to book your " + vendor.category + " services!");
-                    Intent waIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                    startActivity(waIntent);
-                } catch (Exception e) {
-                    Toast.makeText(this, "Opening WhatsApp for " + vendor.name, Toast.LENGTH_SHORT).show();
-                }
-            });
-
-            actRow.addView(btnCall);
-            actRow.addView(btnWa);
+            actRow.addView(btnBook);
 
             infoCol.addView(titleRow);
             infoCol.addView(tvSub);
@@ -296,5 +275,99 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
         } catch (Exception ignored) {
         }
         return R.drawable.vendors_photography;
+    }
+
+    private void showBookingDialog(VendorStore.VendorItem vendor) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        float density = getResources().getDisplayMetrics().density;
+        int pad = Math.round(20 * density);
+        layout.setPadding(pad, pad, pad, pad);
+
+        TextView tvTitle = new TextView(this);
+        tvTitle.setText("📅 Book " + vendor.name);
+        tvTitle.setTextSize(18f);
+        tvTitle.setTypeface(tvTitle.getTypeface(), Typeface.BOLD);
+        tvTitle.setTextColor(Color.parseColor("#181826"));
+
+        TextView tvSub = new TextView(this);
+        tvSub.setText(vendor.category + "  ·  " + vendor.priceRange);
+        tvSub.setTextSize(13f);
+        tvSub.setTypeface(tvSub.getTypeface(), Typeface.BOLD);
+        tvSub.setTextColor(Color.parseColor("#7B3FE4"));
+        tvSub.setPadding(0, Math.round(4 * density), 0, Math.round(14 * density));
+
+        // Auto pre-fill registered user info from SharedPreferences
+        android.content.SharedPreferences accountPrefs = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE);
+        String savedName = accountPrefs.getString(SignUpActivity.KEY_REGISTERED_NAME, "");
+        String savedPhone = accountPrefs.getString(SignUpActivity.KEY_REGISTERED_PHONE, "");
+
+        EditText etName = new EditText(this);
+        etName.setHint("Your Full Name");
+        if (!TextUtils.isEmpty(savedName)) etName.setText(savedName);
+
+        EditText etPhone = new EditText(this);
+        etPhone.setHint("Phone / WhatsApp Number");
+        etPhone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
+        if (!TextUtils.isEmpty(savedPhone)) etPhone.setText(savedPhone);
+
+        EditText etDate = new EditText(this);
+        etDate.setHint("Booking Date (e.g. 25 Oct 2025)");
+
+        EditText etNotes = new EditText(this);
+        etNotes.setHint("Event Requirements / Notes (Optional)");
+
+        layout.addView(tvTitle);
+        layout.addView(tvSub);
+        layout.addView(etName);
+        layout.addView(etPhone);
+        layout.addView(etDate);
+        layout.addView(etNotes);
+
+        builder.setView(layout);
+        builder.setPositiveButton("Confirm Booking", (dialog, which) -> {
+            String name = etName.getText().toString().trim();
+            String phone = etPhone.getText().toString().trim();
+            String date = etDate.getText().toString().trim();
+
+            if (TextUtils.isEmpty(name)) {
+                Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            saveVendorBookingToFirebaseAndPrefs(vendor, name, phone, date);
+
+            new AlertDialog.Builder(this)
+                    .setTitle("🎉 Booking Request Sent!")
+                    .setMessage("Your booking request for " + vendor.name + " (" + vendor.category + ") has been placed successfully!\n\nVendor Contact: " + vendor.phone)
+                    .setPositiveButton("OK", null)
+                    .show();
+        });
+
+        builder.setNegativeButton("Cancel", null);
+        builder.show();
+    }
+
+    private void saveVendorBookingToFirebaseAndPrefs(VendorStore.VendorItem vendor, String name, String phone, String date) {
+        try {
+            FirebaseEventsHelper.ensureInitialized(this);
+            com.google.firebase.database.DatabaseReference ref = com.google.firebase.database.FirebaseDatabase.getInstance(FirebaseEventsHelper.DATABASE_URL).getReference("vendor_bookings").push();
+
+            Map<String, Object> booking = new HashMap<>();
+            booking.put("vendorId", vendor.id);
+            booking.put("vendorName", vendor.name);
+            booking.put("vendorCategory", vendor.category);
+            booking.put("userName", name);
+            booking.put("userPhone", phone);
+            booking.put("bookingDate", date);
+            booking.put("timestamp", System.currentTimeMillis());
+            booking.put("status", "Confirmed Request");
+
+            ref.setValue(booking);
+        } catch (Exception e) {
+            Log.w("VendorMarketplace", "Error saving booking to Firebase", e);
+        }
     }
 }

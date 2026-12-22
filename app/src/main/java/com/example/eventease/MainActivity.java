@@ -969,13 +969,8 @@ public class MainActivity extends EventEaseBaseActivity {
             waLp.leftMargin = Math.round(6 * density);
             btnWa.setLayoutParams(waLp);
             btnWa.setOnClickListener(v -> {
-                try {
-                    String url = "https://api.whatsapp.com/send?phone=" + vendor.phone + "&text=" + android.net.Uri.encode("Hello " + vendor.name + ", I found your profile on EventEase and want to book your " + vendor.category + " services!");
-                    Intent waIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
-                    startActivity(waIntent);
-                } catch (Exception e) {
-                    Toast.makeText(this, "Opening WhatsApp for " + vendor.name, Toast.LENGTH_SHORT).show();
-                }
+                String message = "Hello " + vendor.name + ", I found your profile on EventEase and want to book your " + vendor.category + " services!";
+                WhatsAppHelper.openWhatsAppChat(this, vendor.phone, message);
             });
 
             actRow.addView(btnCall);
