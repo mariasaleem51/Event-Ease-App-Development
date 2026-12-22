@@ -1,14 +1,17 @@
 package com.example.eventease;
 
-import android.content.Intent;
+import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -278,76 +281,267 @@ public class VendorMarketplaceActivity extends EventEaseBaseActivity {
     }
 
     private void showBookingDialog(VendorStore.VendorItem vendor) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
         float density = getResources().getDisplayMetrics().density;
-        int pad = Math.round(20 * density);
-        layout.setPadding(pad, pad, pad, pad);
+        int pad20 = Math.round(20 * density);
 
+        // Main Card Container
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackgroundResource(R.drawable.bg_card_rounded);
+        card.setPadding(pad20, pad20, pad20, pad20);
+
+        // Header Title
         TextView tvTitle = new TextView(this);
         tvTitle.setText("📅 Book " + vendor.name);
         tvTitle.setTextSize(18f);
         tvTitle.setTypeface(tvTitle.getTypeface(), Typeface.BOLD);
         tvTitle.setTextColor(Color.parseColor("#181826"));
 
+        // Subtitle & Price Range
         TextView tvSub = new TextView(this);
         tvSub.setText(vendor.category + "  ·  " + vendor.priceRange);
-        tvSub.setTextSize(13f);
+        tvSub.setTextSize(12.5f);
         tvSub.setTypeface(tvSub.getTypeface(), Typeface.BOLD);
         tvSub.setTextColor(Color.parseColor("#7B3FE4"));
         tvSub.setPadding(0, Math.round(4 * density), 0, Math.round(14 * density));
+
+        // Section Title
+        TextView tvFormHeader = new TextView(this);
+        tvFormHeader.setText("📝 Booking Details");
+        tvFormHeader.setTextSize(13f);
+        tvFormHeader.setTypeface(tvFormHeader.getTypeface(), Typeface.BOLD);
+        tvFormHeader.setTextColor(Color.parseColor("#4B4A5E"));
+        tvFormHeader.setPadding(0, 0, 0, Math.round(8 * density));
 
         // Auto pre-fill registered user info from SharedPreferences
         android.content.SharedPreferences accountPrefs = getSharedPreferences(SignUpActivity.PREFS_ACCOUNT, MODE_PRIVATE);
         String savedName = accountPrefs.getString(SignUpActivity.KEY_REGISTERED_NAME, "");
         String savedPhone = accountPrefs.getString(SignUpActivity.KEY_REGISTERED_PHONE, "");
 
-        EditText etName = new EditText(this);
-        etName.setHint("Your Full Name");
-        if (!TextUtils.isEmpty(savedName)) etName.setText(savedName);
+        // Input 1: Full Name
+        EditText etName = createStyledEditText("👤 Full Name", savedName, density);
 
-        EditText etPhone = new EditText(this);
-        etPhone.setHint("Phone / WhatsApp Number");
+        // Input 2: Phone / WhatsApp
+        EditText etPhone = createStyledEditText("📞 Phone / WhatsApp", savedPhone, density);
         etPhone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
-        if (!TextUtils.isEmpty(savedPhone)) etPhone.setText(savedPhone);
 
-        EditText etDate = new EditText(this);
-        etDate.setHint("Booking Date (e.g. 25 Oct 2025)");
+        // Input 3: Event Date
+        EditText etDate = createStyledEditText("📅 Event Date (e.g. 25 Oct 2025)", "", density);
 
-        EditText etNotes = new EditText(this);
-        etNotes.setHint("Event Requirements / Notes (Optional)");
+        // Input 4: Notes
+        EditText etNotes = createStyledEditText("✍️ Special Requirements (Optional)", "", density);
 
-        layout.addView(tvTitle);
-        layout.addView(tvSub);
-        layout.addView(etName);
-        layout.addView(etPhone);
-        layout.addView(etDate);
-        layout.addView(etNotes);
+        // Buttons Row
+        LinearLayout btnRow = new LinearLayout(this);
+        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams btnRowLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        btnRowLp.topMargin = Math.round(14 * density);
+        btnRow.setLayoutParams(btnRowLp);
 
-        builder.setView(layout);
-        builder.setPositiveButton("Confirm Booking", (dialog, which) -> {
+        Button btnCancel = new Button(this);
+        btnCancel.setText("Cancel");
+        btnCancel.setAllCaps(false);
+        btnCancel.setTextSize(13f);
+        btnCancel.setTextColor(Color.parseColor("#6E6D80"));
+        btnCancel.setBackgroundResource(R.drawable.bg_button_secondary);
+        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(0, Math.round(42 * density), 1f);
+        cancelLp.rightMargin = Math.round(6 * density);
+        btnCancel.setLayoutParams(cancelLp);
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        Button btnConfirm = new Button(this);
+        btnConfirm.setText("✨ Confirm Booking");
+        btnConfirm.setAllCaps(false);
+        btnConfirm.setTextSize(13f);
+        btnConfirm.setTypeface(btnConfirm.getTypeface(), Typeface.BOLD);
+        btnConfirm.setTextColor(Color.WHITE);
+        btnConfirm.setBackgroundResource(R.drawable.bg_button_primary);
+        LinearLayout.LayoutParams confirmLp = new LinearLayout.LayoutParams(0, Math.round(42 * density), 1.4f);
+        confirmLp.leftMargin = Math.round(6 * density);
+        btnConfirm.setLayoutParams(confirmLp);
+
+        btnConfirm.setOnClickListener(v -> {
             String name = etName.getText().toString().trim();
             String phone = etPhone.getText().toString().trim();
             String date = etDate.getText().toString().trim();
 
             if (TextUtils.isEmpty(name)) {
-                Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
+                etName.setError("Please enter your name");
+                etName.requestFocus();
+                return;
+            }
+
+            if (TextUtils.isEmpty(date)) {
+                etDate.setError("Please enter booking date");
+                etDate.requestFocus();
                 return;
             }
 
             saveVendorBookingToFirebaseAndPrefs(vendor, name, phone, date);
-
-            new AlertDialog.Builder(this)
-                    .setTitle("🎉 Booking Request Sent!")
-                    .setMessage("Your booking request for " + vendor.name + " (" + vendor.category + ") has been placed successfully!\n\nVendor Contact: " + vendor.phone)
-                    .setPositiveButton("OK", null)
-                    .show();
+            dialog.dismiss();
+            showSuccessDialog(vendor, name, phone, date);
         });
 
-        builder.setNegativeButton("Cancel", null);
-        builder.show();
+        btnRow.addView(btnCancel);
+        btnRow.addView(btnConfirm);
+
+        card.addView(tvTitle);
+        card.addView(tvSub);
+        card.addView(tvFormHeader);
+        card.addView(etName);
+        card.addView(etPhone);
+        card.addView(etDate);
+        card.addView(etNotes);
+        card.addView(btnRow);
+
+        dialog.setContentView(card);
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
+            lp.copyFrom(dialog.getWindow().getAttributes());
+            lp.width = Math.round(getResources().getDisplayMetrics().widthPixels * 0.90f);
+            dialog.getWindow().setAttributes(lp);
+        }
+
+        dialog.show();
+    }
+
+    private EditText createStyledEditText(String hintText, String prefilledText, float density) {
+        EditText et = new EditText(this);
+        et.setHint(hintText);
+        if (!TextUtils.isEmpty(prefilledText)) {
+            et.setText(prefilledText);
+        }
+        et.setTextSize(13.5f);
+        et.setTextColor(Color.parseColor("#181826"));
+        et.setHintTextColor(Color.parseColor("#9897A8"));
+        et.setBackgroundResource(R.drawable.bg_input_field);
+        int padH = Math.round(14 * density);
+        int padV = Math.round(11 * density);
+        et.setPadding(padH, padV, padH, padV);
+
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        lp.bottomMargin = Math.round(9 * density);
+        et.setLayoutParams(lp);
+        return et;
+    }
+
+    private void showSuccessDialog(VendorStore.VendorItem vendor, String name, String phone, String date) {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        float density = getResources().getDisplayMetrics().density;
+        int pad20 = Math.round(20 * density);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER_HORIZONTAL);
+        card.setBackgroundResource(R.drawable.bg_card_rounded);
+        card.setPadding(pad20, pad20, pad20, pad20);
+
+        // Celebration Header Icon
+        TextView tvIcon = new TextView(this);
+        tvIcon.setText("🎉");
+        tvIcon.setTextSize(38f);
+        tvIcon.setGravity(Gravity.CENTER);
+
+        // Title
+        TextView tvTitle = new TextView(this);
+        tvTitle.setText("Booking Request Sent!");
+        tvTitle.setTextSize(19f);
+        tvTitle.setTypeface(tvTitle.getTypeface(), Typeface.BOLD);
+        tvTitle.setTextColor(Color.parseColor("#181826"));
+        tvTitle.setGravity(Gravity.CENTER);
+        tvTitle.setPadding(0, Math.round(6 * density), 0, Math.round(4 * density));
+
+        // Subtitle
+        TextView tvSub = new TextView(this);
+        tvSub.setText("Your request has been saved successfully.");
+        tvSub.setTextSize(12.5f);
+        tvSub.setTextColor(Color.parseColor("#6E6D80"));
+        tvSub.setGravity(Gravity.CENTER);
+
+        // Details Container Box
+        LinearLayout detailsBox = new LinearLayout(this);
+        detailsBox.setOrientation(LinearLayout.VERTICAL);
+        detailsBox.setBackgroundResource(R.drawable.bg_badge_completed);
+        int boxPad = Math.round(12 * density);
+        detailsBox.setPadding(boxPad, boxPad, boxPad, boxPad);
+
+        LinearLayout.LayoutParams boxLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        boxLp.setMargins(0, Math.round(14 * density), 0, Math.round(14 * density));
+        detailsBox.setLayoutParams(boxLp);
+
+        TextView tvD1 = createDetailRow("Vendor", vendor.name + " (" + vendor.category + ")");
+        TextView tvD2 = createDetailRow("Client Name", name);
+        TextView tvD3 = createDetailRow("Booking Date", TextUtils.isEmpty(date) ? "Not Specified" : date);
+        TextView tvD4 = createDetailRow("Status", "🟢 Confirmed Request");
+
+        detailsBox.addView(tvD1);
+        detailsBox.addView(tvD2);
+        detailsBox.addView(tvD3);
+        detailsBox.addView(tvD4);
+
+        // Footer note
+        TextView tvFooter = new TextView(this);
+        tvFooter.setText("The vendor has received your details and will get in touch with you.");
+        tvFooter.setTextSize(12f);
+        tvFooter.setTextColor(Color.parseColor("#4B4A5E"));
+        tvFooter.setGravity(Gravity.CENTER);
+        tvFooter.setPadding(0, 0, 0, Math.round(16 * density));
+
+        // Done Button
+        Button btnDone = new Button(this);
+        btnDone.setText("Done 👍");
+        btnDone.setAllCaps(false);
+        btnDone.setTextSize(14f);
+        btnDone.setTypeface(btnDone.getTypeface(), Typeface.BOLD);
+        btnDone.setTextColor(Color.WHITE);
+        btnDone.setBackgroundResource(R.drawable.bg_button_primary);
+        LinearLayout.LayoutParams doneLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, Math.round(44 * density)
+        );
+        btnDone.setLayoutParams(doneLp);
+        btnDone.setOnClickListener(v -> dialog.dismiss());
+
+        card.addView(tvIcon);
+        card.addView(tvTitle);
+        card.addView(tvSub);
+        card.addView(detailsBox);
+        card.addView(tvFooter);
+        card.addView(btnDone);
+
+        dialog.setContentView(card);
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
+            lp.copyFrom(dialog.getWindow().getAttributes());
+            lp.width = Math.round(getResources().getDisplayMetrics().widthPixels * 0.88f);
+            dialog.getWindow().setAttributes(lp);
+        }
+
+        dialog.show();
+    }
+
+    private TextView createDetailRow(String label, String value) {
+        TextView tv = new TextView(this);
+        tv.setText(label + ":  " + value);
+        tv.setTextSize(12.5f);
+        tv.setTextColor(Color.parseColor("#181826"));
+        tv.setTypeface(tv.getTypeface(), Typeface.BOLD);
+        tv.setPadding(0, 3, 0, 3);
+        return tv;
     }
 
     private void saveVendorBookingToFirebaseAndPrefs(VendorStore.VendorItem vendor, String name, String phone, String date) {
